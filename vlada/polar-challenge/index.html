@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Southbound · The Polar Challenge</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap">
+<script src="../../assets/config.js?v=polar-challenge-1"></script>
+<script src="../../assets/portal.js?v=5"></script>
+<script src="../../assets/track.js?v=3"></script>
+<style>
+:root{--ink:#122f42;--muted:#456176;--edge:#c5dbe5;--ice:#eaf5fa;--teal:#00645f;--dark:#0b263a;--heading:"Bricolage Grotesque",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(#dcecf5,#f4fafc 45rem);color:var(--ink);font:1.08rem/1.5 "Atkinson Hyperlegible",system-ui,sans-serif}main{max-width:64rem;margin:auto;padding:clamp(.75rem,3vw,1.75rem)}header{color:#f5fbff;background:linear-gradient(130deg,#0b263a,#133e56);border-radius:1.4rem;overflow:hidden;position:relative;isolation:isolate;padding:clamp(1.15rem,5vw,3rem)}header>div:first-child{position:relative;z-index:1;max-width:31rem}h1,h2,h3{font-family:var(--heading);line-height:1.08;margin:.25em 0}h1{font-size:clamp(2.8rem,9vw,6.3rem);letter-spacing:-.055em}h2{font-size:clamp(1.9rem,5vw,3rem);letter-spacing:-.035em}h3{font-size:1.25rem}.eyebrow{font:700 .83rem/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.12em;color:#a8ede6}.terrain{position:absolute;inset:0 0 0 38%;background:linear-gradient(150deg,#96c9dd 18%,#eaf8ff 53%,#709ab3 100%);clip-path:polygon(0 100%,27% 68%,45% 73%,70% 17%,86% 53%,100% 35%,100% 100%);opacity:.68}.terrain::after{content:"";position:absolute;inset:0;background:#d8edf7;clip-path:polygon(70% 17%,82% 44%,75% 41%,72% 49%,65% 40%,58% 43%)}
+.route{position:relative;z-index:1;margin-top:1.6rem;padding:.85rem 1rem;background:#0b263aeb;border:1px solid #82a6b8;border-radius:.8rem}.ends,.actions,.between{display:flex;gap:.65rem;align-items:center;flex-wrap:wrap}.ends,.between{justify-content:space-between}.ends{font-size:.88rem}.rail{height:.28rem;background:#6e8797;position:relative;margin:.75rem .35rem}.rail span{position:absolute;left:var(--position,0%);top:50%;width:.9rem;height:.9rem;background:#9ff4df;border:2px solid #fff;border-radius:50%;transform:translate(-50%,-50%);transition:left .5s}.route small{color:#c5e8ec}nav{display:flex;gap:.45rem;flex-wrap:wrap;margin:1rem 0}nav a,button{min-height:44px;display:inline-flex;align-items:center;padding:.5rem .8rem;border-radius:.65rem;background:white;color:var(--ink);border:1px solid #92b0bf;text-decoration:none;font:inherit;cursor:pointer}nav a[aria-current],button.primary{background:var(--teal);color:white;border-color:var(--teal)}button:disabled{opacity:.6;cursor:default}:focus-visible{outline:3px solid #bc6200;outline-offset:3px}
+.panel{background:#fcfeff;border:1px solid var(--edge);border-radius:1.2rem;padding:clamp(1rem,4vw,2rem);box-shadow:0 .5rem 2rem #153b5210}.muted,#save{color:var(--muted)}p{margin:.55em 0 1em}.flash,.note,details{background:var(--ice);border:1px solid var(--edge);border-radius:.85rem;padding:1rem;margin:1rem 0}.flash{min-height:12rem;background:linear-gradient(150deg,#e3f5fa,#f8fdff)}.flash h3{font-size:clamp(1.65rem,6vw,2.55rem);overflow-wrap:anywhere}.flash output{color:var(--muted);font-size:.95rem}.flash p{margin:.55em 0}.cards,.questions{display:grid;gap:.85rem;grid-template-columns:repeat(2,minmax(0,1fr))}.note p:last-child{margin-bottom:0}summary{cursor:pointer;font-weight:700}
+.question{padding:.85rem 1rem;background:#f0f7fb;border:1px solid var(--edge);border-radius:.75rem;min-width:0}.question label{display:block;margin-bottom:.5rem;font-weight:700}.question select,.question input,textarea{font:inherit;width:100%;min-width:0;min-height:44px;padding:.48rem;border:1px solid #7895a4;border-radius:.45rem;background:#fff;color:var(--ink)}textarea{resize:vertical}.feedback{margin:.55rem 0 0;color:#185d40}.feedback.retry{color:#8a3424}.feedback:empty{display:none}.actions{margin-top:1rem}.result{font-weight:700}.between{border-top:1px solid var(--edge);margin-top:1.5rem;padding-top:1rem}.between button:last-child{margin-left:auto}#save{font-size:.95rem;margin:.9rem .2rem}.story{max-width:45rem}.scene{display:block;color:var(--teal);font:.8rem ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.3rem}
+@media(max-width:42rem){.cards,.questions{grid-template-columns:1fr}.terrain{left:20%;opacity:.36}}@media(prefers-reduced-motion:reduce){.rail span{transition:none}}[hidden]{display:none!important}
+</style>
+<main>
+<header>
+<div><div class="eyebrow">Antarctica · Expedition journal</div><h1>Southbound</h1><p>Follow a charity expedition to the South Pole. Learn the words you’ll need to tell its story.</p></div>
+<div class="terrain" aria-hidden="true"></div>
+<div class="route"><div class="ends"><span>Base camp</span><span>South Pole · 90° S</span></div><div class="rail" aria-hidden="true"><span></span></div><small id="route" role="status"></small></div>
+</header>
+<nav aria-label="Homework stages"></nav>
+<p id="save" role="status"></p>
+<section class="panel" id="vocabulary">
+<h2>Vocabulary</h2>
+<p class="story">Helen Skelton took part in a charity challenge for Sport Relief. Her team travelled 500 miles to the South Pole by bike, skis and kite-skis. A snowstorm delayed their training, and soft snow made it hard to cycle. They completed the journey in 18 days.</p>
+<p>Read the front of each card and guess the meaning. Then flip it to check.</p>
+<div id="flash-vocab"></div>
+</section>
+<section class="panel" id="strong">
+<h2>Strong adjectives</h2>
+<p>A strong adjective already expresses an extreme meaning. <strong>Freezing</strong> means <em>very cold</em>, and <strong>exhausted</strong> means <em>very tired</em>.</p>
+<div class="cards"><div class="note"><h3>Everyday adjectives</h3><p>Use <strong>very</strong> or <strong>really</strong>.<br>It’s <strong>very cold</strong> outside.</p></div><div class="note"><h3>Strong adjectives</h3><p>Use <strong>absolutely</strong>, <strong>completely</strong> or <strong>totally</strong> where they sound natural. <strong>Really</strong> works here too.</p><p>It’s <strong>absolutely freezing</strong>.<br>We’re <strong>completely exhausted</strong>.</p></div></div>
+<p><strong>Wind check.</strong> Change <s>very freezing</s> to <strong>absolutely freezing</strong> or <strong>really freezing</strong>.</p>
+<p>Say each pair aloud. Give the strong adjective extra stress.</p>
+<div id="flash-strong"></div>
+</section>
+<section class="panel" id="match"><h2>Match the pairs</h2><p>Choose the strong adjective for each everyday adjective.</p></section>
+<section class="panel" id="scenes"><h2>Expedition snapshots</h2><p>Read each snapshot and choose the word that fits the situation.</p></section>
+<section class="panel" id="dispatch"><h2>Field dispatch</h2><p>Complete the expedition report. Type a word or phrase in each gap.</p><details><summary>Word bank</summary><p>amazed · boiling · destination · fascinating · furious · hilarious · positive · set off · terrified</p></details></section>
+<section class="panel" id="edit"><h2>Edit the charity update</h2><p>Choose the natural phrase for each update.</p><details><summary>Quick review</summary><p><strong>Very cold</strong>, <strong>absolutely freezing</strong>. <strong>Really</strong> works with both.</p></details></section>
+<section class="panel" id="your-turn"><h2>Your charity challenge</h2><p>Imagine you organised a winter event to raise money for a good cause. Write 4–5 sentences about what you did and how you felt. Use three strong adjectives and two expressions from Vocabulary.</p>
+<label for="journal"><strong>Your expedition journal</strong></label><textarea id="journal" rows="5" placeholder="Our winter challenge…"></textarea>
+<p class="muted">Keep a copy to discuss next time. This part is for self-check.</p>
+<details><summary>Show model answer</summary><p>We organised a snowy walk to <strong>raise money for</strong> a local food bank. We <strong>set off</strong> at nine, and it was <strong>absolutely freezing</strong>. At the halfway checkpoint, everyone was <strong>starving</strong>, so we stopped for soup. We were <strong>delighted</strong> when we reached our fundraising target.</p></details>
+</section>
+</main>
+<script>
+const vocab = [
+ ["raise money for a good cause","collect money to help people or support something important","We organised a winter walk to raise money for a good cause."],
+ ["take part in","join an event or activity","Twenty volunteers took part in the charity ski race."],
+ ["set off","start a journey","We set off on skis just after breakfast."],
+ ["pull a sledge","move a low vehicle across snow by pulling it","They pulled a sledge loaded with food and fuel."],
+ ["supplies","things you need, such as food, fuel or equipment","We packed enough supplies for three days."],
+ ["visibility","how far or how clearly you can see","Visibility was poor in the snowstorm."],
+ ["put up camp","get a campsite ready by setting up tents","When the wind dropped, they stopped to put up camp."],
+ ["halfway checkpoint","a place to stop and check progress in the middle of a route","There was hot soup at the halfway checkpoint."],
+ ["reach your destination","arrive at the place you are travelling to","They reached their destination after 18 days."],
+ ["manage to do something","succeed in doing something difficult","They managed to cycle 15 miles on the first day."]
+];
+const pairs = [
+ ["tired","exhausted","After a full day on skis, we were completely exhausted."],
+ ["surprised","amazed","I was amazed that so many people donated."],
+ ["big","huge","A huge snowstorm hit the camp."],
+ ["cold","freezing","It was absolutely freezing outside the tent."],
+ ["dirty","filthy","Our boots were absolutely filthy after the muddy walk."],
+ ["funny","hilarious","The volunteer’s story was hilarious."],
+ ["happy","delighted","We were delighted with the donations."],
+ ["hot","boiling","Inside the heated hall, I was boiling in my coat."],
+ ["hungry","starving","By lunchtime we were starving."],
+ ["interesting","fascinating","The talk about Antarctic wildlife was fascinating."],
+ ["small","tiny","We cooked on a tiny camping stove."],
+ ["sure","positive","I’m positive I packed the map."],
+ ["afraid","terrified","I was terrified when the wind shook our tent."],
+ ["angry","furious","The organiser was furious when someone damaged the charity banner."]
+];
+const byId = id => document.getElementById(id);
+const node = (tag,text) => Object.assign(document.createElement(tag),{textContent:text ?? ""});
+function flash(id, data, describe) {
+ const root = byId(id);
+ const box = node("div");
+ box.className = "flash";
+ box.setAttribute("aria-live","polite");
+ const count = node("output"), title = node("h3"), meaning = node("p"), example = node("p");
+ box.append(count,title,meaning,example);
+ const actions = node("div");
+ actions.className = "actions";
+ const previous = node("button","Previous"), flip = node("button","Show meaning"), next = node("button","Next card");
+ actions.append(previous,flip,next);
+ root.append(box,actions);
+ let index = 0, open = false;
+ function show(){
+  const [word,definition,sample] = data[index];
+  count.textContent = `Card ${index+1} of ${data.length}`;
+  title.textContent = word;
+  meaning.textContent = describe(definition);
+  example.textContent = sample;
+  meaning.hidden = example.hidden = !open;
+  flip.textContent = open ? "Hide meaning" : "Show meaning";
+  flip.setAttribute("aria-expanded",String(open));
+  previous.setAttribute("aria-disabled",String(index===0));
+  next.setAttribute("aria-disabled",String(index===data.length-1));
+ }
+ previous.onclick = () => { if(index>0){index--;open=false;show();} };
+ next.onclick = () => { if(index<data.length-1){index++;open=false;show();} };
+ flip.onclick = () => {open=!open;show();};
+ show();
+}
+flash("flash-vocab",vocab,x=>x);
+flash("flash-strong",pairs,x=>x);
+const choice = (prompt,answer,options,why,scene) => ({prompt,answer,options,why,scene});
+const type = (prompt,answer,why) => ({prompt,answer,why});
+const matching = pairs.map(([base,strong,sample],i) => choice(base,strong,pairs.slice(i-i%4,i-i%4+4).map(pair=>pair[1]).sort(),sample));
+const scenes = [
+ choice("The team reached its fundraising target. Everyone cheered. They were ___.","delighted",["delighted","furious","terrified"],"They were very happy about the result.","At the finish"),
+ choice("The charity run ended in mud. The volunteers’ trainers were ___.","filthy",["tiny","filthy","boiling"],"Their trainers were extremely dirty.","After the run"),
+ choice("A whale surfaced near the boat. It was longer than the boat. It was ___.","huge",["tiny","huge","freezing"],"The comparison tells you that it was very big.","From the boat"),
+ choice("One cyclist hadn’t eaten all day. At camp he was ___.","starving",["exhausted","starving","amazed"],"Skipping meals is the clue that he was very hungry.","Dinner stop"),
+ choice("The whole map fit in the palm of my hand. It was ___.","tiny",["huge","hilarious","tiny"],"It was extremely small.","The pocket map"),
+ choice("It was −15°C and we couldn’t feel our fingers. We were ___.","freezing",["boiling","delighted","freezing"],"The temperature and numb fingers signal extreme cold.","Outside the tent")
+];
+const dispatch = [
+ type("Our group ___ at dawn. We wanted to get an early start.","set off","Set off means start a journey."),
+ type("The cook warned us that the water was absolutely ___. It could burn us.","boiling","Boiling describes very hot water here."),
+ type("We were ___ by how many people donated in the first hour. It was a surprise.","amazed","Amazed means very surprised."),
+ type("Someone stole the donation jar. The organiser was ___ about it.","furious","Furious means extremely angry."),
+ type("A sudden gust shook the tent. I was absolutely ___ that it would collapse.","terrified","Terrified means extremely afraid."),
+ type("The volunteer’s story was ___. We couldn’t stop laughing.","hilarious","Hilarious means extremely funny."),
+ type("The guide’s talk about the ice was ___. I wanted to learn even more.","fascinating","Fascinating means extremely interesting."),
+ type("I’m ___ I packed the spare gloves. I remember putting them in my bag.","positive","I’m positive means I’m completely sure."),
+ type("Finally, we reached our ___. Our journey was over.","destination","A destination is the place you are travelling to.")
+];
+const edit = [
+ choice("Fix the phrase: ‘It was very freezing outside.’","absolutely freezing",["very freezing","absolutely freezing"],"Freezing already means very cold."),
+ choice("Fix the phrase: ‘After nine hours on the bikes, we were very exhausted.’","completely exhausted",["completely exhausted","very exhausted"],"Completely exhausted is a natural combination."),
+ choice("Which phrase works? ‘The volunteers were ___ when they heard the news.’","really delighted",["very delighted","really delighted"],"Really works with strong adjectives."),
+ choice("Which phrase works? ‘The tents were hard to see because ___ was poor.’","visibility",["visibility","supplies"],"Poor visibility means you can’t see clearly."),
+ choice("Which phrase works? ‘Next month we’re organising a walk to ___ the food bank.’","raise money for",["raise money for","take part in"],"The food bank is the organisation receiving the money."),
+ choice("Which phrase works? ‘We stopped at the ___ to rest before the second half.’","halfway checkpoint",["halfway checkpoint","destination"],"A halfway checkpoint is in the middle of the route.")
+];
+const set = "polar-challenge";
+const portal = new URLSearchParams(location.search).get("c")?.trim();
+const track = portal ? window.Track : null;
+const activities = new Map();
+const checkpoints = new Set();
+function route(){
+ const done = checkpoints.size;
+ byId("route").textContent = `${done} of 4 checkpoints reached · 80% to reach each checkpoint`;
+ document.querySelector(".rail").style.setProperty("--position",`${done*25}%`);
+}
+const normalize = value => value.trim().toLowerCase().replace(/\s+/g," ");
+function exercise(id,key,items){
+ const root = byId(id);
+ const form = node("form");
+ const questions = node("div");
+ questions.className="questions";
+ const fields = items.map((item,index)=>{
+  const row = node("div");
+  row.className="question";
+  const field = node(item.options ? "select" : "input");
+  field.id = `${id}-${index}`;
+  field.disabled = Boolean(track);
+  const label = node("label");
+  label.htmlFor = field.id;
+  if(item.scene){
+   const caption=node("span",item.scene);
+   caption.className="scene";
+   label.append(caption);
+  }
+  label.append(`${index+1}. ${item.prompt}`);
+  if(item.options){
+   field.append(new Option("Choose an answer",""),...item.options.map(option=>new Option(option,option)));
+  }else{
+   field.type="text";
+   field.autocomplete="off";
+   field.spellcheck=false;
+  }
+  const feedback = node("p");
+  feedback.className = "feedback";
+  feedback.id = field.id+"-feedback";
+  field.setAttribute("aria-describedby",feedback.id);
+  row.append(label,field,feedback);
+  questions.append(row);
+  return {field,feedback,item};
+ });
+ const actions=node("div");
+ actions.className="actions";
+ const check=node("button","Check answers"),reset=node("button","Start again"),result=node("div");
+ check.className="primary";
+ check.disabled=Boolean(track);
+ reset.type="button";
+ reset.disabled=Boolean(track);
+ result.className="result";
+ result.setAttribute("role","status");
+ actions.append(check,reset,result);
+ form.append(questions,actions);
+ root.append(form);
+ let last;
+ function evaluate(values){
+  const correct=fields.map(({item},i)=>normalize(values[i])===item.answer);
+  const score=correct.filter(Boolean).length;
+  fields.forEach(({feedback,item,field},i)=>{
+   feedback.textContent=correct[i] ? "Correct. "+item.why : `Try again. ${item.why}`;
+   if(!correct[i]) feedback.textContent+=` Answer: ${item.answer}.`;
+   feedback.classList.toggle("retry",!correct[i]);
+   field.setAttribute("aria-invalid",String(!correct[i]));
+  });
+  const passed = score/items.length>=.8;
+  result.textContent=`${score} / ${items.length} correct. ${passed ? "Checkpoint reached." : "Correct the answers and check again."}`;
+  if(passed) checkpoints.add(key);
+  else checkpoints.delete(key);
+  route();
+  return {correct,score};
+ }
+ form.addEventListener("submit",event=>{
+  event.preventDefault();
+  const values=fields.map(({field})=>field.value.trim());
+  const missing=values.filter(value=>!value).length;
+  if(missing){
+   result.textContent=`Answer ${missing} more ${missing===1 ? "question" : "questions"} before checking.`;
+   fields[values.indexOf("")].field.focus();
+   return;
+  }
+  if(JSON.stringify(values)===last){
+   evaluate(values);
+   return;
+  }
+  const {score,correct}=evaluate(values);
+  fields.forEach(({item},i)=>track?.answer(key,i,item.prompt,values[i],item.answer,correct[i],score,items.length));
+  track?.finish(key,score,items.length);
+  last=JSON.stringify(values);
+ });
+ fields.forEach(({field,feedback})=>field.addEventListener("input",()=>{
+  field.removeAttribute("aria-invalid");
+  feedback.textContent="";
+  if(last) result.textContent="Answers changed. Check again when you’re ready.";
+ }));
+ reset.onclick=()=>{
+  last=undefined;
+  track?.reset(key);
+  checkpoints.delete(key);
+  fields.forEach(({field,feedback})=>{field.value="";field.removeAttribute("aria-invalid");feedback.textContent="";});
+  result.textContent="";
+  route();
+  fields[0].field.focus();
+ };
+ activities.set(key,saved=>{
+  const values=fields.map(({field},i)=>{
+   field.value=saved?.answers?.[i]?.a ?? "";
+   field.disabled=false;
+   return field.value.trim();
+  });
+  check.disabled=reset.disabled=false;
+  if(saved?.final && values.every(Boolean)){
+   evaluate(values);
+   last=JSON.stringify(values);
+  }
+ });
+}
+exercise("match","polarMatch",matching);
+exercise("scenes","polarScenes",scenes);
+exercise("dispatch","polarDispatch",dispatch);
+exercise("edit","polarEdit",edit);
+const stages=[["vocabulary","Vocabulary"],["strong","Strong adjectives"],["match","Match"],["scenes","Snapshots"],["dispatch","Dispatch"],["edit","Edit"],["your-turn","Your turn"]];
+const nav=document.querySelector("nav");
+const links=stages.map(([id,title],i)=>{
+ const link=node("a",title);
+ link.href="#"+id;
+ nav.append(link);
+ const bar=node("div");
+ bar.className="between";
+ for(const [offset,label] of [[-1,"Back"],[1,"Next"]]){
+  const target=stages[i+offset];
+  if(!target)continue;
+  const button=node("button",label+": "+target[1]);
+  button.onclick=()=>{location.hash=target[0];};
+  bar.append(button);
+ }
+ byId(id).append(bar);
+ return link;
+});
+function show(focus=false){
+ const i=Math.max(0,stages.findIndex(([id])=>"#"+id===location.hash));
+ stages.forEach(([id],j)=>{
+  byId(id).hidden=i!==j;
+  if(i===j)links[j].setAttribute("aria-current","page");
+  else links[j].removeAttribute("aria-current");
+ });
+ if(focus){
+  const heading=byId(stages[i][0]).querySelector("h2");
+  heading.tabIndex=-1;
+  heading.focus({preventScroll:true});
+  heading.scrollIntoView({block:"start"});
+ }
+}
+addEventListener("hashchange",()=>show(true));
+show();
+route();
+async function boot(){
+ const status=byId("save");
+ if(!track){
+  status.textContent="Preview · Answers are checked here. Open from your student portal to share results.";
+  activities.forEach(restore=>restore());
+  return;
+ }
+ track.onStatus(state=>{
+  status.textContent=track.online
+    ? ({saving:"Saving result…",saved:"Result saved",offline:"Saved on this device. Sync will retry.",idle:"Check answers to share your result with Polina."}[state] ?? "")
+    : "Result stays on this device until Teacher’s Desk is available.";
+ });
+ try{
+  const saved=await track.init(set);
+  activities.forEach((restore,key)=>restore(saved[key]));
+ }catch{
+  status.textContent="Saved answers could not be loaded. You can still check answers here.";
+  activities.forEach(restore=>restore());
+ }
+}
+boot();
+</script>
+</html>
