@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Invention Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101b28;color:#f1f5ee;font:1.08rem/1.55 system-ui,sans-serif}main{max-width:58rem;margin:auto;padding:1.25rem}header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.4rem 0}h1{font-size:clamp(2rem,7vw,4.6rem);line-height:1;margin:.3em 0;letter-spacing:-.05em}h2{font-size:1.8rem;margin-top:0}p{margin:.65em 0}.phone{flex:0 0 4.8rem;height:8rem;border:.35rem solid #a6eccc;border-radius:1rem;display:grid;place-items:center;box-shadow:0 0 1.5rem #80e9c447;animation:float 3s ease-in-out infinite}.phone span{font-size:1.3rem;font-weight:bold;color:#a6eccc}@keyframes float{50%{transform:translateY(-.45rem) rotate(4deg)}}@media(prefers-reduced-motion:reduce){.phone{animation:none}}nav,footer{display:flex;gap:.45rem;flex-wrap:wrap;margin:1rem 0}button,select,input{font:inherit;color:#effbf4;background:#20384b;border:1px solid #6d8d9f;border-radius:.55rem;padding:.5rem .7rem}button{cursor:pointer}button:disabled{opacity:.5}button[aria-current],.check{background:#a6eccc;color:#10271f;font-weight:750}section{padding:clamp(1rem,4vw,2rem);background:#192c3d;border:1px solid #526c7c;border-radius:1rem}article,label{display:block;border-top:1px solid #526c7c;padding:.8rem 0}input,select{display:block;width:100%;margin-top:.45rem}small{display:block;color:#a6eccc}strong{color:#a6eccc}:focus-visible{outline:3px solid #f4cb85;outline-offset:3px}h2:focus{outline:none}
+</style>
+<main>
+<header><div><h1>The Invention Lab</h1><p>Explore how things were invented and how they are used today.</p></div><div class="phone" aria-hidden="true"><span id="phone">01</span></div></header>
+<p id="save" role="status">Open from your student portal to save your results.</p>
+<nav id="nav" aria-label="Homework sections"></nav>
+<section id="grammar">
+<h2>Grammar</h2>
+<p>Use the passive to focus on the thing that receives the action. Add <strong>by</strong> when you want to say who did it.</p>
+<article><b>Active:</b> Adolphe Sax invented the saxophone.<br><b>Passive:</b> The saxophone <strong>was invented</strong> by Adolphe Sax.</article>
+<article><b>Present:</b> <strong>am / is / are + past participle</strong><br>Phone screens <strong>are made</strong> of glass. Some devices <strong>aren’t sold</strong> in every country.</article>
+<article><b>Past:</b> <strong>was / were + past participle</strong><br>The first electric battery <strong>was made</strong> in 1800. When <strong>was</strong> it <strong>made</strong>?</article>
+<p><b>Watch out:</b> <s>It was invent</s> → <strong>It was invented.</strong> Use the past participle after <i>be</i>. Compare <i>make → made</i>, <i>take → taken</i>, and <i>fly → flown</i>.</p>
+</section>
+<div id="practice"></div>
+<footer><button id="back">Back</button><button id="next">Next</button></footer>
+</main>
+<script src="../../assets/config.js?v=inventions-1"></script>
+<script src="../../assets/portal.js?v=3"></script>
+<script src="../../assets/track.js?v=3"></script>
+<script>
+const tracker = new URLSearchParams(location.search).get('c') ? window.Track : null;
+const restorers = [];
+const activities = [
+  {id:'inventionsForm', title:'Choose the form', instructions:'Choose the form that fits each sentence.', items:[
+    ['A technician ___ the first model last night.', 'tested', 'was tested'],
+    ['Every new model ___ before it leaves the lab.', 'is tested', 'tests'],
+    ['The prototypes ___ in a small workshop last year.', 'were built', 'are built'],
+    ['___ the buttons made of plastic?', 'Are', 'Do'],
+    ['The engineer ___ the new camera yesterday.', 'designed', 'was designed']
+  ]},
+  {id:'inventionsDialogue', title:'Complete the dialogue', instructions:'Write the correct present or past passive form of the verb in brackets.', items:[
+    ['A: What are the cases made of? B: They ___ (make) of recycled plastic.', 'are made'],
+    ['A: Is this an original prototype? B: Yes, it ___ (build) last year.', 'was built'],
+    ['A: Can I buy one here? B: No, they ___ (not sell) in this shop.', "aren’t sold", 'are not sold'],
+    ['A: Are the photos recent? B: No, they ___ (take) in 2020.', 'were taken']
+  ]},
+  {id:'inventionsLabels', title:'Write museum labels', instructions:'Write full sentences or questions using the prompts. Use the present or past passive.', items:[
+    ['the first electric battery / make / Alessandro Volta / in 1800', 'The first electric battery was made by Alessandro Volta in 1800.', 'The first electric battery was made in 1800 by Alessandro Volta.'],
+    ['the Wright Flyer / fly / the Wright brothers / in 1903', 'The Wright Flyer was flown by the Wright brothers in 1903.', 'The Wright Flyer was flown in 1903 by the Wright brothers.'],
+    ['where / these prototypes / keep?', 'Where are these prototypes kept?'],
+    ['when / this photograph / take?', 'When was this photograph taken?']
+  ]}
+];
+const get = id => document.getElementById(id);
+const make = (tag, text) => Object.assign(document.createElement(tag), {textContent:text});
+const normalize = text => text.trim().toLowerCase().replace(/’/g,"'").replace(/[.!?]+$/,'').replace(/\s+/g,' ');
+const panels = [get('grammar')];
+const names = ['Grammar', ...activities.map(activity => activity.title)];
+for (const {id,title,instructions,items} of activities) {
+  const panel = make('section','');
+  panel.id = id;
+  panel.append(make('h2',title),make('p',instructions));
+  const fields = items.map(([prompt,answer,alternative],index) => {
+    const label = make('label',prompt);
+    const select = id === 'inventionsForm';
+    const field = make(select ? 'select' : 'input','');
+    if (select) {
+      field.add(new Option('Choose an answer',''));
+      const choices = index % 2 ? [answer,alternative] : [alternative,answer];
+      choices.forEach(choice => field.add(new Option(choice)));
+    } else {
+      field.type = 'text';
+      field.autocomplete = 'off';
+    }
+    const feedback = make('small','');
+    feedback.id = id + '-feedback-' + index;
+    field.setAttribute('aria-describedby',feedback.id);
+    label.append(field,feedback);
+    panel.append(label);
+    return {field,feedback,answer,accepted:select ? [answer] : [answer,alternative].filter(Boolean)};
+  });
+  const check = make('button','Check answers');
+  check.className = 'check';
+  const reset = make('button','Start again');
+  const result = make('p','');
+  result.setAttribute('role','status');
+  check.disabled = reset.disabled = Boolean(tracker);
+  function grade(save) {
+    const count = fields.filter(({field,accepted}) => accepted.some(value => normalize(value) === normalize(field.value))).length;
+    for (const {field,feedback,answer,accepted} of fields) {
+      const ok = accepted.some(value => normalize(value) === normalize(field.value));
+
+      feedback.textContent = ok ? 'Correct.' : 'Model answer: ' + answer;
+    }
+    result.textContent = count + ' of ' + fields.length + ' correct.';
+    if (save && tracker) {
+      fields.forEach(({field,answer,accepted},index) => {
+        if (field.value.trim()) tracker.answer(id,index,items[index][0],field.value,answer,accepted.some(value => normalize(value) === normalize(field.value)),count,fields.length);
+      });
+      if (fields.every(({field}) => field.value.trim())) tracker.finish(id,count,fields.length);
+    }
+  }
+  check.onclick = () => grade(true);
+  restorers.push(saved => {
+    fields.forEach(({field},index) => { field.value = saved[id]?.answers?.[index]?.a ?? ''; });
+    if (fields.some(({field}) => field.value)) grade(false);
+    check.disabled = reset.disabled = false;
+  });
+  reset.onclick = () => {
+    tracker?.reset(id);
+    fields.forEach(({field,feedback}) => {field.value = ''; feedback.textContent = '';});
+    result.textContent = '';
+    fields[0].field.focus();
+  };
+  panel.append(check,' ',reset,result);
+  get('practice').append(panel);
+  panels.push(panel);
+}
+let current = 0;
+const buttons = names.map((name,index) => {
+  const button = make('button',name);
+  button.onclick = () => show(index,true);
+  get('nav').append(button);
+  return button;
+});
+function show(index,focus) {
+  current = index;
+  panels.forEach((panel,i) => {panel.hidden = i !== index; buttons[i].toggleAttribute('aria-current', i === index);});
+  get('phone').textContent = String(index + 1).padStart(2,'0');
+  get('back').disabled = index === 0;
+  get('next').disabled = index === panels.length - 1;
+  if (focus) {
+    const heading = panels[index].querySelector('h2');
+    heading.tabIndex = -1;
+    heading.focus();
+  }
+}
+get('back').onclick = () => show(current - 1,true);
+get('next').onclick = () => show(current + 1,true);
+show(0,false);
+if (tracker) {
+  tracker.onStatus(status => {
+    get('save').textContent = {saving:'Saving results…',saved:'Results saved.',offline:'Saved on this device. Sync will retry.',idle:'Check answers to save your results.'}[status] || '';
+  });
+  tracker.init('inventions').then(saved => {
+    restorers.forEach(restore => restore(saved ?? {}));
+  }).catch(() => {
+    get('save').textContent = 'Saved answers could not be loaded. You can still check your answers here.';
+    restorers.forEach(restore => restore({}));
+  });
+}
+</script>
+</html>
