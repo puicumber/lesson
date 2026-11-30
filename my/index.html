@@ -54,6 +54,7 @@ body[data-pattern="confetti"]{background-image:radial-gradient(circle at 20% 30%
 .dlg-in{display:flex;flex-direction:column;gap:14px;padding:clamp(16px,3.5vw,24px);max-height:calc(100dvh - 24px)}
 .dlg-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .preview{font-size:44px;line-height:1}
+.overview-only-hidden{display:none!important}
 .dtabs{display:flex;gap:6px;flex-wrap:wrap}
 .dtab{appearance:none;cursor:pointer;font:inherit;font-weight:700;font-size:14px;border-radius:999px;padding:6px 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .dtab[aria-pressed="true"],.dtab[aria-selected="true"]{background:var(--green);border-color:var(--green);color:var(--card)}
@@ -99,6 +100,10 @@ body[data-pattern="confetti"]{background-image:radial-gradient(circle at 20% 30%
 
   <nav class="dtabs" id="portalViews" aria-label="Portal sections" hidden>
     <button class="dtab" type="button" id="materialsView" aria-controls="materialsPage" aria-pressed="true">My materials</button>
+    <button class="dtab" type="button" data-material-kind="grammar" aria-controls="materialsPage" aria-pressed="false">Grammar</button>
+    <button class="dtab" type="button" data-material-kind="vocabulary" aria-controls="materialsPage" aria-pressed="false">Vocabulary</button>
+    <button class="dtab" type="button" data-material-kind="lesson" aria-controls="materialsPage" aria-pressed="false">Lessons</button>
+    <button class="dtab" type="button" data-material-kind="homework" aria-controls="materialsPage" aria-pressed="false">Homework</button>
     <button class="dtab" type="button" id="recommendationsView" aria-controls="recommendationsPage" aria-pressed="false">Recommended by Polina</button>
   </nav>
 
@@ -124,8 +129,8 @@ body[data-pattern="confetti"]{background-image:radial-gradient(circle at 20% 30%
   </section>
 
   <section class="panel" id="libPanel" hidden>
-    <h2>All materials</h2>
-    <div class="tabs" id="filters"></div>
+    <h2 id="libraryHeading">All materials</h2>
+    <p class="muted" id="libraryEmpty" role="status" hidden></p>
     <div class="grid" id="lib"></div>
   </section>
 
@@ -154,7 +159,7 @@ body[data-pattern="confetti"]{background-image:radial-gradient(circle at 20% 30%
 
 <script>
 const ACT=window.PORTAL_ACTIVITIES||{};
-const KIND={speaking:"Speaking",vocabulary:"Vocabulary",lesson:"Lesson",grammar:"Grammar",homework:"Homework",practice:"Practice"};
+const KIND={speaking:"Speaking",vocabulary:"Vocabulary",lesson:"Lesson",grammar:"Grammar",homework:"Homework",practice:"Homework"};
 function fmtDate(d){return new Date(d).toLocaleDateString("en-GB",{day:"numeric",month:"short"})}
 function status(m,results){
   const sp=m.activity==="speak"?Portal.speakTask(m.url):null;
@@ -357,21 +362,43 @@ function celebrate(fresh){
 }
 
 /* =================== Recommendations =================== */
-function setupRecommendations(code) {
+function setupPortalViews(code, mats, results) {
   const get = id => document.getElementById(id);
   const status = get("recommendationStatus");
   const list = get("recommendations");
   const materials = get("materialsView");
   const recommendations = get("recommendationsView");
-  function show(open) {
-    materials.setAttribute("aria-pressed", !open);
-    recommendations.setAttribute("aria-pressed", open);
-    get("materialsPage").hidden = open;
-    get("recommendationsPage").hidden = !open;
+  const sections = [...document.querySelectorAll("[data-material-kind]")];
+  const overview = ["groupBoard", "todoPanel", "badgePanel"];
+  function show(button) {
+    const isRecommendations = button === recommendations;
+    const kind = button.dataset.materialKind;
+    for (const control of [materials, ...sections, recommendations]) {
+      control.setAttribute("aria-pressed", control === button);
+    }
+    get("materialsPage").hidden = isRecommendations;
+    get("recommendationsPage").hidden = !isRecommendations;
+    if (isRecommendations) return;
+    for (const id of overview) get(id).classList.toggle("overview-only-hidden", Boolean(kind));
+    const items = mats.filter(item => {
+      if (!kind || item.kind === kind) return true;
+      return kind === "homework" && ["practice", "speaking"].includes(item.kind);
+    });
+    const label = kind ? button.textContent : "All materials";
+    get("libraryHeading").textContent = label;
+    const empty = get("libraryEmpty");
+    empty.textContent = kind ? "Nothing here yet." : "No materials yet.";
+    empty.hidden = items.length > 0;
+    get("lib").replaceChildren(...items.map(item => card(item, results)));
   }
-  materials.onclick = () => show(false);
-  recommendations.onclick = () => { show(true); if (!list.querySelector("button[data-saving]")) load(); };
-  get("badgeLink").onclick = () => show(false);
+  materials.onclick = () => show(materials);
+  for (const section of sections) section.onclick = () => show(section);
+  recommendations.onclick = () => {
+    show(recommendations);
+    if (!list.querySelector("button[data-saving]")) load();
+  };
+  get("badgeLink").onclick = () => show(materials);
+  show(materials);
   get("portalViews").hidden = false;
 
   async function load() {
@@ -494,12 +521,7 @@ themeCss();
     document.getElementById("sub").textContent=todo.length?`You have ${todo.length} thing${todo.length>1?"s":""} to do. Your progress saves automatically.`:tracked.length?"Everything is done. Great job!":"Here are your materials.";
     if(todo.length){document.getElementById("todoPanel").hidden=false;todo.forEach(m=>document.getElementById("todo").appendChild(card(m,res)))}
     document.getElementById("libPanel").hidden=false;
-    const kinds=["all",...new Set(mats.map(m=>m.kind))];const lib=document.getElementById("lib"),fl=document.getElementById("filters");
-    function draw(k){lib.innerHTML="";mats.filter(m=>k==="all"||m.kind===k).forEach(m=>lib.appendChild(card(m,res)));
-      fl.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.k===k))}
-    kinds.forEach(k=>{const b=document.createElement("button");b.className="tab";b.dataset.k=k;b.textContent=k==="all"?"All":(KIND[k]||k);b.onclick=()=>draw(k);fl.appendChild(b)});
-    draw("all");
-    setupRecommendations(code);
+    setupPortalViews(code, mats, res);
   }catch(e){msg.hidden=false;msg.textContent="Something went wrong while loading. Please refresh the page.";console.error(e)}
 })();
 </script>

@@ -121,7 +121,7 @@
         <label>Student<select id="mStudent" required></select></label>
         <label>Title<input id="mTitle" required></label>
         <label>Link<input id="mUrl" type="url" required placeholder="https://"></label>
-        <label>Type<select id="mKind"><option value="homework">Homework</option><option value="vocabulary">Vocabulary</option><option value="lesson">Lesson</option><option value="grammar">Grammar</option><option value="practice">Practice</option></select></label>
+        <label>Type<select id="mKind"><option value="homework">Homework</option><option value="vocabulary">Vocabulary</option><option value="lesson">Lesson</option><option value="grammar">Grammar</option></select></label>
         <div style="grid-column:1/-1"><p class="muted" id="actInfo" aria-live="polite">Exercise set: paste a link and it will be detected automatically.</p><div class="notice" id="linkWarn" hidden style="margin:6px 0;font-size:14px"></div><details id="actDetails"><summary class="muted" style="cursor:pointer">Change exercise set (rarely needed)</summary><label>Exercise set<input id="mAct" placeholder="detected from the link" list="actList"></label></details></div><datalist id="actList"></datalist>
         <label>Due (optional)<input id="mDue" type="date"></label>
         <label style="grid-column:1/-1">Note (optional)<input id="mNote"></label>
@@ -196,7 +196,7 @@ function detail(x){
   const mt=$("dMat");mt.innerHTML="";const mats=M.filter(m=>m.student_code===x.code);
   if(!mats.length)mt.innerHTML='<tr><td colspan="6" class="muted">No materials yet.</td></tr>';
   mats.forEach(m=>{const tr=document.createElement("tr");
-    tr.innerHTML=`<td><a href="${m.url}" target="_blank" rel="noopener">${m.title}</a></td><td>${m.kind||""}</td><td class="setcell"></td><td>${m.due?new Date(m.due).toLocaleDateString("en-GB",{day:"numeric",month:"short"}):"–"}</td><td>${when(m.created_at)}</td><td></td>`;
+    tr.innerHTML=`<td><a href="${m.url}" target="_blank" rel="noopener">${m.title}</a></td><td>${m.kind==="practice"?"homework":m.kind||""}</td><td class="setcell"></td><td>${m.due?new Date(m.due).toLocaleDateString("en-GB",{day:"numeric",month:"short"}):"–"}</td><td>${when(m.created_at)}</td><td></td>`;
     {const sel=document.createElement("select");sel.setAttribute("aria-label","Exercise set for "+m.title);sel.style.cssText="font:inherit;font-size:14px;max-width:150px";
       sel.innerHTML='<option value="">none</option>'+Object.keys(ACT).map(k=>`<option value="${k}"${k===m.activity?" selected":""}>${k}</option>`).join("");
       if(m.activity&&!ACT[m.activity])sel.insertAdjacentHTML("beforeend",`<option selected>${m.activity}</option>`);
