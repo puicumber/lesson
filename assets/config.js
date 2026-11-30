@@ -5,6 +5,7 @@ window.PORTAL_CONFIG = {
 };
 // Exercises inside each material, used to show progress
 window.PORTAL_ACTIVITIES = {
+  inventions: { inventionsForm: "Choose the form", inventionsDialogue: "Complete the dialogue", inventionsLabels: "Write museum labels" },
   "polar-challenge": {
     polarMatch: "Match the pairs",
     polarScenes: "Expedition snapshots",
