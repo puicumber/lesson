@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>On the Move · Homework</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Bricolage+Grotesque:wght@500;800&amp;display=swap"><style>*{box-sizing:border-box}body{margin:0;background:#f8f2e7;color:#272b21;font:1.07rem/1.53 'Atkinson Hyperlegible',system-ui,sans-serif}main{max-width:65rem;margin:auto;padding:clamp(.65rem,3vw,2rem)}header{background:#173e35;color:#fff9e8;padding:clamp(1.05rem,5vw,3rem);border-radius:1.2rem}h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.06;margin:.2em 0}h1{font-size:clamp(2.5rem,9vw,6rem);letter-spacing:-.055em}h2{font-size:clamp(1.65rem,5vw,2.7rem)}h3{font-size:1.22rem}.label{font:700 .88rem ui-monospace,monospace;text-transform:uppercase;letter-spacing:.12em;color:#ffda8c}.street{position:relative;margin:3.1rem 1rem .75rem;border-bottom:3px dashed #e6dcb1;height:1.2rem;display:flex;justify-content:space-between}.street i{height:.65rem;width:.65rem;border-radius:50%;background:#ffda8c;transform:translateY(.82rem)}.bus{position:absolute;left:var(--position,0%);bottom:.52rem;width:2.7rem;height:1.3rem;transform:translateX(-50%);background:repeating-linear-gradient(90deg,#ffcf67 0 .19rem,#224b44 .19rem .62rem) center .19rem/86% .45rem no-repeat,#ffcf67;border-radius:.32rem .55rem .18rem .18rem;transition:left .85s ease}.bus:before,.bus:after{content:'';position:absolute;bottom:-.18rem;width:.46rem;height:.46rem;border:2px solid #fff3cc;background:#173e35;border-radius:50%;left:.32rem}.bus:after{left:auto;right:.28rem}.ends,.buttons,nav{display:flex;gap:.55rem;flex-wrap:wrap;align-items:center}.ends{justify-content:space-between;font-size:.95rem}nav{margin:1rem 0}a{color:#145345}nav a,button{color:#173e35;background:#fffdf6;border:1px solid #789187;border-radius:.55rem;min-height:44px;padding:.52rem .76rem;font:inherit;cursor:pointer}nav a{text-decoration:none}nav a[aria-current],button.primary{background:#195346;color:white}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid #ae5610;outline-offset:3px}section{margin:1rem 0;padding:clamp(1rem,4vw,2rem);background:#fffdf6;border:1px solid #d5dacb;border-radius:1rem}p{margin:.5em 0 .85em}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}article,.note,.question{border:1px solid #cad7c7;border-radius:.7rem;background:#eef3e7;padding:.85rem;min-width:0}article p:last-child{margin-bottom:0}button.flip{display:block;width:100%;margin:.65rem 0;text-align:left;background:#fce5a9;padding:0;border:1px solid #ad8b42;perspective:900px;color:#243021}.card{display:grid;min-height:10rem;transform-style:preserve-3d;transition:transform .46s}.flip[aria-pressed=true] .card{transform:rotateY(180deg)}.face{display:flex;flex-direction:column;justify-content:center;gap:.4rem;padding:1.2rem;grid-area:1/1;backface-visibility:hidden;overflow-wrap:anywhere}.back{transform:rotateY(180deg);background:#e8f0db;border-radius:.55rem}.face strong{font-size:clamp(1.4rem,5vw,2.2rem)}label{display:block;font-weight:700;margin-bottom:.35rem}select,input{font:inherit;width:100%;min-width:0;padding:.48rem;min-height:44px;border:1px solid #789187;border-radius:.45rem;background:white;color:#243021}.feedback{color:#145345;margin:.5rem 0 0}.feedback.bad{color:#963526}.feedback:empty{display:none}.buttons{margin-top:1rem}.result{font-weight:bold}.search{max-width:34rem}.pager{justify-content:space-between;border-top:1px solid #d5dacb;padding-top:1rem}.pager button:last-child{margin-left:auto}[hidden]{display:none!important}@media(max-width:42rem){.grid{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){.bus,.card{transition:none}}</style>
+<script src="../../assets/config.js?v=transport-route-1"></script><script src="../../assets/portal.js?v=5"></script><script src="../../assets/track.js?v=3"></script></head><body><main>
+<header><div class="label">Transport · Practice route</div><h1>On the Move</h1><p>Review the cards, then complete each stop to drive the bus across town.</p>
+<div class="street" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><span class="bus"></span></div><div class="ends"><span>Bus depot</span><span>Town centre</span></div><p id="progress" role="status"></p></header>
+<nav aria-label="Homework stops"></nav><p id="save" role="status"></p>
+<section id="cards"><h2>Vocabulary cards</h2><p>Say the meaning, then tap the card to turn it over.</p>
+<label for="deck">Choose a deck</label><select id="deck"></select><p id="card-count" aria-live="polite"></p>
+<button type="button" class="flip" aria-pressed="false"><span class="card"><span class="face front"><strong id="term"></strong><span>Tap to flip</span></span><span class="face back" aria-hidden="true"><strong id="meaning"></strong><span id="example"></span></span></span></button>
+<div class="buttons"><button id="prev">Previous card</button><button id="next">Next card</button></div>
+<p class="note"><strong>Quick review.</strong> Go <strong>by tram</strong> or <strong>on foot</strong>. A delay can make you <strong>furious</strong> (very angry). A cold platform can be <strong>absolutely freezing</strong> (very cold). Use <strong>very cold</strong> or <strong>absolutely freezing</strong>.</p>
+<p><a href="../transport-guide/">Open the transport reference</a></p></section>
+<section id="rides"><h2>Choose your ride</h2><p>Choose the transport word that fits each situation.</p></section>
+<section id="road"><h2>Read the road</h2><p>Type the missing word in each road expression.</p></section>
+<section id="journey"><h2>Plan the journey</h2><p>Choose the phrase that fits each message.</p></section>
+<section id="strong"><h2>React to the ride</h2><p>Choose the natural strong adjective phrase for each situation.</p></section>
+<section id="finish"><h2>Your route</h2><p>Say how you get to a place you visit often, how long it takes, and what can go wrong. Use two transport expressions and one strong adjective.</p>
+<details><summary>Show a model answer</summary><p>I get to the town centre by tram. It takes me about twenty minutes. During rush hour the roads are full, and the platform can be absolutely freezing in winter.</p></details></section></main>
+<script>
+const decks={"Vehicles and routes": [["coach", "a comfortable bus for long journeys", "We took a coach to Edinburgh. A coach can also be one carriage of a train."], ["ferry", "a boat that carries people or vehicles across water", "We took the ferry to the island."], ["lorry", "a large vehicle for carrying goods", "The lorry delivered the furniture. In American English, it’s a truck."], ["motorbike", "a two-wheeled vehicle with an engine", "She rides a motorbike to work."], ["motorway", "a wide, fast road between towns and cities", "We joined the motorway outside town. In American English, freeway is a common equivalent."], ["scooter", "here, a small motorbike with a low platform for your feet", "She rode a scooter through the city."], ["tram", "a vehicle that runs on rails, often along city streets", "Take the tram to the market."], ["the Underground", "London’s urban rail system, much of it below street level", "We went by Underground. In American English, subway is the usual general term."], ["van", "a smaller road vehicle for carrying goods or people", "A delivery van stopped outside."]], "On the road": [["car crash", "an accident involving a car", "A car crash blocked the road."], ["cycle lane", "part of a road set aside for cyclists", "Stay in the cycle lane."], ["parking fine", "money you must pay for parking illegally", "He got a parking fine."], ["pedestrian zone", "an area mostly reserved for people on foot", "The shops are in a pedestrian zone."], ["petrol station", "a place to buy fuel", "We stopped at a petrol station."], ["roadworks", "repair or construction work on a road", "There are roadworks near the bridge."], ["rush hour", "the busiest time when people travel to or from work", "Avoid driving during rush hour."], ["seat belt", "a strap that holds you safely in your seat", "Fasten your seat belt."], ["speed camera", "a camera that records vehicles going too fast", "There’s a speed camera near the school."], ["speed limit", "the maximum legal speed on a road", "The speed limit is 30 mph."], ["taxi rank", "a place where taxis wait for passengers", "Meet me at the taxi rank."], ["traffic lights", "coloured signals that control traffic", "Turn left at the traffic lights."], ["traffic jam", "a line of vehicles moving very slowly or stopped", "We got stuck in a traffic jam."], ["zebra crossing", "a place to cross the road marked with white stripes", "Use the zebra crossing."]], "Phrasal verbs": [["set off", "start a journey", "We set off at a quarter to eight (7:45)."], ["pick someone up", "go and collect someone", "Can you pick me up at a quarter past eight (8:15)?"], ["drop someone off", "take someone somewhere and leave them there", "She dropped us off at the station."], ["end up", "finally arrive somewhere or be in a situation, often unexpectedly", "We took the wrong road and ended up at the airport."], ["run out of", "use all of something so that none is left", "We ran out of petrol."], ["look out / watch out", "a warning to be careful", "Watch out! There’s a cyclist."]], "Strong adjectives": [["furious", "very angry", "I was absolutely furious when the bus left early."], ["freezing", "very cold", "The platform was absolutely freezing."], ["exhausted", "very tired", "We were completely exhausted after the journey."], ["starving", "very hungry", "I was starving after the long coach ride."]]};
+const by=id=>document.getElementById(id);
+const make=(tag,label='')=>Object.assign(document.createElement(tag),{textContent:label});
+const deck=by('deck'), flip=document.querySelector('.flip');
+Object.keys(decks).forEach(name=>deck.add(new Option(name,name)));
+let card=0;
+function showCard(){
+ const rows=decks[deck.value];
+ const [term,meaning,example]=rows[card];
+ by('term').textContent=term;by('meaning').textContent=meaning;by('example').textContent=example;
+ by('card-count').textContent='Card '+(card+1)+' of '+rows.length;
+ by('prev').disabled=card===0;by('next').disabled=card===rows.length-1;
+ turn(false);
+}
+function turn(back){
+ flip.setAttribute('aria-pressed',String(back));
+ flip.setAttribute('aria-label',back?by('meaning').textContent+'. '+by('example').textContent+' Flip to word.':by('term').textContent+'. Flip to meaning.');
+ flip.querySelector('.front').setAttribute('aria-hidden',String(back));
+ flip.querySelector('.back').setAttribute('aria-hidden',String(!back));
+}
+flip.onclick=()=>turn(flip.getAttribute('aria-pressed')==='false');
+deck.onchange=()=>{card=0;showCard();};
+by('prev').onclick=()=>{card--;showCard();};
+by('next').onclick=()=>{card++;showCard();};
+showCard();
+const exercises=[
+['rides','transportRides',[
+ ['A group needs a comfortable bus for a four-hour trip.','coach','van|coach|tram','A coach is built for longer trips.'],
+ ['We need to cross the water with our car.','ferry','ferry|tram|coach','A ferry can carry cars across water.'],
+ ['A supermarket needs a large vehicle for several tonnes of goods.','lorry','scooter|van|lorry','A lorry carries large or heavy loads.'],
+ ['A delivery driver needs a smaller vehicle for boxes.','van','coach|van|motorway','A van can carry small deliveries.'],
+ ['The vehicle runs along rails in the street.','tram','the Underground|tram|ferry','A tram can share city streets with road traffic.'],
+ ['In London, take this city rail network to avoid road traffic.','the Underground','motorway|coach|the Underground','The Underground serves London.'],
+ ['Join this fast road outside the city.','motorway','motorway|lorry|cycle lane','A motorway is a road.'],
+ ['She prefers a small motorised two-wheeler with a platform for her feet.','scooter','motorbike|scooter|van','A motor scooter typically has a platform for the rider’s feet.'],
+ ['He rides a large motorcycle, with his feet on pegs.','motorbike','van|motorbike|scooter','Motorbike and motorcycle mean the same thing.']
+]],
+['road','transportRoad',[
+ ['We barely moved for half an hour in a traffic ___.','jam','','A traffic jam is a queue of slow or stopped vehicles.'],
+ ['Fasten your seat ___ before we leave.','belt','','A seat belt holds you safely in your seat.'],
+ ['There are taxis waiting at the taxi ___.','rank','','A taxi rank is a place where taxis wait.'],
+ ['We need fuel. Is there a petrol ___ nearby?','station','','You can buy fuel at a petrol station.'],
+ ['Cross at the zebra ___. Look for the white stripes.','crossing','','Zebra crossings have white stripes.'],
+ ['The sign says 30. That’s the speed ___.','limit','','The speed limit is the fastest you may legally drive.'],
+ ['I parked where I shouldn’t and got a parking ___.','fine','','A fine is money you must pay for breaking a rule.']
+]],
+['journey','transportJourney',[
+ ['Let’s ___ at 7:45 so we miss rush hour.','set off','end up|set off|run out','Set off means start the journey.'],
+ ['I’m arriving at the station. Can you ___ at 8:15?','pick me up','pick up me|pick me up|pick me off','With a pronoun, say pick me up.'],
+ ['Check the address or we could ___ at the wrong station.','end up','look out|run out|end up','End up describes where you finally arrive.'],
+ ['We’re going to ___ petrol. Stop at the next station.','run out of','pick up|set off|run out of','Run out of means have none left.'],
+ ['How long ___ you to get to work on a normal day?','does it take','did it took|does it take|does it takes','Use does it take for a usual journey.'],
+ ['Yesterday it ___ me forty minutes to get home.','took','take|takes|took','Yesterday calls for the past form took.']
+]],
+['strong','transportStrong',[
+ ['The platform was icy, and I couldn’t feel my fingers. It was ___.','absolutely freezing','very freezing|absolutely freezing|really boiling','Freezing already means very cold.'],
+ ['After three trains and a long walk, I was ___.','completely exhausted','very exhausted|completely exhausted|absolutely delighted','Exhausted means very tired.'],
+ ['The driver left without us after we’d waited an hour. I was ___.','really furious','very furious|really furious|absolutely fascinated','Furious means very angry. Really works with strong adjectives.'],
+ ['I hadn’t eaten since breakfast. By the time the ferry arrived, I was ___.','absolutely starving','very starving|absolutely starving|really terrified','Starving means very hungry here.']
+]]];
+const track=new URLSearchParams(location.search).get('c')?.trim()?window.Track:null;
+const ready=new Map(),best=new Set();
+function updateRoute(){
+ by('progress').textContent=best.size+' of 4 stops reached · Score 80% to reach a stop';
+ document.querySelector('.street').style.setProperty('--position',best.size*25+'%');
+}
+function exercise([id,key,items]){
+ const form=make('form'), grid=make('div');grid.className='grid';form.append(grid);
+ const fields=items.map(([prompt,answer,options,why],i)=>{
+  const box=make('div');box.className='question';
+  const label=make('label',(i+1)+'. '+prompt);
+  const input=make(options?'select':'input');input.id=key+i;input.disabled=Boolean(track);label.htmlFor=input.id;
+  if(options)input.append(new Option('Choose an answer',''),...options.split('|').map(word=>new Option(word,word)));
+  else{input.autocomplete='off';input.spellcheck=false;}
+  const feedback=make('p');feedback.id=input.id+'-feedback';feedback.className='feedback';input.setAttribute('aria-describedby',feedback.id);
+  box.append(label,input,feedback);grid.append(box);
+  return {input,prompt,answer,why,feedback};
+ });
+ const actions=make('div');actions.className='buttons';
+ const check=make('button','Check answers'),reset=make('button','Start again'),result=make('p');
+ check.className='primary';check.disabled=reset.disabled=Boolean(track);reset.type='button';result.className='result';result.setAttribute('role','status');
+ actions.append(check,reset,result);form.append(actions);by(id).append(form);
+ let last;
+ function grade(values){
+  const valid=fields.map(({answer},i)=>answer.toLowerCase()===values[i].toLowerCase().replace(/\s+/g,' '));
+  const score=valid.filter(Boolean).length, passed=score/items.length>=.8;
+  fields.forEach(({input,feedback,why,answer},i)=>{
+   input.setAttribute('aria-invalid',String(!valid[i]));
+   feedback.textContent=valid[i]?'Correct. '+why:'Try again. '+why+' Answer: '+answer+'.';
+   feedback.classList.toggle('bad',!valid[i]);
+  });
+  result.textContent=score+' / '+items.length+' correct. '+(passed?'Stop reached.':'Review and try again.');
+  if(passed)best.add(key);
+  updateRoute();
+  return {valid,score};
+ }
+ form.onsubmit=event=>{
+  event.preventDefault();
+  const values=fields.map(({input})=>input.value.trim());
+  const missing=values.filter(value=>!value).length;
+  if(missing){result.textContent='Complete the remaining '+missing+' '+(missing===1?'answer.':'answers.');fields[values.indexOf('')].input.focus();return;}
+  const {valid,score}=grade(values), fingerprint=JSON.stringify(values);
+  if(last===fingerprint)return;
+  fields.forEach(({prompt,answer},i)=>track?.answer(key,i,prompt,values[i],answer,valid[i],score,items.length));
+  track?.finish(key,score,items.length);
+  last=fingerprint;
+ };
+ fields.forEach(({input,feedback})=>input.addEventListener('input',()=>{
+  feedback.textContent='';input.removeAttribute('aria-invalid');if(last)result.textContent='Answers changed. Check again when ready.';
+ }));
+ reset.onclick=()=>{
+  last=undefined;track?.reset(key);
+  fields.forEach(({input,feedback})=>{input.value='';input.removeAttribute('aria-invalid');feedback.textContent='';});
+  result.textContent='';fields[0].input.focus();
+ };
+ ready.set(key,saved=>{
+  const values=fields.map(({input},i)=>{input.value=saved?.answers?.[i]?.a??'';input.disabled=false;return input.value.trim();});
+  check.disabled=reset.disabled=false;
+  if(saved?.final&&values.every(Boolean)){grade(values);last=JSON.stringify(values);}
+ });
+}
+exercises.forEach(exercise);
+const stages=[['cards','Cards'],['rides','Vehicles'],['road','Road words'],['journey','Journey phrases'],['strong','Strong adjectives'],['finish','Your route']];
+const links=stages.map(([id,label],i)=>{
+ const link=make('a',label);link.href='#'+id;document.querySelector('nav').append(link);
+ const bar=make('div');bar.className='buttons pager';
+ for(const [offset,label] of [[-1,'Back'],[1,'Next']]){
+  const target=stages[i+offset];if(!target)continue;
+  const button=make('button',label+': '+target[1]);button.onclick=()=>{location.hash=target[0];};bar.append(button);
+ }
+ by(id).append(bar);return link;
+});
+function show(focus=false){
+ const current=Math.max(0,stages.findIndex(([id])=>location.hash==='#'+id));
+ stages.forEach(([id],i)=>{by(id).hidden=i!==current;if(i===current)links[i].setAttribute('aria-current','page');else links[i].removeAttribute('aria-current');});
+ if(focus){const h=by(stages[current][0]).querySelector('h2');h.tabIndex=-1;h.focus();}
+}
+addEventListener('hashchange',()=>show(true));show();updateRoute();
+async function boot(){
+ if(!track){by('save').textContent='Preview · Open from your student portal to share your results.';return;}
+ track.onStatus(state=>{by('save').textContent={idle:'Check answers to share your results with Polina.',saving:'Saving result…',saved:'Result saved.',offline:'Saved on this device. Sync will retry.'}[state]??'';});
+ try{const saved=await track.init('transport-route');ready.forEach((restore,key)=>restore(saved[key]));}
+ catch{by('save').textContent='Previous results could not be loaded.';ready.forEach(restore=>restore());}
+}
+boot();
+</script></body></html>
