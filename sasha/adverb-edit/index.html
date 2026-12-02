@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>The Adverb Edit</title>
-<script src="../../assets/config.js?v=adverb-edit-2"></script>
+<script src="../../assets/config.js?v=adverb-edit-3"></script>
 <script src="../../assets/portal.js?v=3"></script>
 <script src="../../assets/track.js?v=adverb-edit-1"></script>
 <style>
@@ -21,7 +21,7 @@ h3{font-size:1.25rem;margin:0 0 .4rem}
 p{margin:.45rem 0}
 nav,.controls,.tokens{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center}
 nav{margin:1rem 0 1.5rem}
-button,select,nav a{font:inherit;border:1px solid var(--line);border-radius:.5rem;padding:.45rem .7rem;background:var(--white);color:var(--blue);max-width:100%}
+button,select,input[type=text],nav a{font:inherit;border:1px solid var(--line);border-radius:.5rem;padding:.45rem .7rem;background:var(--white);color:var(--blue);max-width:100%}
 select{appearance:none;padding-right:2rem;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23173f70' stroke-width='2'/%3E%3C/svg%3E");background-position:right .55rem center;background-repeat:no-repeat}
 button,select{cursor:pointer}
 nav a{text-decoration:none}
@@ -38,6 +38,7 @@ nav a[aria-current],.primary,button[aria-pressed=true]{background:var(--blue);co
 fieldset{margin:.9rem 0}
 legend{font-weight:650;padding:0 .25rem;max-width:100%}
 label.choice{display:flex;gap:.6rem;align-items:baseline;padding:.25rem 0}
+input[type=text]{width:100%;padding:.55rem .7rem}
 input[type=radio]{flex:none;accent-color:var(--blue)}
 .feedback{margin:.3rem 0 0;font-weight:500;color:var(--green)}
 .feedback.wrong{color:var(--red)}
@@ -52,17 +53,26 @@ button:disabled,select:disabled{opacity:.6;cursor:default}
 <header>
 <h1>The Adverb Edit</h1>
 <p>Choose where an adverb belongs, and see how moving it can change the meaning.</p>
+<p><a href="../adverb-guide/" target="_blank" rel="noopener">Open the grammar guide</a></p>
 <p id="save" role="status">Loading…</p>
 </header>
 <nav aria-label="Homework sections">
-<a href="#guide">Grammar guide</a>
+
 <a href="#place">Place the adverb</a>
 <a href="#edit">Edit the sentence</a>
 <a href="#focus">Change the focus</a>
+<a href="#odd">Odd one out</a>
+<a href="#order">Build the sentence</a>
+<a href="#rewrite">Fix the adverb position</a>
 </nav>
-<section id="guide">
-<h2>Where do adverbs go?</h2>
-<p>An adverb can describe an action, modify an adjective or another adverb, or comment on a whole sentence. It can be one word (<em>often</em>) or a phrase (<em>once a week</em>).</p>
+<section id="place">
+<h2>Place the adverb</h2><p>Choose the most natural phrase for each gap.</p>
+</section>
+<section id="edit" hidden>
+<h2>Edit the sentence</h2><p>Choose the sentence with the most natural word order.</p>
+</section>
+<section id="focus" hidden>
+<h2>Change the focus</h2><p>Choose the sentence that matches the intended meaning.</p>
 <div class="demo">
 <h3>Move <em>only</em> to change the focus</h3>
 <div class="controls" id="demo-buttons">
@@ -72,24 +82,10 @@ button:disabled,select:disabled{opacity:.6;cursor:default}
 </div>
 <div aria-live="polite"><div class="tokens" id="demo-line"></div><p id="demo-meaning"></p></div>
 </div>
-<div class="cards">
-<article class="card"><h3>Manner · how?</h3><p>Usually after the verb or its object. In a passive sentence, it often goes before the past participle.</p><p class="example">She explained the changes <strong>clearly</strong>. The draft was <strong>carefully</strong> checked.</p></article>
-<article class="card"><h3>Frequency · how often?</h3><p>Before the main verb, after <em>be</em>, or after the first auxiliary. <em>Sometimes</em>, <em>usually</em> and <em>normally</em> can also start a sentence.</p><p class="example">I <strong>hardly ever</strong> print drafts. She’s <strong>always</strong> early. I would <strong>never</strong> have guessed.</p></article>
-<article class="card"><h3>Place and time · where and when?</h3><p>Usually at the end, with place before time. A time phrase can also go first to set the scene.</p><p class="example">We met <strong>at the café on Saturday</strong>. <strong>On Saturday</strong>, we met at the café.</p></article>
-<article class="card"><h3>Degree · how much?</h3><p><em>Almost</em> and <em>nearly</em> can come before the main verb. <em>Very</em>, <em>incredibly</em> and <em>extremely</em> go before adjectives or adverbs. With verbs, <em>a lot</em> and <em>much</em> usually come after the verb or its object. <em>Much</em> is especially common in negatives and questions. Use <em>a bit</em> or <em>a little</em> before an adjective or after a verb phrase.</p><p class="example">We’ve <strong>nearly</strong> finished. She speaks <strong>incredibly</strong> quickly. We talked <strong>a lot</strong>, but we didn’t decide <strong>much</strong>. I was <strong>a bit</strong> tired, so I rested <strong>a little</strong>.</p></article>
-<article class="card"><h3>Comment · what’s your take?</h3><p>Adverbs such as <em>fortunately</em>, <em>apparently</em> <em>ideally</em>, <em>basically</em>, <em>clearly</em> and <em>obviously</em> usually open a sentence or clause when they comment on the whole idea.</p><p class="example"><strong>Fortunately</strong>, we had a backup. <strong>Ideally</strong>, we’d finish today. <strong>Eventually</strong>, we found a solution. <em>Eventually</em> marks what happened in the end.</p></article>
-<article class="card"><h3>Other mid-position adverbs</h3><p><em>Just</em>, <em>even</em> and <em>probably</em> often go before the main verb or after an auxiliary. Put a focusing adverb close to the word you want to emphasise.</p><p class="example">I <strong>just</strong> need five minutes. She’ll <strong>probably</strong> join us. I didn’t <strong>even</strong> open the file.</p></article>
-</div>
 </section>
-<section id="place" hidden>
-<h2>Place the adverb</h2><p>Choose the most natural phrase for each gap.</p>
-</section>
-<section id="edit" hidden>
-<h2>Edit the sentence</h2><p>Choose the sentence with the most natural word order.</p>
-</section>
-<section id="focus" hidden>
-<h2>Change the focus</h2><p>Choose the sentence that matches the intended meaning.</p>
-</section>
+<section id="odd" hidden><h2>Odd one out</h2><p>Choose the word or phrase that doesn’t belong to the group.</p></section>
+<section id="order" hidden><h2>Build the sentence</h2><p>Use all the words to build a sentence. Put the adverb in its usual position.</p></section>
+<section id="rewrite" hidden><h2>Fix the adverb position</h2><p>Rewrite each sentence. Move the adverb or phrase that is out of place.</p></section>
 </main>
 <script>
 const byId = id => document.getElementById(id);
@@ -173,19 +169,246 @@ const focus = [
  ["An eight-year-old managed to finish it, which was surprising.", ["Even an eight-year-old finished it.", "An eight-year-old even finished it."], 0, "Even before the subject highlights who managed to finish it."],
  ["They did several things to help. Printing a spare copy was the surprising extra.", ["They even printed a spare copy.", "Even they printed a spare copy."], 0, "Even before printed highlights the action. Even they would highlight who did it."]
 ];
+const odd = [
+ [
+  "Time",
+  [
+   "all day",
+   "indoors",
+   "soon",
+   "tonight"
+  ],
+  1,
+  "Indoors tells you where. The others tell you when or for how long."
+ ],
+ [
+  "Place",
+  [
+   "here",
+   "in fact",
+   "in the park",
+   "outside"
+  ],
+  1,
+  "In fact comments on what is true. The others tell you where."
+ ],
+ [
+  "Manner",
+  [
+   "absolutely",
+   "fluently",
+   "rudely",
+   "slowly"
+  ],
+  0,
+  "Absolutely expresses degree. The others describe how someone does something."
+ ],
+ [
+  "Degree",
+  [
+   "a bit",
+   "almost",
+   "hard",
+   "very"
+  ],
+  2,
+  "Hard describes how someone works or tries. The others express degree."
+ ],
+ [
+  "Comment",
+  [
+   "clearly",
+   "fortunately",
+   "obviously",
+   "sometimes"
+  ],
+  3,
+  "Sometimes tells you how often. The others can comment on a whole statement."
+ ],
+ [
+  "Frequency",
+  [
+   "always",
+   "hardly ever",
+   "normally",
+   "straight away"
+  ],
+  3,
+  "Straight away means immediately and tells you when."
+ ]
+];
+const order = [
+ [
+  "I / umbrella / an / had / luckily / taken",
+  [
+   "Luckily, I had taken an umbrella.",
+   "I had luckily taken an umbrella."
+  ],
+  "Luckily usually goes first when it comments on the whole situation."
+ ],
+ [
+  "late / hardly ever / brother / is / my",
+  [
+   "My brother is hardly ever late."
+  ],
+  "Hardly ever follows the verb is."
+ ],
+ [
+  "parents / next year / are / his / retiring",
+  [
+   "His parents are retiring next year.",
+   "Next year, his parents are retiring."
+  ],
+  "Next year usually goes at the end. It can also open the sentence."
+ ],
+ [
+  "boy / rude / teacher / was / to / the / extremely / his",
+  [
+   "The boy was extremely rude to his teacher."
+  ],
+  "Extremely goes directly before rude."
+ ],
+ [
+  "dresses / my / stylishly / very / sister",
+  [
+   "My sister dresses very stylishly."
+  ],
+  "Very modifies stylishly. The phrase very stylishly goes after dresses."
+ ],
+ [
+  "is / James / apparently / moving / abroad",
+  [
+   "Apparently, James is moving abroad.",
+   "James is apparently moving abroad.",
+   "James is moving abroad, apparently."
+  ],
+  "Apparently usually opens the sentence when it comments on the whole idea. Mid-position is also natural here."
+ ],
+ [
+  "were / would / you / never / thought / I / have / 30",
+  [
+   "I would never have thought you were 30.",
+   "I would never have thought you were thirty."
+  ],
+  "Never goes after the first auxiliary, would."
+ ],
+ [
+  "packed / was / by a colleague / the vase / carefully",
+  [
+   "The vase was carefully packed by a colleague.",
+   "The vase was packed carefully by a colleague."
+  ],
+  "In the passive, carefully often goes between was and packed. Here it can also follow packed."
+ ],
+ [
+  "be / in five minutes / I’ll / there",
+  [
+   "I’ll be there in five minutes.",
+   "I will be there in five minutes.",
+   "In five minutes, I’ll be there.",
+   "In five minutes, I will be there."
+  ],
+  "There gives the place. In five minutes gives the time and usually follows it."
+ ],
+ [
+  "go / much / the / to / later / in / I / summer / bed",
+  [
+   "I go to bed much later in the summer.",
+   "In the summer, I go to bed much later."
+  ],
+  "Much goes before later. The time phrase in the summer can go at the end or the beginning."
+ ]
+];
+const rewrite = [
+ [
+  "He usually immediately gets up when his alarm rings.",
+  [
+   "He usually gets up immediately when his alarm rings.",
+   "He usually gets up immediately after his alarm rings."
+  ],
+  "Put immediately after gets up. Usually stays before the main verb."
+ ],
+ [
+  "Although she studies a lot, she goes rarely to the library.",
+  [
+   "Although she studies a lot, she rarely goes to the library."
+  ],
+  "Rarely goes before goes. A lot stays after studies."
+ ],
+ [
+  "I scratched my new bike unfortunately last week.",
+  [
+   "Unfortunately, I scratched my new bike last week.",
+   "I unfortunately scratched my new bike last week.",
+   "I scratched my new bike last week, unfortunately."
+  ],
+  "Unfortunately can open the sentence to comment on the whole event. Last week stays together as a time phrase."
+ ],
+ [
+  "Ideally, we should leave tomorrow early.",
+  [
+   "Ideally, we should leave early tomorrow."
+  ],
+  "Early tomorrow is the usual order for these two time expressions."
+ ],
+ [
+  "I can understand a word hardly when people speak English quickly.",
+  [
+   "I can hardly understand a word when people speak English quickly."
+  ],
+  "Hardly goes after can. Quickly stays after speak English."
+ ],
+ [
+  "Kevin nearly forgot yesterday his meeting with the designer.",
+  [
+   "Kevin nearly forgot his meeting with the designer yesterday.",
+   "Yesterday, Kevin nearly forgot his meeting with the designer."
+  ],
+  "Move yesterday out from between forgot and its object. Nearly stays before forgot."
+ ],
+ [
+  "She’s angry incredibly because her flatmate came home late last night.",
+  [
+   "She’s incredibly angry because her flatmate came home late last night.",
+   "She is incredibly angry because her flatmate came home late last night."
+  ],
+  "Incredibly goes directly before angry. Last night stays after late."
+ ],
+ [
+  "It surprisingly didn’t rain at all while we were in London.",
+  [
+   "Surprisingly, it didn’t rain at all while we were in London.",
+   "Surprisingly, it did not rain at all while we were in London."
+  ],
+  "For this exercise, put surprisingly first to make it a comment on the whole sentence. At all stays after rain."
+ ]
+];
 function make(tag, label = "") {
  const element = document.createElement(tag);
  element.textContent = label;
  return element;
 }
+function normalise(text) {
+ return text.toLowerCase().replace(/[‘’]/g, "'").replace(/[.!?,]/g, "").replace(/\s+/g, " ").trim();
+}
 function build(key, items, format) {
  const panel = byId(key);
- const rows = items.map(([question, options, correct, reason], index) => {
+ const rows = items.map((item, index) => {
+  const typed = format === "text";
+  const [question, options] = item;
+  const correct = typed ? 0 : item[2];
+  const reason = typed ? item[2] : item[3];
   const field = make("fieldset");
   field.append(make("legend", question));
   const select = format === "select" ? make("select") : null;
+  const input = typed ? make("input") : null;
   let radios = [];
-  if (select) {
+  if (input) {
+   input.type = "text";
+   input.setAttribute("aria-label", question);
+   input.autocomplete = "off";
+   field.append(input);
+  } else if (select) {
    select.setAttribute("aria-label", question);
    select.append(new Option("Choose…", ""));
    select.options[0].disabled = true;
@@ -212,9 +435,13 @@ function build(key, items, format) {
   panel.append(field);
   return {
    field, question, options, correct, reason, feedback,
-   read: () => select ? select.value : radios.find(radio => radio.checked)?.value || "",
+   read: () => input ? input.value.trim() : select ? select.value : radios.find(radio => radio.checked)?.value || "",
+   isCorrect: answer => typed ? options.some(model => normalise(model) === normalise(answer)) : answer === String(correct),
+   answerText: answer => typed ? answer : options[Number(answer)],
+   restore: answer => typed ? answer || "" : options.includes(answer) ? String(options.indexOf(answer)) : "",
    write(value) {
-    if (select) select.value = value;
+    if (input) input.value = value;
+    else if (select) select.value = value;
     else radios.forEach(radio => {radio.checked = radio.value === value;});
    }
   };
@@ -232,14 +459,14 @@ function build(key, items, format) {
  panel.append(actions);
  function grade(save) {
   const answers = rows.map(row => row.read());
-  const count = answers.filter((answer, i) => answer === String(rows[i].correct)).length;
+  const count = answers.filter((answer, i) => rows[i].isCorrect(answer)).length;
   rows.forEach((row, i) => {
    const answer = answers[i];
-   const ok = answer === String(row.correct);
+   const ok = row.isCorrect(answer);
    row.feedback.classList.toggle("wrong", !ok);
    row.feedback.textContent = ok ? "Correct. " + row.reason :
-    (answer ? "Try again. " : "Choose an answer. ") + (answer ? row.reason : "");
-   if (save && answer) Track?.answer(key + "Adverbs", i, row.question, row.options[Number(answer)], row.options[row.correct], ok, count, rows.length);
+    (answer ? "Try again. " : "Add an answer. ") + (answer ? row.reason + (format === "text" ? " Example: " + row.options[row.correct] : "") : "");
+   if (save && answer) Track?.answer(key + "Adverbs", i, row.question, row.answerText(answer), row.options[row.correct], ok, count, rows.length);
   });
   score.textContent = count + " / " + rows.length + " correct";
   if (save && answers.some(Boolean)) Track?.finish(key + "Adverbs", count, rows.length);
@@ -252,8 +479,7 @@ function build(key, items, format) {
  });
  return saved => {
   rows.forEach((row, index) => {
-   const selected = row.options.indexOf(saved?.answers?.[index]?.a);
-   row.write(selected < 0 ? "" : String(selected));
+   row.write(row.restore(saved?.answers?.[index]?.a));
    row.field.disabled = false;
   });
   check.disabled = reset.disabled = false;
@@ -263,6 +489,9 @@ function build(key, items, format) {
 const restorePlace = build("place", place, "select");
 const restoreEdit = build("edit", edit, "radio");
 const restoreFocus = build("focus", focus, "radio");
+const restoreOdd = build("odd", odd, "radio");
+const restoreOrder = build("order", order, "text");
+const restoreRewrite = build("rewrite", rewrite, "text");
 async function start() {
  const status = byId("save");
  if (!Track) status.textContent = "Preview. Open from your student portal to save results.";
@@ -275,6 +504,9 @@ async function start() {
  restorePlace(saved.placeAdverbs);
  restoreEdit(saved.editAdverbs);
  restoreFocus(saved.focusAdverbs);
+ restoreOdd(saved.oddAdverbs);
+ restoreOrder(saved.orderAdverbs);
+ restoreRewrite(saved.rewriteAdverbs);
 }
 start();
 </script>
