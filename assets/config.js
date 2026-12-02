@@ -5,6 +5,7 @@ window.PORTAL_CONFIG = {
 };
 // Exercises inside each material, used to show progress
 window.PORTAL_ACTIVITIES = {
+  "adverb-edit": { placeAdverbs: "Place the adverb", editAdverbs: "Edit the sentence" },
   "transport-route": { transportRides: "Choose your ride", transportRoad: "Read the road", transportJourney: "Plan the journey", transportStrong: "React to the ride" },
   environment: { environmentForms: "Choose the form", environmentGaps: "Complete the forecast", environmentQuestions: "Build questions", environmentEdit: "Edit the bulletin" },
   inventions: { inventionsForm: "Choose the form", inventionsDialogue: "Complete the dialogue", inventionsLabels: "Write museum labels" },
