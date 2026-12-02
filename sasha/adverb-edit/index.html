@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>The Adverb Edit</title>
-<script src="../../assets/config.js?v=adverb-edit-1"></script>
+<script src="../../assets/config.js?v=adverb-edit-2"></script>
 <script src="../../assets/portal.js?v=3"></script>
 <script src="../../assets/track.js?v=adverb-edit-1"></script>
 <style>
@@ -58,7 +58,7 @@ button:disabled,select:disabled{opacity:.6;cursor:default}
 <a href="#guide">Grammar guide</a>
 <a href="#place">Place the adverb</a>
 <a href="#edit">Edit the sentence</a>
-<a href="#say">Say it aloud</a>
+<a href="#focus">Change the focus</a>
 </nav>
 <section id="guide">
 <h2>Where do adverbs go?</h2>
@@ -76,8 +76,8 @@ button:disabled,select:disabled{opacity:.6;cursor:default}
 <article class="card"><h3>Manner · how?</h3><p>Usually after the verb or its object. In a passive sentence, it often goes before the past participle.</p><p class="example">She explained the changes <strong>clearly</strong>. The draft was <strong>carefully</strong> checked.</p></article>
 <article class="card"><h3>Frequency · how often?</h3><p>Before the main verb, after <em>be</em>, or after the first auxiliary. <em>Sometimes</em>, <em>usually</em> and <em>normally</em> can also start a sentence.</p><p class="example">I <strong>hardly ever</strong> print drafts. She’s <strong>always</strong> early. I would <strong>never</strong> have guessed.</p></article>
 <article class="card"><h3>Place and time · where and when?</h3><p>Usually at the end, with place before time. A time phrase can also go first to set the scene.</p><p class="example">We met <strong>at the café on Saturday</strong>. <strong>On Saturday</strong>, we met at the café.</p></article>
-<article class="card"><h3>Degree · how much?</h3><p><em>Almost</em> and <em>nearly</em> can come before the main verb. <em>Very</em>, <em>incredibly</em> and <em>extremely</em> go before adjectives or adverbs. With verbs, <em>a lot</em> and <em>much</em> usually come at the end. Use <em>a bit</em> or <em>a little</em> before an adjective or after a verb phrase.</p><p class="example">We’ve <strong>nearly</strong> finished. She speaks <strong>incredibly</strong> quickly. We talked <strong>a lot</strong>. I was <strong>a bit</strong> tired, so I rested <strong>a little</strong>.</p></article>
-<article class="card"><h3>Comment · what’s your take?</h3><p>Adverbs such as <em>fortunately</em>, <em>apparently</em> and <em>ideally</em> usually open a sentence or clause when they comment on the whole idea.</p><p class="example"><strong>Fortunately</strong>, we had a backup. <strong>Ideally</strong>, we’d finish today.</p></article>
+<article class="card"><h3>Degree · how much?</h3><p><em>Almost</em> and <em>nearly</em> can come before the main verb. <em>Very</em>, <em>incredibly</em> and <em>extremely</em> go before adjectives or adverbs. With verbs, <em>a lot</em> and <em>much</em> usually come after the verb or its object. <em>Much</em> is especially common in negatives and questions. Use <em>a bit</em> or <em>a little</em> before an adjective or after a verb phrase.</p><p class="example">We’ve <strong>nearly</strong> finished. She speaks <strong>incredibly</strong> quickly. We talked <strong>a lot</strong>, but we didn’t decide <strong>much</strong>. I was <strong>a bit</strong> tired, so I rested <strong>a little</strong>.</p></article>
+<article class="card"><h3>Comment · what’s your take?</h3><p>Adverbs such as <em>fortunately</em>, <em>apparently</em> <em>ideally</em>, <em>basically</em>, <em>clearly</em> and <em>obviously</em> usually open a sentence or clause when they comment on the whole idea.</p><p class="example"><strong>Fortunately</strong>, we had a backup. <strong>Ideally</strong>, we’d finish today. <strong>Eventually</strong>, we found a solution. <em>Eventually</em> marks what happened in the end.</p></article>
 <article class="card"><h3>Other mid-position adverbs</h3><p><em>Just</em>, <em>even</em> and <em>probably</em> often go before the main verb or after an auxiliary. Put a focusing adverb close to the word you want to emphasise.</p><p class="example">I <strong>just</strong> need five minutes. She’ll <strong>probably</strong> join us. I didn’t <strong>even</strong> open the file.</p></article>
 </div>
 </section>
@@ -87,11 +87,8 @@ button:disabled,select:disabled{opacity:.6;cursor:default}
 <section id="edit" hidden>
 <h2>Edit the sentence</h2><p>Choose the sentence with the most natural word order.</p>
 </section>
-<section id="say" hidden>
-<h2>Say it aloud</h2>
-<p>Describe a change of plans that worked out well. Take four or five sentences. Use a comment adverb, an adverb of frequency and a phrase that gives the place and time.</p>
-<details><summary>Show useful phrases</summary><p><em>Apparently, …</em> · <em>I hardly ever …</em> · <em>We ended up meeting at … on …</em> · <em>Fortunately, …</em></p></details>
-<details><summary>Show a full example</summary><p>Apparently, our usual café was closed for a private event. I hardly ever go to the other side of town, but a friend recommended a bakery there. We ended up meeting at the bakery on Saturday afternoon. Fortunately, they still had a table for us. I liked the place a lot.</p></details>
+<section id="focus" hidden>
+<h2>Change the focus</h2><p>Choose the sentence that matches the intended meaning.</p>
 </section>
 </main>
 <script>
@@ -140,7 +137,15 @@ const place = [
  ["We’re meeting ___ to plan the trip. (at my place / on Friday)", ["at my place on Friday","on at my place Friday","at Friday on my place"], 0, "Put the place before the time when both come together."],
  ["I’ve ___ packing. I just need to add my charger. (almost)", ["finished almost","almost finished","almost have finish"], 1, "Almost goes before finished and means the job is close to completion."],
  ["We ___ when the shop gets busy. (hardly ever)", ["hardly ever get a quiet moment","get hardly a quiet moment ever","get a quiet hardly ever moment"], 0, "Hardly ever goes before the main verb get."],
- ["I ___ before we left. (a little)", ["a little felt tired","felt tired a littlely","felt a little tired"], 2, "A little goes directly before the adjective tired."]
+ ["I ___ before we left. (a little)", ["a little felt tired","felt tired a littlely","felt a little tired"], 2, "A little goes directly before the adjective tired."],
+ ["My sister ___ for our Sunday walk. (often)", ["is often late", "often late is", "is late for often"], 0, "After be is the usual position for often."],
+ ["The invitation ___ before anyone noticed the wrong date. (accidentally)", ["was sent before accidentally", "accidentally sent was", "was accidentally sent"], 2, "Accidentally fits after was and before the participle sent."],
+ ["I ___ the last part of the film. (nearly)", ["missed the nearly", "nearly missed", "nearly the missed"], 1, "Nearly goes before missed and means I came close to missing it."],
+ ["We didn’t ___ during the first half of the film. (much)", ["talk during much", "much during talk", "talk much"], 2, "Much can follow talk in a negative sentence."],
+ ["The train was ___, so we had time for coffee. (a bit)", ["a bit late", "a late bit", "bit a late"], 0, "A bit goes directly before the adjective late."],
+ ["Would you ___ before we go? (a little)", ["rest a little", "rest before a little", "a rest little"], 0, "Here a little tells us how much to rest and follows the verb."],
+ ["The library will ___ on Thursday. (probably)", ["probably be closed", "be closed on probably", "closed probably be"], 0, "Probably normally follows the auxiliary will."],
+ ["I’ve ___ a new lamp for the living room. (just / really)", ["bought a really just nice", "just bought a really nice", "just really bought a nice"], 1, "Just comes before bought. Really goes directly before nice."]
 ];
 const edit = [
  ["The film · degree", ["I enjoyed a lot the film.","I enjoyed the film a lot.","I enjoyed the a lot film."], 1, "A lot follows the verb and its object, the film."],
@@ -148,7 +153,25 @@ const edit = [
  ["The café · frequency with be", ["This café usually quiet is in the morning.","This café is quiet usually in the morning at.","This café is usually quiet in the morning."], 2, "Usually follows is and comes before quiet."],
  ["The stairs · modifying an adverb", ["She climbed very quietly up the stairs.","She climbed quietly very up the stairs.","She very climbed quietly up the stairs."], 0, "Very goes directly before quietly, the adverb it modifies."],
  ["The reply · mid-position", ["I didn’t open even the message before replying it to.","I didn’t even open the message before replying.","I even didn’t opened the message before replying."], 1, "Even goes after didn’t and highlights the surprising action she skipped."],
- ["The meeting · probability and time", ["We’ll tomorrow discuss probably it.","We’ll discuss tomorrow probably it.","We’ll probably discuss it tomorrow."], 2, "Probably follows will, and tomorrow comes at the end."]
+ ["The meeting · probability and time", ["We’ll tomorrow discuss probably it.","We’ll discuss tomorrow probably it.","We’ll probably discuss it tomorrow."], 2, "Probably follows will, and tomorrow comes at the end."],
+ ["The delayed delivery · comment and time", ["Unfortunately, the parcel didn’t arrive yesterday.", "The parcel didn’t unfortunately yesterday arrive.", "The parcel didn’t arrive the unfortunately yesterday."], 0, "Unfortunately comments on the whole sentence. Yesterday goes naturally at the end."],
+ ["After work · place before time", ["Meet me outside at the cinema six.", "Meet me outside the cinema at six.", "Meet me at the outside cinema six."], 1, "Outside the cinema gives the place. At six gives the time."],
+ ["A quick explanation · manner", ["She explained the clearly instructions.", "She explained the instructions clear.", "She explained the instructions clearly."], 2, "The object the instructions stays together after explained. Clearly goes after the object."],
+ ["A surprise · frequency with two auxiliaries", ["I could never have predicted that ending.", "I could have predicted never that ending it.", "I never could predicted have that ending."], 0, "Never follows the first auxiliary could."],
+ ["A quiet day · frequency at the start", ["Usually, I work from home on Fridays.", "I from home usually on Fridays work it.", "Usually I work from on Fridays home."], 0, "Usually can start a sentence. On Fridays gives the time."],
+ ["A familiar route · time at the start", ["We in the morning walked the park across it.", "In the morning, we walked across the park.", "We walked across the in the morning park."], 1, "The time phrase can start the sentence to set the scene."],
+ ["A late booking · comment and degree", ["Luckily, we got the last tickets. We missed the nearly train.", "Luckily, we got the last tickets. We missed nearly the train.", "Luckily, we got the last tickets. We nearly missed the train."], 2, "Luckily comments on getting the tickets. Nearly goes just before missed."],
+ ["After the party · frequency and degree", ["I rarely stay up that late, so I was incredibly tired.", "I stay up rarely that late, so I was tired incredibly.", "I stay rarely up that late, so I was incredibly tired."], 0, "Rarely goes before stay. Incredibly goes before the adjective tired."]
+];
+const focus = [
+ ["Nobody except Maya edited the headline.", ["Only Maya edited the headline.", "Maya edited only the headline."], 0, "Only comes before Maya to focus on the person."],
+ ["Maya left the rest of the article untouched.", ["Only Maya edited the headline.", "Maya edited only the headline."], 1, "Only comes before the headline to focus on what Maya edited."],
+ ["I sent the draft to Nina and to nobody else.", ["Only I sent the draft to Nina.", "I sent the draft only to Nina."], 1, "Only focuses on the recipient, Nina."],
+ ["I was the sole person who sent Nina the draft.", ["Only I sent the draft to Nina.", "I sent the draft only to Nina."], 0, "Only comes before I to identify who sent it."],
+ ["They’re open on weekdays and closed on weekends.", ["They’re open only on weekdays.", "Only they’re open on weekdays."], 0, "Only on weekdays limits the opening times."],
+ ["The blue jacket is the sole item she packed.", ["Only she packed the blue jacket.", "She packed only the blue jacket."], 1, "Only goes before the blue jacket to limit what she packed."],
+ ["An eight-year-old managed to finish it, which was surprising.", ["Even an eight-year-old finished it.", "An eight-year-old even finished it."], 0, "Even before the subject highlights who managed to finish it."],
+ ["They did several things to help. Printing a spare copy was the surprising extra.", ["They even printed a spare copy.", "Even they printed a spare copy."], 0, "Even before printed highlights the action. Even they would highlight who did it."]
 ];
 function make(tag, label = "") {
  const element = document.createElement(tag);
@@ -239,6 +262,7 @@ function build(key, items, format) {
 }
 const restorePlace = build("place", place, "select");
 const restoreEdit = build("edit", edit, "radio");
+const restoreFocus = build("focus", focus, "radio");
 async function start() {
  const status = byId("save");
  if (!Track) status.textContent = "Preview. Open from your student portal to save results.";
@@ -250,6 +274,7 @@ async function start() {
  catch { status.textContent = "Saved answers could not be loaded."; }
  restorePlace(saved.placeAdverbs);
  restoreEdit(saved.editAdverbs);
+ restoreFocus(saved.focusAdverbs);
 }
 start();
 </script>
