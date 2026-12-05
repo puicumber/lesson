@@ -36,6 +36,8 @@ footer{display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap;margi
 <nav role="tablist" aria-label="Lesson stages">
 <button type="button" role="tab" id="tab-hello" aria-controls="hello" aria-selected="true">Check in</button>
 <button type="button" role="tab" id="tab-words" aria-controls="words" aria-selected="false" tabindex="-1">Phrases</button>
+<button type="button" role="tab" id="tab-reading" aria-controls="reading" aria-selected="false" tabindex="-1">Reading</button>
+<button type="button" role="tab" id="tab-recall" aria-controls="recall" aria-selected="false" tabindex="-1">Word practice</button>
 <button type="button" role="tab" id="tab-plans" aria-controls="plans" aria-selected="false" tabindex="-1">Plans</button>
 <button type="button" role="tab" id="tab-food" aria-controls="food" aria-selected="false" tabindex="-1">Delivery</button>
 <button type="button" role="tab" id="tab-voice" aria-controls="voice" aria-selected="false" tabindex="-1">Voice note</button>
@@ -59,6 +61,42 @@ footer{display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap;margi
 <details class="card"><summary>А как насчёт лапши?</summary><p><strong>What about noodles?</strong> · <strong>Sounds good!</strong></p></details>
 </div>
 <p class="speak"><strong>Say it</strong> · Finish two sentences about yourself. <em>I feel like … / I’m in the mood for …</em></p>
+</section>
+<section id="reading" role="tabpanel" aria-labelledby="tab-reading" hidden>
+<h2>The evening that changed</h2>
+<p>Before you read, think of a time you changed your plans. What happened?</p>
+<article class="card">
+<p>On Friday, Ella finished work early. Her friend Nina wanted to go out, but it was cold and rainy. Ella sent her a message: “Let’s <strong>stay in</strong> tonight. Do you want to come over?”</p>
+<p>Nina came over at seven. They wanted to make pizza, but they opened the fridge and saw two eggs and some milk. “There’s <strong>nothing in the fridge</strong> for pizza,” Ella said. “Let’s <strong>order takeaway</strong>.”</p>
+<p>Pizza was £16. “That’s <strong>too expensive</strong>,” said Nina. “What about noodles?” The noodles were £10, so they ordered them. Then they found a comedy to watch.</p>
+<p>On Saturday, Nina sent Ella a message: “I had a lovely evening. Let’s do it again!”</p>
+</article>
+<h3>Read for the main idea</h3>
+<p>What is the story mainly about? Say which title fits best and why.</p>
+<ul><li>A Friday at work</li><li>A change of plans</li><li>A trip to the shops</li></ul>
+<h3>Read again</h3>
+<ol><li>Why did Ella want to stay home?</li><li>What food did they find in the fridge?</li><li>Why didn’t they order pizza?</li><li>What did they order in the end?</li></ol>
+<details class="card"><summary>Show answers</summary><p><strong>Main idea</strong> · A change of plans.</p><p><strong>Details</strong> · It was cold and rainy. · Two eggs and some milk. · It was too expensive. · Noodles.</p></details>
+<p class="speak"><strong>Say it</strong> · Tell the story in three steps. <em>First … / Then … / In the end …</em></p>
+</section>
+<section id="recall" role="tabpanel" aria-labelledby="tab-recall" hidden>
+<h2>Make the phrases yours</h2>
+<p>Find these phrases in the story. Say what each one means, then open the card and check.</p>
+<div class="grid">
+<details class="card"><summary>stay in</summary><p>Остаться дома. <em>I want to stay in tonight.</em></p></details>
+<details class="card"><summary>come over</summary><p>Зайти в гости. <em>Do you want to come over?</em></p></details>
+<details class="card"><summary>There’s nothing in the fridge.</summary><p>В холодильнике ничего нет. <em>There’s nothing in the fridge. Let’s order dinner.</em></p></details>
+<details class="card"><summary>order takeaway</summary><p>Заказать готовую еду. <em>Let’s order takeaway tonight.</em></p></details>
+<details class="card"><summary>too expensive</summary><p>Слишком дорого. <em>£16? That’s too expensive.</em></p></details>
+</div>
+<h3>Now say it from memory</h3>
+<p>Close the cards. Finish each line out loud, then reveal a possible answer.</p>
+<details class="bubble"><summary>It’s raining. I want to …</summary><p>I want to <strong>stay in</strong>.</p></details>
+<details class="bubble"><summary>Invite a friend to your place. Do you want to …?</summary><p>Do you want to <strong>come over</strong>?</p></details>
+<details class="bubble"><summary>You open the fridge. It’s empty. There’s …</summary><p><strong>There’s nothing in the fridge.</strong></p></details>
+<details class="bubble"><summary>You don’t want to cook. Let’s …</summary><p>Let’s <strong>order takeaway</strong>.</p></details>
+<details class="bubble"><summary>You have £12. The pizza is £16. That’s …</summary><p>That’s <strong>too expensive</strong>.</p></details>
+<p class="speak"><strong>Say it</strong> · Invite your friend over and suggest dinner. Your friend says the first option costs too much. Offer something else.</p>
 </section>
 <section id="plans" role="tabpanel" aria-labelledby="tab-plans" hidden>
 <h2>Who’s up for a film?</h2>
@@ -112,6 +150,7 @@ footer{display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap;margi
 <p>Read only your own card. Then start a chat and agree on dinner and a film.</p>
 <details class="card"><summary>Friend A</summary><p>You finished work early. You want to watch a comedy. You have £12 for food.</p></details>
 <details class="card"><summary>Friend B</summary><p>You didn’t sleep well. You want to stay in. You can make pasta, but you don’t want to watch a scary film.</p></details>
+<p>One last memory check. Take turns saying a line for each cue: <strong>rain · invite a friend · empty fridge · £16 pizza</strong>.</p>
 <p class="speak"><strong>Say it</strong> · One last check-in, as yourself. <em>How are you doing?</em> Give one real detail and ask back.</p>
 </section>
 <footer><button type="button" id="previous" hidden>Previous stage</button><button type="button" id="next">Next stage</button></footer>
