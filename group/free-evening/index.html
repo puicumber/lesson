@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A Free Evening</title>
+<style>
+:root{color-scheme:dark;--night:#171631;--panel:#25244a;--edge:#74719a;--paper:#fff6e8;--ink:#221c35;--lime:#e8f69a;--pink:#ffb7d0}
+*{box-sizing:border-box}
+body{margin:0;color:var(--paper);font:1.04rem/1.5 system-ui,sans-serif;background:radial-gradient(ellipse at 86% 0%,#4a2d60,transparent 58%),var(--night);min-height:100vh}
+main{width:min(68rem,100% - 2rem);margin:auto;padding:2rem 0 3rem}
+header{margin-bottom:1.45rem;border-bottom:1px dashed var(--edge);padding-bottom:1.3rem}
+h1,h2,h3,p{margin:0 0 .7rem}h1,h2{line-height:1.06;font-weight:850;letter-spacing:-.05em}
+h1{font-size:clamp(3.2rem,9vw,6.8rem);color:var(--lime)}h2{font-size:clamp(2rem,5vw,3.8rem)}
+nav,.row{display:flex;flex-wrap:wrap;gap:.55rem}nav{margin-bottom:1rem}
+button,summary{cursor:pointer}button{font:inherit;font-weight:650;border:1px solid var(--edge);border-radius:.7rem;padding:.52rem .8rem;background:var(--night);color:var(--paper)}
+button:hover{border-color:var(--lime)}button[aria-selected=true],button[aria-pressed=true],.primary{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+section{padding:clamp(1rem,3vw,2rem);border:1px solid var(--edge);background:var(--panel);border-radius:1.5rem}
+[hidden]{display:none!important}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.8rem;margin:.9rem 0}
+.card,.bubble{background:var(--paper);color:var(--ink);border-radius:.9rem;padding:.9rem 1rem;margin:.7rem 0;overflow-wrap:anywhere}
+.grid .card{margin:0}.bubble{max-width:39rem;border-bottom-left-radius:.2rem}.out{margin-left:auto;background:#ede2ff;border-radius:.9rem .9rem .2rem .9rem}
+.speak{border-left:4px solid var(--lime);padding:.5rem .85rem;margin:1.1rem 0 0;background:#191830;border-radius:.35rem}
+details{margin:.65rem 0}summary{font-weight:700}details p:first-of-type{margin-top:.55rem}.card p:last-child,.bubble p:last-child{margin-bottom:0}
+.ticket{border-bottom:4px solid #d586ad}.poster{min-height:10rem;display:flex;flex-direction:column;justify-content:end;background:linear-gradient(145deg,#fbd7a7,#ffb5cd)}
+.poster:nth-child(2){background:linear-gradient(145deg,#bdc6ff,#e1f3fd)}.poster:nth-child(3){background:linear-gradient(145deg,#c7e9be,#f3f6ad)}
+.poster span{font-size:2rem;line-height:1}.wave{letter-spacing:.13em;color:var(--pink);font-weight:800}.status{margin-top:.55rem}
+footer{display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+@media(max-width:480px){main{width:calc(100% - 1rem);padding-top:1rem}nav button{flex:1 1 28%}section{border-radius:1rem}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>A Free Evening</h1><p>Make plans with a friend. See what happens when the plans change.</p></header>
+<nav role="tablist" aria-label="Lesson stages">
+<button type="button" role="tab" id="tab-hello" aria-controls="hello" aria-selected="true">Check in</button>
+<button type="button" role="tab" id="tab-words" aria-controls="words" aria-selected="false" tabindex="-1">Phrases</button>
+<button type="button" role="tab" id="tab-plans" aria-controls="plans" aria-selected="false" tabindex="-1">Plans</button>
+<button type="button" role="tab" id="tab-food" aria-controls="food" aria-selected="false" tabindex="-1">Delivery</button>
+<button type="button" role="tab" id="tab-voice" aria-controls="voice" aria-selected="false" tabindex="-1">Voice note</button>
+<button type="button" role="tab" id="tab-films" aria-controls="films" aria-selected="false" tabindex="-1">Films</button>
+<button type="button" role="tab" id="tab-finish" aria-controls="finish" aria-selected="false" tabindex="-1">Your turn</button>
+</nav>
+<section id="hello" role="tabpanel" aria-labelledby="tab-hello">
+<h2>A new message</h2><p class="bubble"><strong>Hey! How are you doing?</strong></p>
+<p>Answer about your day. Add one true detail and ask back.</p>
+<details class="card"><summary>Show a model</summary><p>I’m a bit tired. I had a busy day. How about you?</p></details>
+<p class="speak"><strong>Say it</strong> · What do you usually do when you’re tired after work?</p>
+</section>
+<section id="words" role="tabpanel" aria-labelledby="tab-words" hidden>
+<h2>What do you feel like?</h2><p>Read the examples. Then close the cards and say what you remember.</p>
+<div class="grid">
+<details class="card"><summary>Остаться дома</summary><p><strong>I want to stay in.</strong> I’m tired. I want to stay in tonight.</p></details>
+<details class="card"><summary>Хочется посмотреть комедию</summary><p><strong>I feel like watching a comedy.</strong> I want something funny.</p></details>
+<details class="card"><summary>Давай закажем еду</summary><p><strong>Let’s order takeaway.</strong> There’s nothing in the fridge.</p></details>
+<details class="card"><summary>Чего тебе хочется поесть?</summary><p><strong>What do you feel like eating?</strong> I’m in the mood for pizza.</p></details>
+<details class="card"><summary>Слишком дорого</summary><p><strong>That’s too expensive.</strong> £14? I only have £12.</p></details>
+<details class="card"><summary>А как насчёт лапши?</summary><p><strong>What about noodles?</strong> · <strong>Sounds good!</strong></p></details>
+</div>
+<p class="speak"><strong>Say it</strong> · Finish two sentences about yourself. <em>I feel like … / I’m in the mood for …</em></p>
+</section>
+<section id="plans" role="tabpanel" aria-labelledby="tab-plans" hidden>
+<h2>Who’s up for a film?</h2>
+<p>Open the messages. Who wants something funny? Who needs food? Who wants to stay home?</p>
+<details class="bubble"><summary>Mia</summary><p>I’m a bit tired. I didn’t sleep well. I want to stay in tonight.</p></details>
+<details class="bubble"><summary>Sam</summary><p>Pretty good! I finished work early. I feel like watching something funny.</p></details>
+<details class="bubble"><summary>Kate</summary><p>I’m okay. I had a busy day. I’m hungry, and there’s nothing in the fridge.</p></details>
+<h3>Change the plan</h3><div class="row" data-picker="change">
+<button type="button" aria-pressed="false" data-key="0">Cook dinner</button><button type="button" aria-pressed="false" data-key="1">Go out</button><button type="button" aria-pressed="false" data-key="2">Watch a scary film</button>
+</div>
+<p class="bubble out" id="change" aria-live="polite">Pick a plan to see what goes wrong.</p>
+<p class="speak"><strong>Say it</strong> · Suggest a new plan. Give a reason if you can.</p>
+</section>
+<section id="food" role="tabpanel" aria-labelledby="tab-food" hidden>
+<h2>Order dinner</h2>
+<details class="card"><summary>Warm-up · Guess the dish</summary><p>Pizza · noodles · soup · burgers</p><p>Ask <strong>What do you feel like eating?</strong> Your teacher describes one dish. Guess it, then swap roles.</p></details>
+<p>You have <strong>£12</strong> and <strong>25 minutes</strong>. What can you order?</p>
+<div class="grid">
+<article class="card ticket"><h3>Pizza</h3><p>£14 · 20 min</p></article>
+<article class="card ticket"><h3>Noodles</h3><p>£10 · 25 min</p></article>
+<article class="card ticket"><h3>Burgers</h3><p>£12 · 40 min</p></article>
+</div>
+<details class="card"><summary>Show useful replies</summary><p>That’s too expensive. / That takes too long. / What about noodles?</p></details>
+<button type="button" class="primary" data-toggle="delivery-twist" aria-expanded="false" aria-controls="delivery-twist">Open delivery update</button>
+<div id="delivery-twist" class="bubble out" hidden><p><strong>Noodle House is closed tonight.</strong></p><p>New option · Tomato soup · £9 · 15 min</p></div>
+<p class="speak"><strong>Say it</strong> · Ask your friend what they want. Compare two options and agree on a new order.</p>
+</section>
+<section id="voice" role="tabpanel" aria-labelledby="tab-voice" hidden>
+<h2>A voice note from Mia</h2>
+<p>Listen once. Is Mia coming over? Listen again. What time? What does she want to drink?</p>
+<p class="wave" aria-hidden="true">▂ ▄ ▆ ▃ ▇ ▅ ▂ ▅ ▇ ▃ ▅ ▂</p>
+<div class="row"><button type="button" class="primary" id="play">Play voice note</button></div>
+<p id="voice-status" class="status" role="status"></p>
+<details class="card"><summary>Transcript · ready to read aloud</summary><p id="transcript">Hey! I can come at eight. I’ve already had dinner, but I’d love some tea. What are you watching?</p></details>
+<details class="card"><summary>Help me reply</summary><p>Come at eight! / Do you want some tea? / We’re watching a comedy.</p></details>
+<p class="speak"><strong>Say it</strong> · Reply to Mia. Use the clues <em>8:00 · tea · film</em>.</p>
+</section>
+<section id="films" role="tabpanel" aria-labelledby="tab-films" hidden>
+<h2>Pick a film</h2><p>Read the posters. Choose a film, then ask what your friend thinks.</p>
+<div class="grid">
+<article class="card poster"><span aria-hidden="true">🍕</span><h3>Pizza for Two</h3><p>Comedy · Two friends get the wrong pizza.</p></article>
+<article class="card poster"><span aria-hidden="true">🚪</span><h3>The Door at Midnight</h3><p>Horror · Someone knocks. Nobody is there.</p></article>
+<article class="card poster"><span aria-hidden="true">🐈</span><h3>Cat on the Train</h3><p>Adventure · A cat takes the train to the seaside.</p></article>
+</div>
+<div class="row" data-picker="film"><button type="button" data-key="0" aria-pressed="false">Pizza for Two</button><button type="button" data-key="1" aria-pressed="false">The Door at Midnight</button><button type="button" data-key="2" aria-pressed="false">Cat on the Train</button></div>
+<p class="bubble out" id="film" aria-live="polite">Pick a film to get your friend’s reply.</p>
+<p class="speak"><strong>Say it</strong> · Agree or suggest something else. Try <em>This one looks funny / scary / interesting.</em></p>
+</section>
+<section id="finish" role="tabpanel" aria-labelledby="tab-finish" hidden>
+<h2>Make it a real conversation</h2>
+<p>Read only your own card. Then start a chat and agree on dinner and a film.</p>
+<details class="card"><summary>Friend A</summary><p>You finished work early. You want to watch a comedy. You have £12 for food.</p></details>
+<details class="card"><summary>Friend B</summary><p>You didn’t sleep well. You want to stay in. You can make pasta, but you don’t want to watch a scary film.</p></details>
+<p class="speak"><strong>Say it</strong> · One last check-in, as yourself. <em>How are you doing?</em> Give one real detail and ask back.</p>
+</section>
+<footer><button type="button" id="previous" hidden>Previous stage</button><button type="button" id="next">Next stage</button></footer>
+</main>
+<script>
+const tabs = [...document.querySelectorAll('[role=tab]')];
+const previous = document.querySelector('#previous');
+const next = document.querySelector('#next');
+const status = document.querySelector('#voice-status');
+const speech = window.speechSynthesis;
+let stage = 0;
+function selectStage(index) {
+  if (tabs[stage].id === 'tab-voice' && index !== stage) {
+    speech?.cancel();
+    status.textContent = '';
+  }
+  stage = index;
+  tabs.forEach((tab, position) => {
+    const active = position === index;
+    tab.setAttribute('aria-selected', String(active));
+    tab.tabIndex = active ? 0 : -1;
+    document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+  });
+  previous.hidden = index === 0;
+  next.hidden = index === tabs.length - 1;
+  tabs[index].focus();
+}
+tabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => selectStage(index));
+  tab.addEventListener('keydown', event => {
+    const positions = { ArrowRight: (index + 1) % tabs.length, ArrowLeft: (index + tabs.length - 1) % tabs.length, Home: 0, End: tabs.length - 1 };
+    if (!Object.hasOwn(positions, event.key)) return;
+    event.preventDefault();
+    selectStage(positions[event.key]);
+  });
+});
+function moveStage(index) {
+  selectStage(index);
+  document.querySelector('nav').scrollIntoView({block:'start'});
+}
+previous.addEventListener('click', () => moveStage(stage - 1));
+next.addEventListener('click', () => moveStage(stage + 1));
+const replies = {
+  change: ['There’s nothing in the fridge.', 'Your friend is really tired.', 'Your friend wants something funny.'],
+  film: ['I like comedies. Sounds good!', 'That looks too scary. What about something funny?', 'That looks fun! Do you want to watch it?']
+};
+for (const picker of document.querySelectorAll('[data-picker]')) {
+  const name = picker.dataset.picker;
+  const buttons = [...picker.querySelectorAll('button')];
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      buttons.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
+      document.getElementById(name).textContent = replies[name][Number(button.dataset.key)];
+    });
+  }
+}
+const toggle = document.querySelector('[data-toggle]');
+toggle.addEventListener('click', () => {
+  const notice = document.getElementById(toggle.dataset.toggle);
+  notice.hidden = !notice.hidden;
+  toggle.setAttribute('aria-expanded', String(!notice.hidden));
+  toggle.textContent = notice.hidden ? 'Open delivery update' : 'Hide delivery update';
+});
+document.querySelector('#play').addEventListener('click', () => {
+  const fallback = 'Audio is unavailable. Your teacher can read the transcript aloud.';
+  if (!speech || !window.SpeechSynthesisUtterance) {
+    status.textContent = fallback;
+    return;
+  }
+  speech.cancel();
+  const line = new SpeechSynthesisUtterance(document.querySelector('#transcript').textContent);
+  line.lang = 'en-GB';
+  line.rate = .83;
+  line.onstart = () => { status.textContent = 'Playing…'; };
+  line.onend = () => { status.textContent = 'Ready to replay.'; };
+  line.onerror = event => {
+    if (!['canceled', 'interrupted'].includes(event.error)) status.textContent = fallback;
+  };
+  speech.speak(line);
+});
+</script>
+</body>
+</html>
