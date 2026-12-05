@@ -89,7 +89,8 @@ button:disabled,select:disabled{opacity:.6;cursor:default}
 </main>
 <script>
 const byId = id => document.getElementById(id);
-const Track = new URLSearchParams(location.search).get("c")?.trim() ? window.Track : undefined;
+const portalCode = new URLSearchParams(location.search).get("c")?.trim();
+const Track = portalCode && window.Track?.online ? window.Track : undefined;
 const demo = [
  ["Only|Maya edited the headline.", "Nobody else edited the headline."],
  ["Maya|only| edited the headline.", "She edited it. She didn’t write it herself."],
@@ -494,7 +495,9 @@ const restoreOrder = build("order", order, "text");
 const restoreRewrite = build("rewrite", rewrite, "text");
 async function start() {
  const status = byId("save");
- if (!Track) status.textContent = "Preview. Open from your student portal to save results.";
+ if (!Track) status.textContent = portalCode
+  ? "Progress saving is unavailable. Reopen this homework from your student portal."
+  : "Preview. Open from your student portal to save results.";
  else Track.onStatus(state => {
   status.textContent = {idle:"Check answers to save your result.",saving:"Saving…",saved:"Result saved.",offline:"Saved on this device. Sync will retry."}[state];
  });

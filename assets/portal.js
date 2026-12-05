@@ -38,8 +38,14 @@
   }
   function withCode(url) {
     const c = code();
-    if (!c || !/puicumber\.github\.io/.test(url)) return url;
-    return url + (url.includes("?") ? "&" : "?") + "c=" + encodeURIComponent(c);
+    if (!c) return url;
+    try {
+      const material = new URL(url);
+      if (material.origin !== "https://puicumber.github.io" ||
+          !material.pathname.startsWith("/lesson/")) return url;
+      material.searchParams.set("c", c);
+      return material.href;
+    } catch (e) { return url; }
   }
   // Speaking tasks: https://puicumber.github.io/lesson/speak/?id=ab12&t=Title&q=Question&q=Question&max=120
   // Each question is saved as the result "speak/<id>-<n>" (n from 1), with the recording in the "voice" storage bucket.
