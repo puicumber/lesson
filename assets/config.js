@@ -5,6 +5,7 @@ window.PORTAL_CONFIG = {
 };
 // Exercises inside each material, used to show progress
 window.PORTAL_ACTIVITIES = {
+  "london-race": { londonRaceWords: "Race vocabulary", londonRaceSurvey: "Compare the routes", londonRaceGaps: "One-word gaps", londonRaceRewrite: "Say it another way", londonRaceEdit: "Correct the travel updates" },
   "adverb-edit": { placeAdverbs: "Place the adverb", editAdverbs: "Edit the sentence", focusAdverbs: "Change the focus", oddAdverbs: "Odd one out", orderAdverbs: "Build the sentence", rewriteAdverbs: "Fix the adverb position" },
   "transport-route": { transportRides: "Choose your ride", transportRoad: "Read the road", transportJourney: "Plan the journey", transportStrong: "React to the ride" },
   environment: { environmentForms: "Choose the form", environmentGaps: "Complete the forecast", environmentQuestions: "Build questions", environmentEdit: "Edit the bulletin" },
