@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before They Were Famous</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101b28;color:#f1f5ee;font:1.08rem/1.55 system-ui,sans-serif}main{max-width:58rem;margin:auto;padding:1.25rem}header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.4rem 0}h1{font-size:clamp(2rem,7vw,4.6rem);line-height:1;margin:.3em 0;letter-spacing:-.05em}h2{font-size:1.8rem;margin-top:0}p{margin:.65em 0}.phone{flex:0 0 4.8rem;height:8rem;border:.35rem solid #a6eccc;border-radius:1rem;display:grid;place-items:center;box-shadow:0 0 1.5rem #80e9c447;animation:float 3s ease-in-out infinite}.phone span{font-size:1.3rem;font-weight:bold;color:#a6eccc}@keyframes float{50%{transform:translateY(-.45rem) rotate(4deg)}}@media(prefers-reduced-motion:reduce){.phone{animation:none}}nav,footer{display:flex;gap:.45rem;flex-wrap:wrap;margin:1rem 0}button,select,input{font:inherit;color:#effbf4;background:#20384b;border:1px solid #6d8d9f;border-radius:.55rem;padding:.5rem .7rem}button{cursor:pointer}button:disabled{opacity:.5}button[aria-current],.check{background:#a6eccc;color:#10271f;font-weight:750}section{padding:clamp(1rem,4vw,2rem);background:#192c3d;border:1px solid #526c7c;border-radius:1rem}article,label{display:block;border-top:1px solid #526c7c;padding:.8rem 0}input,select{display:block;width:100%;margin-top:.45rem}small{display:block;color:#a6eccc}strong{color:#a6eccc}:focus-visible{outline:3px solid #f4cb85;outline-offset:3px}h2:focus{outline:none}
+
+body{background:#e8dfcb;color:#27283c}section{background:repeating-linear-gradient(#fffaf0 0 29px,#e6dfd0 30px,#fffaf0 31px);border-color:#b9a98b;border-left:.65rem solid #384963;box-shadow:0 .4rem 1rem #40322218}header{color:#293751}h1{font-family:Georgia,serif}.phone{background:#344a61;border:.2rem solid #344a61;border-left:.7rem solid #182a3e;border-radius:.2rem .55rem .55rem .2rem;box-shadow:.2rem .2rem #a79473;transform:rotate(6deg);animation:none;height:6.5rem}.phone span{color:#ffe8b9}strong,small,a{color:#254f53}button[aria-pressed=true],button[aria-current],.check{background:#e7bc6c;color:#292333}details{padding:.35rem .7rem;background:#fff9eb;margin:.35rem 0;border-radius:.4rem}summary{cursor:pointer}.choices{display:flex;gap:.45rem;flex-wrap:wrap;margin:.45rem 0}textarea{width:100%;font:inherit;min-height:4rem;padding:.5rem}nav button{max-width:100%}
+</style>
+<main>
+<header><div><h1>Before They Were Famous</h1><p>Open the school yearbook and revisit school subjects and old habits.</p></div><div class="phone" aria-hidden="true"><span id="phone">01</span></div></header>
+<p id="save" role="status">Open from your student portal to save your results.</p>
+<nav id="nav" aria-label="Yearbook chapters"></nav>
+<section id="grammar"><h2>Vocabulary and grammar</h2>
+<p>Choose a subject to open its yearbook entry.</p><div id="subjects"></div>
+<p><strong>Good at</strong> maths · <strong>interested in</strong> history · <strong>struggle with</strong> chemistry.</p>
+<p>I <strong>used to enjoy</strong> PE. I <strong>didn’t use to like</strong> maths. <strong>Did you use to wear</strong> a uniform?</p>
+<p><a href="../grammar/used-to/">Open the full Used to grammar reference</a></p>
+</section>
+<div id="practice"></div>
+<footer><button id="back">Back</button><button id="next">Next</button></footer>
+</main>
+<script src="../../assets/config.js?v=school-yearbook-1"></script>
+<script src="../../assets/portal.js?v=3"></script>
+<script src="../../assets/track.js?v=3"></script>
+<script>
+const tracker = new URLSearchParams(location.search).get('c') ? window.Track : null;
+const restorers = [];
+const subjects = {
+  'Art':'Drawing, painting and visual design.', 'Foreign languages':'Languages such as French or German.',
+  'Geography':'Maps, places and the physical world.', 'History':'People and events from the past.',
+  'IT':'Computers, software and digital skills.', 'Literature':'Novels, plays and poetry.',
+  'Maths':'Numbers, shapes and calculations.', 'PE':'Sports and physical activity.',
+  'Chemistry':'Substances and how they change.', 'Biology':'Living things.', 'Physics':'Forces, light, energy and motion.'
+};
+const activities = [
+ {id:'yearbookSubjects',title:'Match the lesson',instructions:'Choose the subject where you might hear each question.',items:[
+ ['How do you say “good morning” in Italian?','Foreign languages','Literature'],
+ ['Which continent is Kenya in?','Geography','History'],
+ ['What happened in Britain in 1066?','History','Geography'],
+ ['Who wrote Romeo and Juliet?','Literature','History'],
+ ['What is twelve squared?','Maths','IT'],
+ ['How do you pass the ball safely?','PE','Biology'],
+ ['What happens when these two substances mix?','Chemistry','Biology'],
+ ['How do you save the file in a different format?','IT','Maths'],
+ ['Which colours will you mix to paint the sky?','Art','Chemistry'],
+ ['How do frogs develop from eggs?','Biology','Chemistry']]},
+ {id:'yearbookAnswers',title:'Quick quiz',instructions:'Match each classroom question to its answer.',items:[
+ ['What is twelve squared?','144','24','Twelve squared means twelve multiplied by twelve.'],
+ ['Which continent is Kenya in?','Africa','Asia','Kenya is in East Africa.'],
+ ['Who wrote Romeo and Juliet?','William Shakespeare','George Orwell','Shakespeare wrote the play. Orwell wrote novels including Animal Farm.'],
+ ['Which organ pumps blood?','The heart','The lungs','The heart pumps blood. The lungs help you breathe.'],
+ ['How many metres are in a kilometre?','1,000','100','Kilo- means one thousand.'],
+ ['What is the chemical formula for water?','H₂O','CO₂','Water has two hydrogen atoms and one oxygen atom per molecule.'],
+ ['Which file type is commonly used for photos?','JPEG','MP3','JPEG is an image format. MP3 stores audio.'],
+ ['Which primary paint colour is missing? Red, blue and …','yellow','green','In the traditional painting model, red, blue and yellow are primary colours.']]},
+ {id:'yearbookPuzzle',title:'Mystery word',instructions:'Type the subject for each clue. Take the first letter of each answer to reveal a code.',items:[
+ ['1. Atoms and reactions','chemistry'],['2. Novels and poems','literature'],['3. Painting and drawing','art'],
+ ['4. A subject that can include football, running and team games (six letters)','sports'],
+ ['5. The broad subject that includes physics, chemistry and biology','science']]},
+ {id:'yearbookForms',title:'School habits',instructions:'Complete each line with used to, didn’t use to or a question form.',items:[
+ ['(+) I ___ (walk) to school every morning.','used to walk'],['(−) We ___ (wear) a uniform.','didn’t use to wear','did not use to wear'],
+ ['(?) ___ (you / enjoy) history?','Did you use to enjoy'],['(+) My school ___ (be) very small.','used to be'],
+ ['(−) My friends ___ (study) IT at primary school.','didn’t use to study','did not use to study'],['(?) ___ (your teachers / give) you homework every day?','Did your teachers use to give'],
+ ['(+) I ___ (have) a favourite art teacher.','used to have'],['(−) Our classes ___ (start) before nine.','didn’t use to start','did not use to start']]},
+ {id:'yearbookEdit',title:'Correct the editor',instructions:'Choose the corrected sentence.',items:[
+ ['I use to sit by the window.','I used to sit by the window.','I use to sit by the window.','Use used to in an affirmative sentence about a past habit.'],
+ ['She used play basketball.','She used to play basketball.','She used playing basketball.','Use used to followed by the base verb play.'],
+ ['We didn’t used to like PE.','We didn’t use to like PE.','We didn’t used to like PE.','After didn’t, write use to with no d.'],
+ ['Did he used to walk to school?','Did he use to walk to school?','Did he used to walk to school?','Did already marks the past, so write use to.'],
+ ['They usually used to play chess now.','They usually play chess now.','They usually use to play chess now.','Now marks a current habit. Use usually with the present simple.'],
+ ['Last Monday I used to miss the bus once.','Last Monday I missed the bus.','Last Monday I used to miss the bus.','Use the past simple for one event.']]},
+ {id:'yearbookQuestions',title:'Write interview questions',instructions:'Write complete questions using used to.',items:[
+ ['which school / you / go to?','Which school did you use to go to?'],
+ ['which subject / you / enjoy most?','Which subject did you use to enjoy most?'],
+ ['what / you / do after school?','What did you use to do after school?'],
+ ['you / have / a favourite teacher?','Did you use to have a favourite teacher?'],
+ ['how / you / get to school?','How did you use to get to school?'],
+ ['what sports / you / play?','What sports did you use to play?'],
+ ['you / study with friends?','Did you use to study with friends?']]},
+ {id:'yearbookProfiles',title:'Before the spotlight',instructions:'Read the notes, then choose a person. Alex Turner’s PE teacher remembers him as a keen basketball player who had little interest in music then. J.K. Rowling’s science teacher recalls that she often waited for her mum so they could walk home. Jude Law changed schools at 14 and received praise for acting in school plays.',items:[
+ ['Who was more interested in sport than music at school?','Alex Turner','Jude Law','Alex’s PE teacher remembers his interest in basketball.'],
+ ['Who used to wait outside the science building for her mum?','J.K. Rowling','Alex Turner','Rowling’s science teacher remembers her waiting so they could walk home together.'],
+ ['Who acted in school plays and got good reviews?','Jude Law','Alex Turner','Jude started acting in plays after changing schools.']]}
+];
+const get = id => document.getElementById(id);
+const make = (tag, text) => Object.assign(document.createElement(tag), {textContent:text});
+for (const [subject,definition] of Object.entries(subjects)) {
+  const entry = make('details','');
+  entry.append(make('summary',subject),make('p',definition));
+  get('subjects').append(entry);
+}
+const normalize = text => text.trim().toLowerCase().replace(/’/g,"'").replace(/[.!?]+$/,'').replace(/\s+/g,' ');
+const panels = [get('grammar')];
+const names = ['Study', ...activities.map(activity => activity.title), 'Your school days'];
+for (const {id,title,instructions,items} of activities) {
+  const panel = make('section','');
+  panel.id = id;
+  panel.append(make('h2',title),make('p',instructions));
+  const fields = items.map(([prompt,answer,alternative,reason],index) => {
+    const label = make('label',prompt);
+    const select = ['yearbookSubjects','yearbookAnswers','yearbookEdit','yearbookProfiles'].includes(id);
+    const field = make('input','');
+    field.type = select ? 'hidden' : 'text';
+    field.autocomplete = 'off';
+    const choices = make('div','');
+    choices.className = 'choices';
+    if (select) {
+      label.setAttribute('role','group');
+      label.setAttribute('aria-label',prompt);
+      const options = index % 2 ? [answer,alternative] : [alternative,answer];
+      for (const option of options) {
+        const button = make('button',option);
+        button.type = 'button';
+        button.setAttribute('aria-pressed','false');
+        button.onclick = () => { field.value = option; syncChoice(); };
+        choices.append(button);
+      }
+    }
+    function syncChoice() {
+      for (const button of choices.children) button.setAttribute('aria-pressed',String(field.value === button.textContent));
+    }
+    const feedback = make('small','');
+    feedback.id = id + '-feedback-' + index;
+    field.setAttribute('aria-describedby',feedback.id);
+    label.append(field,choices,feedback);
+    panel.append(label);
+    const explanation = reason || subjects[answer] || (id === 'yearbookPuzzle' ? 'Match the main idea in the clue to what students study in that subject.' : answer.startsWith('Did') || / did /i.test(answer) ? 'Use did before the subject and use to before the base verb.' : /didn’t/.test(answer) ? 'Use didn’t + use to + base verb for a negative past habit.' : 'Use used to + base verb for a past habit or state.');
+    return {field,feedback,answer,explanation,syncChoice,accepted:select ? [answer] : [answer,alternative].filter(Boolean)};
+  });
+  const check = make('button','Check answers');
+  check.className = 'check';
+  const reset = make('button','Start again');
+  const result = make('p','');
+  result.setAttribute('role','status');
+  check.disabled = reset.disabled = Boolean(tracker);
+  function grade(save) {
+    const count = fields.filter(({field,accepted}) => accepted.some(value => normalize(value) === normalize(field.value))).length;
+    for (const {field,feedback,answer,accepted,explanation} of fields) {
+      const ok = accepted.some(value => normalize(value) === normalize(field.value));
+
+      feedback.textContent = ok ? 'Correct.' : 'Model answer: ' + answer + ' · ' + explanation;
+    }
+    result.textContent = count + ' of ' + fields.length + ' correct.';
+    if (id === 'yearbookPuzzle' && count === fields.length) result.textContent += ' Secret word: CLASS.';
+    if (save && tracker) {
+      fields.forEach(({field,answer,accepted},index) => {
+        if (field.value.trim()) tracker.answer(id,index,items[index][0],field.value,answer,accepted.some(value => normalize(value) === normalize(field.value)),count,fields.length);
+      });
+      if (fields.every(({field}) => field.value.trim())) tracker.finish(id,count,fields.length);
+    }
+  }
+  check.onclick = () => grade(true);
+  restorers.push(saved => {
+    fields.forEach(({field},index) => { field.value = saved[id]?.answers?.[index]?.a ?? ''; fields[index].syncChoice(); });
+    if (fields.some(({field}) => field.value)) grade(false);
+    check.disabled = reset.disabled = false;
+  });
+  reset.onclick = () => {
+    tracker?.reset(id);
+    fields.forEach(({field,feedback,syncChoice}) => {field.value = ''; feedback.textContent = ''; syncChoice();});
+    result.textContent = '';
+    panel.querySelector('input:not([type=hidden]), button').focus();
+  };
+  panel.append(check,' ',reset,result);
+  get('practice').append(panel);
+  panels.push(panel);
+}
+const scrapbook = make('section','');
+scrapbook.innerHTML = '<h2>Your school days</h2><p>Choose three questions from the interview page. Write your own answers, including one affirmative and one negative example with <b>used to</b>.</p><label>My school memories<textarea placeholder="I used to …"></textarea></label><p><b>Guest A:</b> Ask which subject your partner used to enjoy, then ask what made it interesting.</p><p><b>Guest B:</b> Ask what your partner used to do after school, then ask whether they still do it.</p><details><summary>Say it aloud</summary><p>Build the rhythm in chunks. <i>I used to → I used to be good at → I used to be good at art.</i> Link <i>used to</i> or <i>use to</i> as /ˈjuːstə/. Try a negative and a question too.</p></details>';
+get('practice').append(scrapbook);
+panels.push(scrapbook);
+let current = 0;
+const buttons = names.map((name,index) => {
+  const button = make('button',name);
+  button.onclick = () => show(index,true);
+  get('nav').append(button);
+  return button;
+});
+function show(index,focus) {
+  current = index;
+  panels.forEach((panel,i) => {panel.hidden = i !== index; buttons[i].toggleAttribute('aria-current', i === index);});
+  get('phone').textContent = String(index + 1).padStart(2,'0');
+  get('back').disabled = index === 0;
+  get('next').disabled = index === panels.length - 1;
+  if (focus) {
+    const heading = panels[index].querySelector('h2');
+    heading.tabIndex = -1;
+    heading.focus();
+  }
+}
+get('back').onclick = () => show(current - 1,true);
+get('next').onclick = () => show(current + 1,true);
+show(0,false);
+if (tracker) {
+  tracker.onStatus(status => {
+    get('save').textContent = {saving:'Saving results…',saved:'Results saved.',offline:'Saved on this device. Sync will retry.',idle:'Check answers to save your results.'}[status] || '';
+  });
+  tracker.init('school-yearbook').then(saved => {
+    restorers.forEach(restore => restore(saved ?? {}));
+  }).catch(() => {
+    get('save').textContent = 'Saved answers could not be loaded. You can still check your answers here.';
+    restorers.forEach(restore => restore({}));
+  });
+}
+</script>
+</html>
