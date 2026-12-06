@@ -5,6 +5,7 @@ window.PORTAL_CONFIG = {
 };
 // Exercises inside each material, used to show progress
 window.PORTAL_ACTIVITIES = {
+  "school-yearbook": {yearbookSubjects:"Match the lesson",yearbookAnswers:"Quick quiz",yearbookPuzzle:"Mystery word",yearbookForms:"School habits",yearbookEdit:"Correct the editor",yearbookQuestions:"Write interview questions",yearbookProfiles:"Before the spotlight"},
   "free-evening-homework": { eveningRead: "Read the chat", eveningWords: "Practise phrases", eveningReplies: "Write back" },
   "london-race": { londonRaceWords: "Race vocabulary", londonRaceSurvey: "Compare the routes", londonRaceGaps: "One-word gaps", londonRaceRewrite: "Say it another way", londonRaceEdit: "Correct the travel updates" },
   "adverb-edit": { placeAdverbs: "Place the adverb", editAdverbs: "Edit the sentence", focusAdverbs: "Change the focus", oddAdverbs: "Odd one out", orderAdverbs: "Build the sentence", rewriteAdverbs: "Fix the adverb position" },
