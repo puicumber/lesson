@@ -99,8 +99,8 @@ for (const {id,title,instructions,items} of activities) {
   panel.id = id;
   panel.append(make('h2',title),make('p',instructions));
   const fields = items.map(([prompt,answer,alternative,reason],index) => {
-    const label = make('label',prompt);
     const select = ['yearbookSubjects','yearbookAnswers','yearbookEdit','yearbookProfiles'].includes(id);
+    const label = make(select ? 'article' : 'label',prompt);
     const field = make('input','');
     field.type = select ? 'hidden' : 'text';
     field.autocomplete = 'off';
