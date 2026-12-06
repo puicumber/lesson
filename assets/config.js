@@ -5,6 +5,7 @@ window.PORTAL_CONFIG = {
 };
 // Exercises inside each material, used to show progress
 window.PORTAL_ACTIVITIES = {
+  weather: { weatherOdd: "Odd one out", weatherExtreme: "Extreme weather", weatherMatch: "Match the forecast halves", weatherSeasons: "Four seasons", weatherSounds: "Vowel sounds", weatherTemperature: "Recall · temperature", weatherConditions: "Recall · conditions", weatherEvents: "Recall · extreme weather", weatherForecastWords: "Recall · forecast language" },
   "school-yearbook": {yearbookSubjects:"Match the lesson",yearbookAnswers:"Quick quiz",yearbookPuzzle:"Mystery word",yearbookForms:"School habits",yearbookEdit:"Correct the editor",yearbookQuestions:"Write interview questions",yearbookProfiles:"Before the spotlight"},
   "free-evening-homework": { eveningRead: "Read the chat", eveningWords: "Practise phrases", eveningReplies: "Write back" },
   "london-race": { londonRaceWords: "Race vocabulary", londonRaceSurvey: "Compare the routes", londonRaceGaps: "One-word gaps", londonRaceRewrite: "Say it another way", londonRaceEdit: "Correct the travel updates" },
