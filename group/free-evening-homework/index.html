@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A Free Evening · Homework</title>
+<script src="../../assets/config.js?v=free-evening-hw-1"></script>
+<script src="../../assets/portal.js?v=3"></script>
+<script src="../../assets/track.js?v=3"></script>
+<style>
+:root{color-scheme:dark;--night:#171631;--panel:#25244a;--edge:#74719a;--paper:#fff6e8;--ink:#221c35;--lime:#e8f69a;--pink:#ffb7d0}
+*{box-sizing:border-box}
+body{margin:0;color:var(--paper);font:1.04rem/1.55 system-ui,sans-serif;background:radial-gradient(ellipse at 86% 0%,#4a2d60,transparent 58%),var(--night);min-height:100vh}
+main{width:min(54rem,100% - 1.5rem);margin:auto;padding:2rem 0 3rem}
+h1,h2{line-height:1.1;margin:.25em 0;letter-spacing:-.04em}h1{font-size:clamp(2.4rem,8vw,5rem);color:var(--lime)}h2{font-size:clamp(1.7rem,5vw,2.7rem)}
+header{border-bottom:1px dashed var(--edge);margin-bottom:1rem}
+nav,.actions{display:flex;flex-wrap:wrap;gap:.55rem}nav{margin:1rem 0}
+button,select{font:inherit;color:inherit;background:var(--night);border:1px solid var(--edge);border-radius:.65rem;padding:.5rem .75rem;max-width:100%}
+button,summary,select{cursor:pointer}button[aria-selected=true],button[type=submit]{background:var(--lime);color:var(--ink);font-weight:700}
+button:disabled,select:disabled{opacity:.65;cursor:default}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+section{padding:clamp(.85rem,4vw,1.8rem);border:1px solid var(--edge);background:var(--panel);border-radius:1rem}
+.card,.bubble{background:var(--paper);color:var(--ink);border-radius:.8rem;padding:.8rem 1rem;margin:.75rem 0}
+.bubble{border-bottom-left-radius:.2rem}.out{background:#ede2ff;margin-left:auto;max-width:90%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.65rem}.grid .card{margin:0}
+summary{font-weight:700}.card p:last-child{margin-bottom:0}
+fieldset{min-width:0;border:1px solid var(--edge);border-radius:.75rem;padding:.65rem;margin:0 0 .75rem}
+label{display:block;font-weight:650;margin-bottom:.3rem}
+.feedback{margin:.35rem 0 0}.feedback:empty{display:none}.correct{color:var(--lime)}.retry{color:var(--pink)}
+#save{min-height:1.5em}
+</style>
+</head>
+<body>
+<main>
+<header><p>Homework</p><h1>A Free Evening</h1><p>Read the chat, practise the phrases and make a plan for tonight.</p></header>
+<nav role="tablist" aria-label="Homework sections">
+<button type="button" role="tab" id="tab-study" aria-controls="study" aria-selected="true">Phrase cards</button>
+<button type="button" role="tab" id="tab-read" aria-controls="read" aria-selected="false" tabindex="-1">Read the chat</button>
+<button type="button" role="tab" id="tab-words" aria-controls="words" aria-selected="false" tabindex="-1">Practise phrases</button>
+<button type="button" role="tab" id="tab-reply" aria-controls="reply" aria-selected="false" tabindex="-1">Write back</button>
+<button type="button" role="tab" id="tab-speak" aria-controls="speak" aria-selected="false" tabindex="-1">Say it</button>
+</nav>
+<p id="save" role="status">Loading your saved answers…</p>
+<section id="study" role="tabpanel" aria-labelledby="tab-study">
+<h2>Phrase cards</h2><p>Open each card, read the example aloud, then close it and try to remember the phrase.</p>
+<div class="grid">
+<details class="card"><summary lang="ru">Остаться дома</summary><p><strong>stay in</strong></p><p>It’s raining. Let’s stay in.</p></details>
+<details class="card"><summary lang="ru">Зайти в гости</summary><p><strong>come over</strong></p><p>Do you want to come over after work?</p></details>
+<details class="card"><summary lang="ru">В холодильнике ничего нет</summary><p><strong>There’s nothing in the fridge.</strong></p><p>There’s nothing in the fridge. What shall we eat?</p></details>
+<details class="card"><summary lang="ru">Заказать готовую еду</summary><p><strong>order takeaway</strong></p><p>I’m hungry. Let’s order takeaway.</p></details>
+<details class="card"><summary lang="ru">Слишком дорого</summary><p><strong>too expensive</strong></p><p>£18 for a pizza? That’s too expensive.</p></details>
+<details class="card"><summary lang="ru">Предложить другой вариант</summary><p><strong>What about …?</strong></p><p>What about soup? · Sounds good!</p></details>
+</div>
+<details class="card"><summary>How are you doing?</summary><p><strong>I’m a bit tired.</strong> I had a busy day. <strong>How about you?</strong></p></details>
+</section>
+<section id="read" role="tabpanel" aria-labelledby="tab-read" hidden>
+<h2>Friday night plans</h2><p>Read the messages. Then answer the questions below.</p>
+<p class="bubble"><strong>Jo</strong><br>Hey, how are you doing?</p>
+<p class="bubble out"><strong>Emma</strong><br>Pretty good! I finished work early. How about you?</p>
+<p class="bubble"><strong>Jo</strong><br>I’m a bit tired. I didn’t sleep well. I want to stay in tonight. Do you want to come over?</p>
+<p class="bubble out"><strong>Emma</strong><br>Sounds good! I can come at seven. Let’s order takeaway.</p>
+<p class="bubble"><strong>Jo</strong><br>Pizza is £18. That’s too expensive. What about soup? It’s £9.</p>
+<p class="bubble out"><strong>Emma</strong><br>Yes, let’s get soup. I feel like watching a comedy, too.</p>
+<form data-exercise="eveningRead"></form>
+</section>
+<section id="words" role="tabpanel" aria-labelledby="tab-words" hidden>
+<h2>Finish the messages</h2><p>Choose the missing word. Read the full message aloud before you check.</p>
+<form data-exercise="eveningWords"></form>
+</section>
+<section id="reply" role="tabpanel" aria-labelledby="tab-reply" hidden>
+<h2>Keep the chat going</h2><p>Choose a reply that fits each situation.</p>
+<form data-exercise="eveningReplies"></form>
+</section>
+<section id="speak" role="tabpanel" aria-labelledby="tab-speak" hidden>
+<h2>A real reply</h2>
+<p class="bubble"><strong>How are you doing?</strong></p>
+<p>Say how you feel, add one true detail about today and ask back. Then imagine you’re inviting a friend over. Say one thing you could do together.</p>
+<details class="card"><summary>Show a model</summary><p>I’m a bit tired. I had a busy day. How about you?</p><p>Do you want to come over? We can watch a comedy.</p></details>
+<p>Try again with the model closed. This is speaking practice.</p>
+</section>
+</main>
+<script>
+const SET = 'free-evening-homework';
+const exercises = {
+  eveningRead: [
+    ['Why is Jo tired?', 'Jo didn’t sleep well.', 'Jo worked late.', 'Jo went out.'],
+    ['What time can Emma come over?', 'At seven.', 'At six.', 'At eight.'],
+    ['Why don’t they order pizza?', 'It’s too expensive.', 'It takes too long.', 'The restaurant is closed.'],
+    ['What do they decide to order?', 'Soup.', 'Pizza.', 'Noodles.'],
+    ['What does Emma want to watch?', 'A comedy.', 'A horror film.', 'An adventure film.']
+  ],
+  eveningWords: [
+    ['It’s cold and rainy. Let’s ___ in.', 'stay', 'come', 'go'],
+    ['Do you want to come ___ after work?', 'over', 'in', 'away'],
+    ['We need to buy food. There’s ___ in the fridge.', 'nothing', 'pizza', 'soup'],
+    ['I don’t want to cook. Let’s ___ takeaway.', 'order', 'watch', 'stay'],
+    ['£18? I only have £12. That’s too ___.', 'expensive', 'early', 'funny'],
+    ['I don’t want pizza. What ___ noodles?', 'about', 'at', 'for']
+  ],
+  eveningReplies: [
+    ['“How are you doing?” You had lots to do today.', 'I’m a bit tired. I had a busy day.', 'Sounds good. See you at seven.', 'I want to order pizza.'],
+    ['“Pretty good! I finished work early.” Ask back.', 'How about you?', 'How much is it?', 'Why is it closed?'],
+    ['You want your friend to visit you at home.', 'Do you want to come over?', 'What time do you finish work?', 'Do you want to go out?'],
+    ['Pizza is £18. You have £12. Soup is £9.', 'That’s too expensive. What about soup?', 'Sounds good! Let’s get pizza.', 'I don’t feel like watching a comedy.'],
+    ['“Let’s watch a comedy.” You like the idea.', 'Sounds good!', 'That’s too expensive.', 'I didn’t sleep well.']
+  ]
+};
+const tabs = [...document.querySelectorAll('[role=tab]')];
+function selectTab(index) {
+  tabs.forEach((tab, position) => {
+    const active = position === index;
+    tab.setAttribute('aria-selected', String(active));
+    tab.tabIndex = active ? 0 : -1;
+    document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+  });
+  tabs[index].focus();
+}
+tabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => selectTab(index));
+  tab.addEventListener('keydown', event => {
+    const positions = {ArrowRight:(index+1)%tabs.length, ArrowLeft:(index+tabs.length-1)%tabs.length, Home:0, End:tabs.length-1};
+    if (!Object.hasOwn(positions, event.key)) return;
+    event.preventDefault();
+    selectTab(positions[event.key]);
+  });
+});
+
+const tracker = window.Track;
+const saveStatus = document.querySelector('#save');
+const checkButtons = [];
+let syncing = false;
+function showSaveState(state) {
+  syncing = state === 'saving';
+  for (const button of checkButtons) button.disabled = syncing;
+  const messages = {
+    saving: 'Saving to your student portal…',
+    saved: 'Answers saved to your student portal.',
+    offline: 'Couldn’t sync. Answers are saved on this device. Reopen from your portal or press Check answers again when connected.'
+  };
+  saveStatus.textContent = messages[state] || 'Check answers to send your result to your student portal.';
+}
+function buildExercise(form) {
+  const name = form.dataset.exercise;
+  const questions = exercises[name];
+  const rows = questions.map(([question, correct, ...distractors], index) => {
+    const field = document.createElement('fieldset');
+    const select = document.createElement('select');
+    select.id = name + '-' + index;
+    select.required = true;
+    select.disabled = true;
+    select.add(new Option('Choose an answer', ''));
+    const choices = [...distractors];
+    choices.splice((index + (name === 'eveningWords' ? 1 : 0)) % 3, 0, correct);
+    choices.forEach(choice => select.add(new Option(choice, choice)));
+    const label = document.createElement('label');
+    label.htmlFor = select.id;
+    label.textContent = question;
+    const feedback = document.createElement('p');
+    feedback.className = 'feedback';
+    feedback.id = select.id + '-feedback';
+    select.setAttribute('aria-describedby', feedback.id);
+    select.addEventListener('change', () => { feedback.textContent = ''; summary.textContent = ''; });
+    field.append(label, select, feedback);
+    form.append(field);
+    return { question, correct, select, feedback };
+  });
+  const button = document.createElement('button');
+  button.type = 'submit';
+  button.disabled = true;
+  button.textContent = 'Check answers';
+  checkButtons.push(button);
+  const retry = document.createElement('button');
+  retry.type = 'button';
+  retry.disabled = true;
+  retry.textContent = 'Try again';
+  const actions = document.createElement('div');
+  actions.className = 'actions';
+  actions.append(button, retry);
+  const summary = document.createElement('p');
+  summary.setAttribute('role', 'status');
+  form.append(actions, summary);
+
+  function grade() {
+    return rows.filter(({ select, correct, feedback }) => {
+      const ok = select.value === correct;
+      feedback.textContent = ok ? 'Correct!' : 'Answer: ' + correct;
+      feedback.className = 'feedback ' + (ok ? 'correct' : 'retry');
+      return ok;
+    }).length;
+  }
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (syncing || rows.some(row => !row.select.value)) return;
+    const score = grade();
+    summary.textContent = score + ' / ' + rows.length + ' correct';
+    rows.forEach(({ question, select, correct }, index) => {
+      tracker?.answer(name, index, question, select.value, correct, select.value === correct, score, rows.length);
+    });
+    tracker?.finish(name, score, rows.length);
+  });
+  retry.addEventListener('click', () => {
+    form.reset();
+    for (const { feedback } of rows) feedback.textContent = '';
+    summary.textContent = '';
+    rows[0].select.focus();
+  });
+  return saved => {
+    for (const [index, { select }] of rows.entries()) {
+      select.value = saved[name]?.answers?.[index]?.a ?? '';
+      if (select.selectedIndex < 0) select.selectedIndex = 0;
+      select.disabled = false;
+    }
+    if (rows.every(row => row.select.value)) summary.textContent = grade() + ' / ' + rows.length + ' correct';
+    button.disabled = false;
+    retry.disabled = false;
+  };
+}
+const restore = [...document.querySelectorAll('form[data-exercise]')].map(buildExercise);
+async function start() {
+  let saved = {};
+  try {
+    if (tracker) saved = await tracker.init(SET);
+  } catch {
+    saveStatus.textContent = 'Couldn’t load your progress. Reopen this page from your student portal before answering.';
+    return;
+  }
+  restore.forEach(enable => enable(saved));
+  if (tracker?.online) tracker.onStatus(showSaveState);
+  else saveStatus.textContent = 'Open from your student portal to send answers to your teacher. You can practise here.';
+}
+start();
+</script>
+</body>
+</html>
