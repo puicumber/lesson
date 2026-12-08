@@ -52,6 +52,7 @@ const get = id => document.getElementById(id);
 const make = (tag, text) => Object.assign(document.createElement(tag), {textContent:text});
 const normalize = text => text.trim().toLowerCase().replace(/’/g,"'").replace(/[.!?]+$/,'').replace(/\s+/g,' ');
 const panels = [get('grammar')];
+const checks = new Map();
 const names = ['Grammar', ...activities.map(activity => activity.title)];
 for (const {id,title,instructions,items} of activities) {
   const panel = make('section','');
@@ -103,6 +104,14 @@ for (const {id,title,instructions,items} of activities) {
   const result = make('p','');
   result.setAttribute('role','status');
   check.disabled = reset.disabled = Boolean(tracker);
+  let checked = null;
+  const snapshot = () => JSON.stringify(fields.map(({field}) => field.value));
+  checks.set(panel, () => {
+    if (!fields.some(({field}) => field.value.trim()) || checked === snapshot()) return true;
+    result.textContent = 'Your answers are in this browser. Press Check answers to send them to Teacher’s Desk, or press Next again to continue without checking.';
+    check.focus();
+    return false;
+  });
   function grade(save) {
     const count = fields.filter(({field,accepted}) => accepted.some(value => normalize(value) === normalize(field.value))).length;
     for (const {field,feedback,answer,accepted} of fields) {
@@ -111,6 +120,7 @@ for (const {id,title,instructions,items} of activities) {
       feedback.textContent = ok ? 'Correct.' : 'Model answer: ' + answer;
     }
     result.textContent = count + ' of ' + fields.length + ' correct.';
+    if (save) checked = snapshot();
     if (save && tracker) {
       fields.forEach(({field,answer,accepted},index) => {
         if (field.value.trim()) tracker.answer(id,index,items[index][0],field.value,answer,accepted.some(value => normalize(value) === normalize(field.value)),count,fields.length);
@@ -121,8 +131,12 @@ for (const {id,title,instructions,items} of activities) {
   check.onclick = () => { saveDraft(); grade(true); };
   restorers.push(saved => {
     fields.forEach(({field},index) => { field.value = saved[id]?.answers?.[index]?.a ?? ''; });
-    if (fields.some(({field}) => field.value)) grade(false);
+    const savedSnapshot = snapshot();
     restoreDraft();
+    if (snapshot() === savedSnapshot && fields.some(({field}) => field.value)) {
+      checked = savedSnapshot;
+      grade(false);
+    }
     check.disabled = reset.disabled = false;
   });
   reset.onclick = () => {
@@ -156,7 +170,15 @@ function show(index,focus) {
   }
 }
 get('back').onclick = () => show(current - 1,true);
-get('next').onclick = () => show(current + 1,true);
+let warned = -1;
+get('next').onclick = () => {
+  if (warned !== current && checks.get(panels[current])?.() === false) {
+    warned = current;
+    return;
+  }
+  warned = -1;
+  show(current + 1,true);
+};
 show(0,false);
 if (tracker) {
   tracker.onStatus(status => {
