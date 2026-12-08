@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap">
 <script src="../../assets/config.js?v=polar-challenge-1"></script>
 <script src="../../assets/portal.js?v=5"></script>
-<script src="../../assets/track.js?v=3"></script>
+<script src="../../assets/track.js?v=5" data-explicit-portal-code></script>
 <style>
 :root{--ink:#122f42;--muted:#456176;--edge:#c5dbe5;--ice:#eaf5fa;--teal:#00645f;--dark:#0b263a;--heading:"Bricolage Grotesque",system-ui,sans-serif}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(#dcecf5,#f4fafc 45rem);color:var(--ink);font:1.08rem/1.5 "Atkinson Hyperlegible",system-ui,sans-serif}main{max-width:64rem;margin:auto;padding:clamp(.75rem,3vw,1.75rem)}header{color:#f5fbff;background:linear-gradient(130deg,#0b263a,#133e56);border-radius:1.4rem;overflow:hidden;position:relative;isolation:isolate;padding:clamp(1.15rem,5vw,3rem)}header>div:first-child{position:relative;z-index:1;max-width:31rem}h1,h2,h3{font-family:var(--heading);line-height:1.08;margin:.25em 0}h1{font-size:clamp(2.8rem,9vw,6.3rem);letter-spacing:-.055em}h2{font-size:clamp(1.9rem,5vw,3rem);letter-spacing:-.035em}h3{font-size:1.25rem}.eyebrow{font:700 .83rem/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.12em;color:#a8ede6}.terrain{position:absolute;inset:0 0 0 38%;background:linear-gradient(150deg,#96c9dd 18%,#eaf8ff 53%,#709ab3 100%);clip-path:polygon(0 100%,27% 68%,45% 73%,70% 17%,86% 53%,100% 35%,100% 100%);opacity:.68}.terrain::after{content:"";position:absolute;inset:0;background:#d8edf7;clip-path:polygon(70% 17%,82% 44%,75% 41%,72% 49%,65% 40%,58% 43%)}
@@ -143,7 +143,7 @@ const edit = [
 ];
 const set = "polar-challenge";
 const portal = new URLSearchParams(location.search).get("c")?.trim();
-const track = portal ? window.Track : null;
+const track = window.Track;
 const activities = new Map();
 const checkpoints = new Set();
 function route(){

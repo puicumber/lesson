@@ -4,7 +4,9 @@
 (function () {
   const C = window.PORTAL_CONFIG || {};
   const P = window.Portal;
-  const code = P && P.code ? P.code() : null;
+  const explicitOnly = document.currentScript?.hasAttribute("data-explicit-portal-code");
+  const explicitCode = explicitOnly && new URLSearchParams(location.search).get("c")?.trim();
+  const code = (!explicitOnly || explicitCode) && P && P.code ? P.code() : null;
   const online = !!(C.url && C.key && code);
   let SET = "";
   const ex = {};          // ex name -> {answers:{}, score, total, final, extra}

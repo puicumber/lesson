@@ -7,7 +7,7 @@
 <title>Before the Encore</title>
 <script src="../../assets/config.js?v=encore-registry-22"></script>
 <script src="../../assets/portal.js?v=3"></script>
-<script src="../../assets/track.js?v=3"></script>
+<script src="../../assets/track.js?v=5" data-explicit-portal-code></script>
 <style>
 :root{color-scheme:dark;--bg:#151221;--panel:#241e34;--text:#fff8ef;--muted:#ddcfe6;--accent:#ffd474;--edge:#726183;--green:#a3f0be;--pink:#ffb1c3}
 *{box-sizing:border-box}
@@ -147,7 +147,7 @@ const passages = [
 ];
 // A direct link is a clean preview, even if this browser remembers a portal.
 const portalCode = new URLSearchParams(location.search).get("c")?.trim();
-const Track = portalCode ? window.Track : undefined;
+const Track = window.Track;
 const activities = new Map();
 const byId = id => document.getElementById(id);
 const recordButton = byId("record-play");
@@ -350,7 +350,7 @@ async function boot() {
   return;
  }
  Track.onStatus(status => {
-  byId("save").textContent = !Track.online ? "Open from your student portal to share your progress." :
+  byId("save").textContent = !Track.online ? "Checked answers are saved in this browser. Open from your student portal to share progress." :
    {saving:"Saving progress…",saved:"Progress saved.",offline:"Saved on this device. Sync will retry.",idle:"Progress saves as you go."}[status];
  });
  try {

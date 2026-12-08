@@ -7,7 +7,7 @@
 <title>The Adverb Edit</title>
 <script src="../../assets/config.js?v=adverb-edit-3"></script>
 <script src="../../assets/portal.js?v=3"></script>
-<script src="../../assets/track.js?v=adverb-edit-1"></script>
+<script src="../../assets/track.js?v=5" data-explicit-portal-code></script>
 <style>
 :root{color-scheme:light;--ink:#172a38;--paper:#edf3f7;--white:#fff;--line:#c6d6df;--blue:#173f70;--orange:#974222;--green:#165536;--red:#892c2e}
 *{box-sizing:border-box}
@@ -90,7 +90,7 @@ button:disabled,select:disabled{opacity:.6;cursor:default}
 <script>
 const byId = id => document.getElementById(id);
 const portalCode = new URLSearchParams(location.search).get("c")?.trim();
-const Track = portalCode && window.Track?.online ? window.Track : undefined;
+const Track = window.Track;
 const demo = [
  ["Only|Maya edited the headline.", "Nobody else edited the headline."],
  ["Maya|only| edited the headline.", "She edited it. She didn’t write it herself."],
@@ -499,7 +499,7 @@ async function start() {
   ? "Progress saving is unavailable. Reopen this homework from your student portal."
   : "Preview. Open from your student portal to save results.";
  else Track.onStatus(state => {
-  status.textContent = {idle:"Check answers to save your result.",saving:"Saving…",saved:"Result saved.",offline:"Saved on this device. Sync will retry."}[state];
+  status.textContent = !Track.online ? "Checked answers are saved in this browser." : {idle:"Check answers to save your result.",saving:"Saving…",saved:"Result saved.",offline:"Saved on this device. Sync will retry."}[state];
  });
  let saved = {};
  try { if (Track) saved = await Track.init("adverb-edit"); }
