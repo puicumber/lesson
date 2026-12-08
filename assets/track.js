@@ -29,38 +29,75 @@
     });
     if (!r.ok) throw new Error("save failed " + r.status);
   }
-  async function deliver(body, keepalive) {
-    if (!online) return;
-    setState("saving");
-    try { await send(body, keepalive); setState("saved"); }
-    catch (e) { const q = qGet(); q.push(body); qSet(q); setState("offline"); }
+  // Keep the latest unsent snapshot per activity, including while a request is in flight.
+  const pending = new Map();
+  let draining = false;
+  const pendingPrefix = QKEY + ':';
+  function stage(body) {
+    const key = pendingPrefix + body.p_activity;
+    pending.set(key, body);
+    try { localStorage.setItem(key, JSON.stringify(body)); } catch (e) {}
   }
-  async function drainQueue() {
-    if (!online) return;
-    const q = qGet(); if (!q.length) return;
-    qSet([]);
-    for (const b of q) { try { await send(b); } catch (e) { const r = qGet(); r.push(b); qSet(r); } }
+  async function drainQueue(keepalive = false) {
+    if (!online || draining) return;
+    draining = true;
+    try {
+      const queued = new Map();
+      for (const body of qGet()) queued.set(pendingPrefix + body.p_activity, body);
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const key = localStorage.key(i);
+          if (key?.startsWith(pendingPrefix)) queued.set(key, JSON.parse(localStorage.getItem(key)));
+        }
+      } catch (e) {}
+      for (const [key, body] of pending) {
+        if ((queued.get(key)?.p_details?.ts || 0) <= body.p_details.ts) queued.set(key, body);
+      }
+      if (!queued.size) return;
+      setState("saving");
+      let failed = false;
+      for (const [key, body] of queued) {
+        if (!body) continue;
+        try {
+          await send(body, keepalive);
+          if (pending.get(key) === body) pending.delete(key);
+          qSet(qGet().filter(row => row.p_activity !== body.p_activity || (row.p_details?.ts || 0) > body.p_details.ts));
+          try {
+            const latest = JSON.parse(localStorage.getItem(key));
+            if (latest?.p_details?.ts === body.p_details.ts) localStorage.removeItem(key);
+          } catch (e) {}
+        } catch (e) { failed = true; }
+      }
+      setState(failed ? "offline" : "saved");
+    } finally { draining = false; }
   }
 
-  function body(name, keepalive) {
+  let lastSnapshot = 0;
+  function body(name, timestamp) {
     const e = ex[name];
     const answers = Object.values(e.answers);
     const wrong = answers.filter(a => a.ok === false || a.fok === false).map(a => a.c ? `${a.q} → ${a.c}` : a.q);
-    const details = Object.assign({}, e.extra || {}, { answers: e.answers, wrong, partial: !e.final, ts: Date.now() });
+    const details = Object.assign({}, e.extra || {}, { answers: e.answers, wrong, partial: !e.final, ts: timestamp });
     return { p_code: code, p_activity: SET + "/" + name, p_score: e.score || 0, p_total: e.total || 0, p_details: details };
   }
   function persist(name, now) {
     const e = ex[name];
-    lsSet(name, { answers: e.answers, score: e.score, total: e.total, final: e.final, extra: e.extra, ts: Date.now() });
+    lastSnapshot = Math.max(Date.now(), lastSnapshot + 1);
+    lsSet(name, { answers: e.answers, score: e.score, total: e.total, final: e.final, extra: e.extra, ts: lastSnapshot });
+    if (!online) return;
+    stage(JSON.parse(JSON.stringify(body(name, lastSnapshot))));
     clearTimeout(timers[name]);
-    if (now) { delete timers[name]; deliver(body(name)); }
-    else timers[name] = setTimeout(() => { delete timers[name]; deliver(body(name)); }, 3000);
+    if (now) { delete timers[name]; drainQueue(); }
+    else timers[name] = setTimeout(() => { delete timers[name]; drainQueue(); }, 3000);
   }
-  function flush() {
-    Object.keys(timers).forEach(n => { clearTimeout(timers[n]); delete timers[n]; deliver(body(n), true); });
-  }
+  function flush() { drainQueue(true); }
   addEventListener("pagehide", flush);
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flush(); });
+  addEventListener("online", () => drainQueue());
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") flush();
+    else drainQueue();
+  });
+  if (online) setInterval(() => drainQueue(), 15000);
 
   function get(name) {
     if (!ex[name]) ex[name] = { answers: {}, score: 0, total: 0, final: false, extra: {} };
@@ -114,7 +151,14 @@
     finish(name, score, total) { const e = get(name); e.score = score; e.total = total; e.final = true; persist(name, true); },
     // Save extra data (e.g. learned flashcards).
     extra(name, data, score, total) { const e = get(name); e.extra = Object.assign({}, e.extra, data); e.score = score; e.total = total; persist(name, false); },
-    reset(name) { ex[name] = { answers: {}, score: 0, total: 0, final: false, extra: {} }; lsSet(name, null); },
+    reset(name) {
+      clearTimeout(timers[name]);
+      delete timers[name];
+      const key = pendingPrefix + SET + "/" + name;
+      pending.delete(key);
+      try { localStorage.removeItem(key); } catch (e) {}
+      qSet(qGet().filter(row => row.p_activity !== SET + "/" + name));
+      ex[name] = { answers: {}, score: 0, total: 0, final: false, extra: {} }; lsSet(name, null); },
     onStatus(f) { status.push(f); f(state); }
   };
 })();

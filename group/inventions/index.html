@@ -23,7 +23,7 @@
 </main>
 <script src="../../assets/config.js?v=inventions-1"></script>
 <script src="../../assets/portal.js?v=3"></script>
-<script src="../../assets/track.js?v=3"></script>
+<script src="../../assets/track.js?v=4"></script>
 <script>
 const tracker = new URLSearchParams(location.search).get('c') ? window.Track : null;
 const restorers = [];
@@ -76,6 +76,27 @@ for (const {id,title,instructions,items} of activities) {
     panel.append(label);
     return {field,feedback,answer,accepted:select ? [answer] : [answer,alternative].filter(Boolean)};
   });
+  const draftKey = 'homework-draft:' + location.pathname + ':' +
+    (new URLSearchParams(location.search).get('c')?.trim() || 'preview') + ':' + id;
+  function saveDraft() {
+    try { localStorage.setItem(draftKey, JSON.stringify(fields.map(({field}) => field.value))); }
+    catch (e) { return; }
+    if (!tracker) get('save').textContent = 'Draft saved in this browser.';
+  }
+  function restoreDraft() {
+    try {
+      const values = JSON.parse(localStorage.getItem(draftKey));
+      if (Array.isArray(values)) fields.forEach(({field}, index) => {
+        if (typeof values[index] === 'string') field.value = values[index];
+        fields[index].syncChoice?.();
+      });
+    } catch (e) {}
+  }
+  panel.addEventListener('input', saveDraft);
+  panel.addEventListener('click', event => {
+    if (event.target.closest('.choices button')) saveDraft();
+  });
+  if (!tracker) restoreDraft();
   const check = make('button','Check answers');
   check.className = 'check';
   const reset = make('button','Start again');
@@ -97,15 +118,17 @@ for (const {id,title,instructions,items} of activities) {
       if (fields.every(({field}) => field.value.trim())) tracker.finish(id,count,fields.length);
     }
   }
-  check.onclick = () => grade(true);
+  check.onclick = () => { saveDraft(); grade(true); };
   restorers.push(saved => {
     fields.forEach(({field},index) => { field.value = saved[id]?.answers?.[index]?.a ?? ''; });
     if (fields.some(({field}) => field.value)) grade(false);
+    restoreDraft();
     check.disabled = reset.disabled = false;
   });
   reset.onclick = () => {
     tracker?.reset(id);
     fields.forEach(({field,feedback}) => {field.value = ''; feedback.textContent = '';});
+    saveDraft();
     result.textContent = '';
     fields[0].field.focus();
   };
