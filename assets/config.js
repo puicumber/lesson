@@ -5,6 +5,7 @@ window.PORTAL_CONFIG = {
 };
 // Exercises inside each material, used to show progress
 window.PORTAL_ACTIVITIES = {
+  "necklace-homework": { necklacePart2: "6b · Part 2", necklacePart3: "6c · Part 3", necklaceEnding: "6d · The ending", necklacePairs: "Choose the adverb", necklaceComments: "Adverbs in context", necklaceStories: "Complete the stories" },
   weather: { weatherOdd: "Odd one out", weatherExtreme: "Extreme weather", weatherMatch: "Match the forecast halves", weatherSeasons: "Four seasons", weatherSounds: "Vowel sounds", weatherTemperature: "Recall · temperature", weatherConditions: "Recall · conditions", weatherEvents: "Recall · extreme weather", weatherForecastWords: "Recall · forecast language" },
   "school-yearbook": {yearbookSubjects:"Match the lesson",yearbookAnswers:"Quick quiz",yearbookPuzzle:"Mystery word",yearbookForms:"School habits",yearbookEdit:"Correct the editor",yearbookQuestions:"Write interview questions",yearbookProfiles:"Before the spotlight"},
   "free-evening-homework": { eveningRead: "Read the chat", eveningWords: "Practise phrases", eveningReplies: "Write back" },
