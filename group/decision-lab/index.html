@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>The Decision Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4efe4;color:#252638;font:1rem/1.6 system-ui,sans-serif}main{max-width:57rem;margin:auto;padding:clamp(1rem,4vw,2rem)}header{background:#242343;color:#fff4db;padding:clamp(1.2rem,4vw,2.4rem);border-radius:1.2rem;display:grid;grid-template-columns:1fr auto;align-items:center;gap:1rem}h1{font:700 clamp(2.4rem,8vw,5rem)/1 Georgia,serif;margin:.15em 0}h2{margin-top:0}header p{margin-bottom:0}.sign{display:grid;gap:.45rem;min-width:5rem}.sign span{padding:.2rem .55rem;border-radius:.35rem;background:#555373;text-align:center}.sign span.active{background:#ffcf80;color:#302340}nav,footer,.options{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}button,input,textarea{font:inherit}button{border:1px solid #736995;border-radius:.55rem;background:#fffaf0;color:#292345;padding:.55rem .8rem;cursor:pointer;touch-action:manipulation}button[aria-current],button[aria-pressed=true],.check{background:#423574;color:white}button:disabled{opacity:.55}section{padding:clamp(1rem,4vw,2rem);background:#fffaf0;border:1px solid #ded2bd;border-radius:1rem}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.75rem}.cards article{background:#efe8ff;border-radius:.7rem;padding:.8rem}fieldset{min-width:0;margin:1.2rem 0;padding:.65rem .85rem;border:1px solid #ddd0bc;border-radius:.7rem}legend{padding:0 .25rem;font-weight:650}input,textarea{display:block;width:100%;margin:.5rem 0;padding:.55rem;border:1px solid #736995;border-radius:.4rem;background:white;color:#252638}.feedback{color:#5d3267;margin:.4rem 0}.feedback:empty,.sync:empty{display:none}:focus-visible{outline:3px solid #815000;outline-offset:3px}@media(max-width:420px){header{grid-template-columns:1fr}.sign{grid-template-columns:repeat(3,1fr)}}
+</style></head><body><main>
+<header><div><h1>The Decision Lab</h1><p>Weigh your options and make a plan that might change.</p></div><div class="sign" aria-hidden="true"><span>Maybe</span><span>What if?</span><span>Plan B</span></div></header>
+<nav id="nav" aria-label="Homework stages"></nav>
+<section id="study"><h2>Before you decide</h2><div class="cards">
+<article><b>Possibility</b><p>Use <strong>might / might not + base verb</strong> when you’re unsure. The form stays the same for everyone.</p><p>I <b>might stay</b> home. She <b>might not come</b>. <i>May</i> can also express possibility.</p></article>
+<article><b>A small number</b><p>Use <strong>a few</strong> with plural countable nouns. <i>We have a few options.</i></p><p><strong>Few</strong> means not many and often suggests fewer than you want. <i>Few seats are left.</i></p></article>
+<article><b>A small amount</b><p>Use <strong>a little</strong> or <strong>a bit of</strong> with uncountable nouns. <i>We have a little time. I need a bit of advice.</i></p><p><strong>Little</strong> often suggests not enough. <i>We have little time.</i> Before an adjective, say <i>a bit nervous</i> or <i>a little nervous</i>.</p></article>
+</div><p><strong>Decision phrases</strong> · <i>make a decision</i> · <i>change your mind</i> · <i>ask for advice</i> · <i>keep your options open</i></p></section>
+<div id="practice"></div>
+<section id="your-plan" hidden><h2>Make a plan</h2><p>You have a few hours and a little money. You might go out, or you might do something at home. Write two possibilities and one reason you might change your mind.</p><label>My plan<textarea id="plan" rows="4" placeholder="I might … or I might …"></textarea></label><p>When you compare plans, ask your partner: <i>What might make you change your mind?</i> Then suggest a Plan B.</p><p id="plan-status" role="status">Your notes stay in this browser.</p><details><summary>See an example</summary><p>I might go to the park, or I might meet a friend for coffee. I might not go to the park if it rains. I only have a little money, so I might take a snack from home.</p></details></section>
+<footer><button id="back" type="button">Back</button><button id="next" type="button">Next</button></footer>
+</main>
+<script src="../../assets/config.js?v=decision-lab-1"></script><script src="../../assets/portal.js?v=5"></script><script src="../../assets/track.js?v=5" data-explicit-portal-code></script>
+<script>
+const SET = 'decision-lab';
+const sections = [
+ {id:'decisionMight', title:'What might happen?', intro:'Complete each sentence with the possibility that fits the clue.', questions:[
+  ['I’m exhausted. I ___ this evening.', 'might not go out', ['might not to go out','might goes out'], 'After might not, use the base verb go.'],
+  ['Lina did well in the interview. She ___ the job.', 'might get', ['might gets','might to get'], 'Use get after might, even with she.'],
+  ['You feel hot and tired. You ___ the flu.', 'might have', ['might has','might to have'], 'Use might have to say that flu is a possibility.'],
+  ['Our taxi is late. We ___ our train.', 'might miss', ['might missing','might to miss'], 'Miss is the base verb and fits the risk of a late taxi.'],
+  ['They haven’t been together recently. They ___ a couple any more.', 'might not be', ['might not are','might not to be'], 'Use be after might not.'],
+  ['They could be away that weekend. They ___ to the party.', 'might not come', ['might not comes','might don’t come'], 'Put not immediately after might and then use come.'],
+  ['We love skiing. We ___ to the mountains next winter.', 'might go', ['might going','might to go'], 'Use might go for an undecided trip.'],
+  ['She hasn’t practised much. She ___ her driving test.', 'might fail', ['might fails','might to fail'], 'Fail is the base form and describes a possible result.'],
+  ['Let’s eat now. The airline ___ us a meal on the plane.', 'might not give', ['might not gives','might doesn’t give'], 'Eat now because getting a meal is uncertain.'],
+  ['Take your umbrella. It ___ later.', 'might rain', ['might rains','might raining'], 'Use rain after might, even with it.']
+ ]},
+ {id:'decisionRobots',title:'Robots at work',intro:'Adapted from the workbook article. Read each part of the story and choose the missing phrase.',questions:[
+  ['A hotel is thinking about hiring robots. They ___ useful at reception.', 'might be', ['might see','might succeed'], 'Useful describes what the robots could be like.'],
+  ['If guests like the service, the project ___.', 'might succeed', ['might see','might be'], 'A project succeeds when it works well.'],
+  ['If it works well, we ___ more robots in hotels.', 'might see', ['might succeed','might be'], 'See is followed by the thing people could notice.'],
+  ['People think robots can only do simple jobs. That ___ true for much longer.', 'might not be', ['might learn','might start'], 'Use be before the adjective true.'],
+  ['With training, robots ___ how to do more difficult jobs.', 'might learn', ['might not be','might start'], 'Learn how to do something means develop the skill.'],
+  ['Later they ___ doing some jobs people do today.', 'might start', ['might learn','might not be'], 'Start can be followed by an -ing form.'],
+  ['Some workers worry that they ___ their jobs.', 'might lose', ['might have','might begin'], 'Losing a job means no longer having it.'],
+  ['Others ___ to do new jobs, such as repairing robots.', 'might begin', ['might lose','might have'], 'Begin to do means start doing something.'],
+  ['If robots do the boring work, people ___ more free time.', 'might have', ['might lose','might begin'], 'Doing less routine work could leave people with more time.']
+ ]},
+ {id:'decisionAmounts',title:'How much is enough?',intro:'Choose the phrase that fits the noun and the speaker’s meaning.',questions:[
+  ['We found ___ cafés, so we have several places to try.', 'a few', ['a little','little'], 'Cafés are plural and countable. A few means a small number.'],
+  ['Very ___ cafés are open. I don’t think we’ll find a table.', 'few', ['a few','a little'], 'Very few means almost none. Cafés are countable.'],
+  ['We have ___ time before the show, enough for a coffee.', 'a little', ['few','little'], 'Time is uncountable. A little means some, and here it is enough.'],
+  ['We have very ___ money left, so a taxi is out of the question.', 'little', ['a little','a few'], 'Money is uncountable. Very little suggests the amount is not enough.'],
+  ['I feel ___ nervous about choosing.', 'a bit', ['a bit of','a few'], 'Use a bit before an adjective like nervous. A little nervous is also possible.'],
+  ['Before I book, I’d like ___ advice.', 'a bit of', ['a bit','a few'], 'Use a bit of before an uncountable noun. A little advice is also possible.']
+ ]},
+ {id:'decisionPlans',title:'Write a Plan B',intro:'Write the missing words. Use the verb in brackets and might or might not.',questions:[
+  ['The forecast looks wet. We ___ (not have) a picnic.', 'might not have', [], 'Might not + have describes a possibility that the picnic won’t happen.'],
+  ['I’m unsure about dinner. I ___ (order) soup.', 'might order', [], 'Use the base verb order after might.'],
+  ['The shop closes soon. We ___ (not find) what we need.', 'might not find', [], 'Use might not before the base verb find.'],
+  ['There are a few options. I ___ (ask) for advice first.', 'might ask', [], 'Use might ask to describe a possible next step.']
+ ]}
+];
+const el = (tag,text='') => Object.assign(document.createElement(tag),{textContent:text});
+const get = id => document.getElementById(id);
+const code = new URLSearchParams(location.search).get('c')?.trim() || '';
+const track = code && window.Track?.online ? window.Track : null;
+const scope = SET + ':' + (code || 'preview') + ':';
+const panels = [get('study')];
+const names = ['Study',...sections.map(s=>s.title),'Make a plan'];
+const exercises = [];
+let ready = false;
+let active = 0;
+const normalize = value => String(value).trim().toLowerCase().replace(/\s+/g,' ');
+function read(key) { try { return JSON.parse(localStorage.getItem(scope+key)); } catch { return null; } }
+function write(key,value) { try { localStorage.setItem(scope+key,JSON.stringify(value)); return true; } catch { return false; } }
+
+for (const {id,title,intro,questions} of sections) {
+  const panel = el('section');
+  panel.append(el('h2',title),el('p',intro));
+  const values = Array(questions.length).fill('');
+  let pending = track ? read(id + ":checked") : null;
+  let sending = false;
+  const rows = questions.map(([prompt,answer,distractors,why],index)=>{
+    const row = el('fieldset');
+    row.append(el('legend',prompt));
+    const feedback = el('p');
+    feedback.className = 'feedback';
+    const options = el('div');
+    options.className = 'options';
+    let input;
+    const buttons = [];
+    function choose(value) {
+      values[index] = value;
+      paint();
+      feedback.textContent = '';
+      write(id,values);
+    }
+    function paint() {
+      if(input && input.value !== values[index]) input.value = values[index];
+      buttons.forEach(button => button.setAttribute('aria-pressed',String(button.textContent === values[index])));
+    }
+    if (distractors.length) {
+      const choices = [...distractors];
+      choices.splice(index % (choices.length+1),0,answer);
+      choices.forEach(choice=>{
+        const button = el('button',choice);
+        button.type = 'button';
+        button.setAttribute('aria-pressed','false');
+        button.onclick = ()=>choose(choice);
+        buttons.push(button);
+        options.append(button);
+      });
+      row.append(options);
+    } else {
+      input = el('input');
+      input.setAttribute('aria-label',prompt);
+      input.autocomplete = 'off';
+      input.addEventListener('input',()=>choose(input.value));
+      row.append(input);
+    }
+    row.append(feedback);
+    panel.append(row);
+    return {answer,why,feedback,paint,prompt};
+  });
+  const result = el('p');
+  result.setAttribute('role','status');
+  const status = el('p');
+  status.className = 'sync';
+  status.setAttribute('role','status');
+  const check = el('button','Check answers');
+  check.type = 'button';
+  check.className = 'check';
+  function send() {
+    if (!ready || !pending) return;
+    const attempt = pending;
+    pending = null;
+    sending = true;
+    try {
+      if (!attempt.complete) status.textContent = 'Sending checked answers to Teacher’s Desk…';
+      attempt.answers.forEach((value,index)=>{
+        if (!value.trim()) return;
+        const {prompt,answer} = rows[index];
+        track.answer(id,index,prompt,value,answer,normalize(value)===normalize(answer),attempt.score,rows.length);
+      });
+      if (attempt.complete) track.finish(id,attempt.score,rows.length);
+      write(id + ':checked',null);
+    } catch {
+      sending = false;
+      pending = attempt;
+      status.textContent = 'Sync could not start. Press Check answers again to retry.';
+    }
+  }
+  check.addEventListener('click',()=>{
+    let score = 0;
+    let completed = 0;
+    rows.forEach(({answer,why,feedback},index)=>{
+      const value = values[index].trim();
+      const ok = normalize(value)===normalize(answer);
+      if (ok) score++;
+      if (value) completed++;
+      feedback.textContent = !value ? 'Add an answer.' : ok ? 'Correct.' : 'Answer: '+answer+'. '+why;
+    });
+    if(!completed) {result.textContent='Choose or write an answer first.';return;}
+    result.textContent = score+' of '+rows.length+' correct.'+(completed<rows.length?' '+(rows.length-completed)+' unanswered.':'');
+    const stored = write(id,values);
+    if (!track) {status.textContent = stored ? 'Saved in this browser. Open from your student portal to share checked answers.' : 'Browser storage is unavailable. Open from your student portal to share checked answers.';return;}
+    pending = {answers:[...values],score,complete:completed===rows.length};
+    write(id + ':checked',pending);
+    status.textContent = ready ? 'Sending checked answers to Teacher’s Desk…' : stored ? 'Saved in this browser. Waiting for the portal…' : 'Waiting for the portal to send your answers…';
+    send();
+  });
+  function restore(saved) {
+    const draft = read(id);
+    rows.forEach(({paint},index)=>{
+      values[index] = draft?.[index] ?? saved?.answers?.[index]?.a ?? '';
+      paint();
+    });
+  }
+  exercises.push({id,restore,send,onStatus(state){
+    if (!sending) return;
+    if (state==='saving') status.textContent='Sending checked answers to Teacher’s Desk…';
+    if (state==='saved') {status.textContent='Saved in Teacher’s Desk.'; sending=false;}
+    if (state==='offline') status.textContent='Server hasn’t confirmed the save. Sync will retry.';
+  }});
+  restore();
+  panel.append(check,result,status);
+  get('practice').append(panel);
+  panels.push(panel);
+}
+const plan = get('plan');
+plan.value = read('plan') || '';
+plan.addEventListener('input',()=>{
+  get('plan-status').textContent = write('plan',plan.value) ? 'Notes saved in this browser.' : 'Browser storage is unavailable.';
+});
+panels.push(get('your-plan'));
+const tabs = names.map((name,index)=>{
+ const button=el('button',name);
+ button.type='button';
+ button.onclick=()=>show(index,true);
+ get('nav').append(button);
+ return button;
+});
+function show(index,focus) {
+ active=index;
+ panels.forEach((panel,i)=>{panel.hidden=i!==index;tabs[i].toggleAttribute('aria-current',i===index);});
+ document.querySelectorAll('.sign span').forEach((sign,i)=>sign.classList.toggle('active',i===Math.min(2,Math.floor(index/2))));
+ get('back').disabled=index===0;
+ get('next').disabled=index===panels.length-1;
+ if(focus){const heading=panels[index].querySelector('h2');heading.tabIndex=-1;heading.focus();}
+}
+get('back').onclick=()=>show(active-1,true);
+get('next').onclick=()=>show(active+1,true);
+show(0,false);
+if(track){
+  track.onStatus(state=>exercises.forEach(exercise=>exercise.onStatus(state)));
+  track.init(SET).then(saved=>exercises.forEach(exercise=>exercise.restore(saved?.[exercise.id]))).catch(()=>{}).finally(()=>{
+    ready=true;
+    exercises.forEach(exercise=>exercise.send());
+  });
+}
+</script></body></html>
