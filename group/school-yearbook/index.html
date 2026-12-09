@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Before They Were Famous</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#101b28;color:#f1f5ee;font:1.08rem/1.55 system-ui,sans-serif}main{max-width:58rem;margin:auto;padding:1.25rem}header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.4rem 0}h1{font-size:clamp(2rem,7vw,4.6rem);line-height:1;margin:.3em 0;letter-spacing:-.05em}h2{font-size:1.8rem;margin-top:0}p{margin:.65em 0}.phone{flex:0 0 4.8rem;height:8rem;border:.35rem solid #a6eccc;border-radius:1rem;display:grid;place-items:center;box-shadow:0 0 1.5rem #80e9c447;animation:float 3s ease-in-out infinite}.phone span{font-size:1.3rem;font-weight:bold;color:#a6eccc}@keyframes float{50%{transform:translateY(-.45rem) rotate(4deg)}}@media(prefers-reduced-motion:reduce){.phone{animation:none}}nav,footer{display:flex;gap:.45rem;flex-wrap:wrap;margin:1rem 0}button,select,input{font:inherit;color:#effbf4;background:#20384b;border:1px solid #6d8d9f;border-radius:.55rem;padding:.5rem .7rem}button{cursor:pointer}button:disabled{opacity:.5}button[aria-current],.check{background:#a6eccc;color:#10271f;font-weight:750}section{padding:clamp(1rem,4vw,2rem);background:#192c3d;border:1px solid #526c7c;border-radius:1rem}article,label{display:block;border-top:1px solid #526c7c;padding:.8rem 0}input,select{display:block;width:100%;margin-top:.45rem}small{display:block;color:#a6eccc}strong{color:#a6eccc}:focus-visible{outline:3px solid #f4cb85;outline-offset:3px}h2:focus{outline:none}
+*{box-sizing:border-box}body{margin:0;background:#101b28;color:#f1f5ee;font:1.08rem/1.55 system-ui,sans-serif}main{max-width:58rem;margin:auto;padding:1.25rem}header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.4rem 0}h1{font-size:clamp(2rem,7vw,4.6rem);line-height:1;margin:.3em 0;letter-spacing:-.05em}h2{font-size:1.8rem;margin-top:0}p{margin:.65em 0}.phone{flex:0 0 4.8rem;height:8rem;border:.35rem solid #a6eccc;border-radius:1rem;display:grid;place-items:center;box-shadow:0 0 1.5rem #80e9c447;animation:float 3s ease-in-out infinite}.phone span{font-size:1.3rem;font-weight:bold;color:#a6eccc}@keyframes float{50%{transform:translateY(-.45rem) rotate(4deg)}}@media(prefers-reduced-motion:reduce){.phone{animation:none}}nav,footer{display:flex;gap:.45rem;flex-wrap:wrap;margin:1rem 0}button,select,input{font:inherit;color:#effbf4;background:#20384b;border:1px solid #6d8d9f;border-radius:.55rem;padding:.5rem .7rem}button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.5}button[aria-current],.check{background:#a6eccc;color:#10271f;font-weight:750}section{padding:clamp(1rem,4vw,2rem);background:#192c3d;border:1px solid #526c7c;border-radius:1rem}article,label{display:block;border-top:1px solid #526c7c;padding:.8rem 0}input,select{display:block;width:100%;margin-top:.45rem}small{display:block;color:#a6eccc}strong{color:#a6eccc}:focus-visible{outline:3px solid #f4cb85;outline-offset:3px}h2:focus{outline:none}
 
 body{background:#e8dfcb;color:#27283c}section{background:repeating-linear-gradient(#fffaf0 0 29px,#e6dfd0 30px,#fffaf0 31px);border-color:#b9a98b;border-left:.65rem solid #384963;box-shadow:0 .4rem 1rem #40322218}header{color:#293751}h1{font-family:Georgia,serif}.phone{background:#344a61;border:.2rem solid #344a61;border-left:.7rem solid #182a3e;border-radius:.2rem .55rem .55rem .2rem;box-shadow:.2rem .2rem #a79473;transform:rotate(6deg);animation:none;height:6.5rem}.phone span{color:#ffe8b9}strong,small,a{color:#254f53}button[aria-pressed=true],button[aria-current],.check{background:#e7bc6c;color:#292333}details{padding:.35rem .7rem;background:#fff9eb;margin:.35rem 0;border-radius:.4rem}summary{cursor:pointer}.choices{display:flex;gap:.45rem;flex-wrap:wrap;margin:.45rem 0}textarea{width:100%;font:inherit;min-height:4rem;padding:.5rem}nav button{max-width:100%}
 </style>
@@ -27,6 +27,9 @@ body{background:#e8dfcb;color:#27283c}section{background:repeating-linear-gradie
 <script>
 const tracker = new URLSearchParams(location.search).get('c') ? window.Track : null;
 const restorers = [];
+let trackerReady = false;
+const pendingChecks = new Set();
+const syncLabels = [];
 const subjects = {
   'Art':'Drawing, painting and visual design.', 'Foreign languages':'Languages such as French or German.',
   'Geography':'Maps, places and the physical world.', 'History':'People and events from the past.',
@@ -155,7 +158,11 @@ for (const {id,title,instructions,items} of activities) {
   const reset = make('button','Start again');
   const result = make('p','');
   result.setAttribute('role','status');
-  check.disabled = reset.disabled = Boolean(tracker);
+  check.type = reset.type = 'button';
+  reset.disabled = Boolean(tracker);
+  const syncStatus = make('p','');
+  syncStatus.setAttribute('role','status');
+  syncLabels.push(syncStatus);
   function grade(save) {
     const count = fields.filter(({field,accepted}) => accepted.some(value => normalize(value) === normalize(field.value))).length;
     for (const {field,feedback,answer,accepted,explanation} of fields) {
@@ -165,14 +172,31 @@ for (const {id,title,instructions,items} of activities) {
     }
     result.textContent = count + ' of ' + fields.length + ' correct.';
     if (id === 'yearbookPuzzle' && count === fields.length) result.textContent += ' Secret word: CLASS.';
+    if (save && tracker && !trackerReady) {
+      syncStatus.textContent = 'Answers checked. Waiting for the portal to connect.';
+      pendingChecks.add(submitChecked);
+      return;
+    }
     if (save && tracker) {
+      syncStatus.textContent = 'Sending checked answers to Teacher’s Desk…';
       fields.forEach(({field,answer,accepted},index) => {
         if (field.value.trim()) tracker.answer(id,index,items[index][0],field.value,answer,accepted.some(value => normalize(value) === normalize(field.value)),count,fields.length);
       });
       if (fields.every(({field}) => field.value.trim())) tracker.finish(id,count,fields.length);
     }
   }
-  check.onclick = () => { saveDraft(); grade(true); };
+  function submitChecked() {
+    try { grade(true); }
+    catch (error) {
+      syncStatus.textContent = 'Sending failed. Your draft is in this browser. Try Check answers again.';
+      console.error(error);
+    }
+  }
+  check.addEventListener('click', () => {
+    saveDraft();
+    submitChecked();
+    if (!tracker) syncStatus.textContent = 'Answers checked in this browser. Open from your portal to share them.';
+  });
   restorers.push(saved => {
     fields.forEach(({field},index) => { field.value = saved[id]?.answers?.[index]?.a ?? ''; fields[index].syncChoice(); });
     if (fields.some(({field}) => field.value)) grade(false);
@@ -186,7 +210,7 @@ for (const {id,title,instructions,items} of activities) {
     result.textContent = '';
     panel.querySelector('input:not([type=hidden]), button').focus();
   };
-  panel.append(check,' ',reset,result);
+  panel.append(check,' ',reset,result,syncStatus);
   get('practice').append(panel);
   panels.push(panel);
 }
@@ -218,10 +242,15 @@ get('next').onclick = () => show(current + 1,true);
 show(0,false);
 if (tracker) {
   tracker.onStatus(status => {
-    get('save').textContent = {saving:'Saving results…',saved:'Results saved.',offline:'Saved on this device. Sync will retry.',idle:'Check answers to save your results.'}[status] || '';
+    const message = {saving:'Saving results…',saved:'Results saved.',offline:'Saved on this device. Sync will retry.',idle:'Check answers to save your results.'}[status] || '';
+    get('save').textContent = message;
+    if (status !== 'idle') syncLabels.forEach(node => { if (node.textContent) node.textContent = message; });
   });
   tracker.init('school-yearbook').then(saved => {
     restorers.forEach(restore => restore(saved ?? {}));
+    trackerReady = true;
+    pendingChecks.forEach(send => send());
+    pendingChecks.clear();
   }).catch(() => {
     get('save').textContent = 'Saved answers could not be loaded. You can still check your answers here.';
     restorers.forEach(restore => restore({}));
