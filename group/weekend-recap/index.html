@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Weekend Recap</title>
+<style>
+:root{--ink:#202649;--paper:#fff8e6;--sky:#c5dafa;--sun:#ffda69;--coral:#fbc1ad}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:repeating-linear-gradient(135deg,#d9e7fc 0 3px,#dceafd 3px 8px);font:1.04rem/1.53 system-ui,sans-serif}
+main{width:min(68rem,100% - 1.5rem);margin:auto;padding:2rem 0 3rem}
+header{margin-bottom:1rem}h1,h2,h3,p{margin:0 0 .65rem}h1,h2{line-height:1.05;letter-spacing:-.05em}h1{font-size:clamp(2.8rem,8vw,6rem)}h2{font-size:clamp(1.9rem,5vw,3rem)}h3{margin-top:1rem}
+nav,.row{display:flex;flex-wrap:wrap;gap:.45rem;margin:.75rem 0}
+button,select{font:inherit;color:inherit;background:white;border:1px solid var(--ink);border-radius:.5rem;padding:.45rem .68rem;max-width:100%}button,summary,select{cursor:pointer}button:disabled{opacity:.55;cursor:default}
+button[aria-selected=true],button[aria-pressed=true],.primary{background:var(--sun);font-weight:750}
+:focus-visible{outline:3px solid #783e97;outline-offset:3px}
+section{background:var(--paper);border:1px solid var(--ink);border-radius:1rem;padding:clamp(1rem,4vw,2rem);box-shadow:4px 4px 0 var(--ink)}
+[hidden]{display:none!important}.card,.say{padding:.85rem 1rem;margin:.8rem 0;border-radius:.65rem;background:var(--sky)}
+.say{background:var(--sun);margin-bottom:0}.card p:last-child{margin-bottom:0}
+.ticket{background:white;border:1px dashed var(--ink);max-width:38rem}.ticket h3{margin-top:0;font-size:1.5rem}.label{font-weight:750}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.75rem}.grid .card{margin:0}
+details{margin:.65rem 0}summary{font-weight:700}
+fieldset{min-width:0;border:1px solid #8a8ca2;border-radius:.5rem;margin:.6rem 0;padding:.6rem}legend{font-weight:650}label{display:block}.feedback:not(:empty){margin:.4rem 0 0}.ok{color:#17643e}.retry{color:#9e3227}
+@media(max-width:480px){main{padding-top:1rem}nav button{flex:1 1 27%}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>The Weekend Recap</h1><p>Tell a friend what you did yesterday. Then listen to their story.</p></header>
+<nav role="tablist" aria-label="Lesson stages">
+<button type="button" role="tab" id="t-start" aria-controls="start" aria-selected="true">Check in</button>
+<button type="button" role="tab" id="t-vocab" aria-controls="vocab" aria-selected="false" tabindex="-1">Vocabulary</button>
+<button type="button" role="tab" id="t-time" aria-controls="time" aria-selected="false" tabindex="-1">Time clues</button>
+<button type="button" role="tab" id="t-read" aria-controls="read" aria-selected="false" tabindex="-1">Reading</button>
+<button type="button" role="tab" id="t-words" aria-controls="words" aria-selected="false" tabindex="-1">Quick practice</button>
+<button type="button" role="tab" id="t-mystery" aria-controls="mystery" aria-selected="false" tabindex="-1">Mystery day</button>
+<button type="button" role="tab" id="t-turn" aria-controls="turn" aria-selected="false" tabindex="-1">Your story</button>
+</nav>
+<section id="start" role="tabpanel" aria-labelledby="t-start">
+<h2>A message from a friend</h2><p class="card"><strong>Hey! How are you doing?</strong></p>
+<p>Answer about today. Add a real detail and ask back.</p>
+<details><summary>Show a model</summary><p>I’m pretty good. I had a quiet morning. How about you?</p></details>
+<p class="say"><strong>Say it</strong> · What do you usually do on a free evening? Try one phrase from <em>A Free Evening</em>.</p>
+</section>
+<section id="vocab" role="tabpanel" aria-labelledby="t-vocab" hidden>
+<h2>Things you can do on a day off</h2><p>Look at the phrase. Guess what it means, then say the example aloud.</p>
+<div class="card ticket">
+<p id="count" aria-live="polite"></p><h3 id="phrase"></h3>
+<div id="meaning" hidden><p id="definition"></p><p id="example"></p></div>
+<div class="row"><button id="flip" class="primary" type="button" aria-expanded="false" aria-controls="meaning">Show meaning</button><button id="prev" type="button">Previous</button><button id="next" type="button">Next</button></div>
+</div>
+<p class="say"><strong>Say it</strong> · Choose one thing you really did yesterday.</p>
+</section>
+<section id="time" role="tabpanel" aria-labelledby="t-time" hidden>
+<h2>Usually or yesterday?</h2>
+<div class="grid">
+<div class="card"><p class="label">Usually · a routine</p><p>I usually <strong>go</strong> for a walk on Saturdays.</p><p>I usually <strong>make</strong> dinner at home.</p></div>
+<div class="card"><p class="label">Yesterday · a finished day</p><p>Yesterday I <strong>went</strong> for a walk.</p><p>Yesterday I <strong>made</strong> dinner at home.</p></div>
+</div>
+<p><strong>In a yesterday story:</strong> use the past form. <em>Yesterday I go for a walk</em> → <em>Yesterday I went for a walk.</em></p>
+<details><summary>Show the question</summary><p><strong>What did you do yesterday?</strong> · Ask with <em>did</em>. Answer with a past form: <em>I went for a walk.</em></p></details>
+<p class="say"><strong>Say it</strong> · Finish both lines about yourself. <em>I usually … / Yesterday I …</em></p>
+</section>
+<section id="read" role="tabpanel" aria-labelledby="t-read" hidden>
+<h2>Two very different Saturdays</h2><p>Which Saturday sounds more like yours? Read and choose.</p>
+<div class="grid">
+<article class="card"><p class="label">Sophie</p><p>On Saturday I <strong>slept in</strong>. It was sunny, so I <strong>went for a walk</strong> after lunch. In the evening I <strong>made dinner</strong> and <strong>watched a series</strong>. It was a quiet day.</p></article>
+<article class="card"><p class="label">Leo</p><p>On Saturday I got up early. I <strong>met a friend</strong> for coffee. We wanted to eat at a café, but it was closed. My friend came over, and we ordered takeaway.</p></article>
+</div>
+<h3>Read again</h3>
+<ol><li>Who got up late?</li><li>What did Sophie do after lunch?</li><li>Why didn’t Leo and his friend eat at the café?</li><li>How did they get dinner instead?</li></ol>
+<details><summary>Show answers</summary><p>Sophie. · She went for a walk. · It was closed. · They ordered takeaway.</p></details>
+<p class="say"><strong>Say it</strong> · Retell one Saturday. Start with <em>First …</em> and add <em>Then …</em></p>
+</section>
+<section id="words" role="tabpanel" aria-labelledby="t-words" hidden>
+<h2>Tell the story in the past</h2><p>Choose the words for this finished day. Then check and read the story aloud.</p>
+<form id="practice"></form>
+<p class="say"><strong>Say it</strong> · Change one line to make it true for you.</p>
+</section>
+<section id="mystery" role="tabpanel" aria-labelledby="t-mystery" hidden>
+<h2>Whose day is it?</h2><p>Choose a card. Your teacher reads two clues aloud while you look away. Guess whose day it was, then tell the day back. Swap roles.</p>
+<div class="grid">
+<div class="card"><strong>A quiet day</strong><p>🏠 · 😴 · 📺</p></div>
+<div class="card"><strong>A day with a friend</strong><p>☕ · 👥 · 🍜</p></div>
+<div class="card"><strong>A day out</strong><p>🚶 · 🏞️ · 🍳</p></div>
+</div>
+<div class="row" id="mystery-buttons"><button type="button" aria-pressed="false">Card A</button><button type="button" aria-pressed="false">Card B</button><button type="button" aria-pressed="false">Card C</button></div>
+<p class="card ticket" id="clue" aria-live="polite">Pick a card to reveal its clues.</p>
+<p class="say"><strong>Say it</strong> · Ask <em>What did you do yesterday?</em> Then answer with two details.</p>
+</section>
+<section id="turn" role="tabpanel" aria-labelledby="t-turn" hidden>
+<h2>Your real weekend</h2><p class="card"><strong>How are you doing? What did you do yesterday?</strong></p>
+<p>Answer about today, then say two true things about yesterday. Ask your teacher one question back.</p>
+<details><summary>Show a little help</summary><p>Pretty good. Yesterday I slept in. Then I met a friend. What did you do yesterday?</p></details>
+<p class="say"><strong>Say it again</strong> · Close the model. Try to tell your own story with just <em>Yesterday … / Then …</em></p>
+</section>
+</main>
+<script>
+const tabs = [...document.querySelectorAll('[role=tab]')];
+function openTab(index) {
+  tabs.forEach((tab, position) => {
+    const active = position === index;
+    tab.setAttribute('aria-selected', String(active));
+    tab.tabIndex = active ? 0 : -1;
+    document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+  });
+  tabs[index].focus();
+}
+tabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => openTab(index));
+  tab.addEventListener('keydown', event => {
+    const target = {ArrowRight:(index+1)%tabs.length, ArrowLeft:(index+tabs.length-1)%tabs.length, Home:0, End:tabs.length-1};
+    if (!Object.hasOwn(target,event.key)) return;
+    event.preventDefault();
+    openTab(target[event.key]);
+  });
+});
+const cards = [
+  ['I slept in.', 'I got up later than usual.', 'It was Saturday, so I slept in.'],
+  ['I went for a walk.', 'I walked for fun or to get some fresh air.', 'I went for a walk after lunch.'],
+  ['I met a friend.', 'I saw a friend and spent time with them.', 'I met a friend for coffee.'],
+  ['I made dinner.', 'I prepared food for the evening meal.', 'I made dinner at home.'],
+  ['I watched a series.', 'I watched a TV show with several episodes.', 'I watched a series after dinner.']
+];
+let card = 0;
+const flip = document.querySelector('#flip');
+const meaning = document.querySelector('#meaning');
+const prev = document.querySelector('#prev');
+const next = document.querySelector('#next');
+function showMeaning(visible) {
+  meaning.hidden = !visible;
+  flip.setAttribute('aria-expanded', String(visible));
+  flip.textContent = visible ? 'Hide meaning' : 'Show meaning';
+}
+function renderCard() {
+  const [phrase, definition, example] = cards[card];
+  document.querySelector('#phrase').textContent = phrase;
+  document.querySelector('#definition').textContent = definition;
+  document.querySelector('#example').textContent = example;
+  document.querySelector('#count').textContent = (card + 1) + ' / ' + cards.length;
+  prev.disabled = card === 0;
+  next.disabled = card === cards.length - 1;
+  showMeaning(false);
+}
+flip.addEventListener('click', () => showMeaning(meaning.hidden));
+prev.addEventListener('click', () => { card -= 1; renderCard(); });
+next.addEventListener('click', () => { card += 1; renderCard(); });
+renderCard();
+const practice = document.querySelector('#practice');
+const questions = [
+  ['Yesterday I ___ in.', ['sleep', 'slept'], 'slept'],
+  ['After lunch, I ___ for a walk.', ['went', 'go'], 'went'],
+  ['Then I ___ a friend for coffee.', ['meet', 'met'], 'met'],
+  ['In the evening I ___ dinner.', ['made', 'make'], 'made'],
+  ['After dinner I ___ a series.', ['watch', 'watched'], 'watched']
+];
+const rows = questions.map(([question, options, answer], index) => {
+  const fieldset = document.createElement('fieldset');
+  const legend = document.createElement('legend');
+  legend.textContent = question;
+  fieldset.append(legend);
+  for (const [position, option] of options.entries()) {
+    const label = document.createElement('label');
+    const radio = document.createElement('input');
+    radio.type = 'radio';
+    radio.name = 'question-' + index;
+    radio.value = option;
+    radio.required = position === 0;
+    label.append(radio, ' ' + option);
+    fieldset.append(label);
+  }
+  const feedback = document.createElement('p');
+  feedback.className = 'feedback';
+  fieldset.append(feedback);
+  practice.append(fieldset);
+  return {fieldset, feedback, answer, question};
+});
+const check = document.createElement('button');
+check.type = 'submit';
+check.className = 'primary';
+check.textContent = 'Check answers';
+const retry = document.createElement('button');
+retry.type = 'reset';
+retry.textContent = 'Try again';
+const controls = document.createElement('div');
+controls.className = 'row';
+controls.append(check, retry);
+const score = document.createElement('p');
+score.setAttribute('role','status');
+practice.append(controls, score);
+function clearFeedback() {
+  rows.forEach(({feedback}) => { feedback.textContent = ''; });
+  score.textContent = '';
+}
+practice.addEventListener('reset', clearFeedback);
+practice.addEventListener('change', clearFeedback);
+practice.addEventListener('submit', event => {
+  event.preventDefault();
+  let points = 0;
+  for (const {fieldset, feedback, answer, question} of rows) {
+    const correct = fieldset.querySelector(':checked')?.value === answer;
+    points += Number(correct);
+    feedback.className = 'feedback ' + (correct ? 'ok' : 'retry');
+    feedback.textContent = correct ? 'Correct!' : question.replace('___', answer) + ' Use the past for yesterday.';
+  }
+  score.textContent = points + ' / ' + rows.length + ' correct';
+});
+const clues = [
+  'I met a friend for coffee. Then we ordered noodles.',
+  'I went for a walk in the park. Then I made eggs for dinner.',
+  'I slept in. Then I watched a series at home.'
+];
+const mysteryButtons = [...document.querySelectorAll('#mystery-buttons button')];
+mysteryButtons.forEach((button,index) => button.addEventListener('click', () => {
+  mysteryButtons.forEach(other => other.setAttribute('aria-pressed',String(other === button)));
+  document.querySelector('#clue').textContent = clues[index];
+}));
+</script>
+</body>
+</html>
