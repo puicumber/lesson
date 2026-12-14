@@ -245,8 +245,7 @@ function storeDraft(key,values){
 const normalize=value=>value.toLowerCase().replaceAll('’',"'").replace(/\s+/g,' ').replace(/[.!?]$/,'').trim();
 const ready=new Map(),best=new Set();
 function updateRoute(){
- by('progress').textContent=best.size+' of 5 stops reached · Score 80% to reach a stop';
- document.querySelector('.street').style.setProperty('--position',best.size*20+'%');
+ by('progress').textContent=best.size+' of 5 activities passed · 80% to pass an activity';
 }
 function exercise([id,key,items]){
  const form=make('form'), grid=make('div');grid.className='grid';form.append(grid);
