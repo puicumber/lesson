@@ -1,0 +1,215 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Backstage Lost &amp; Found</title>
+<script src="../../assets/config.js?v=backstage-4a-1"></script><script src="../../assets/portal.js?v=3"></script><script src="../../assets/track.js?v=backstage-4a-1" data-explicit-portal-code></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7ecdb;color:#322039;font:1.04rem/1.5 system-ui,sans-serif}main{width:min(59rem,100% - 1.5rem);margin:1.5rem auto 3rem}header,section{border-radius:1rem;padding:clamp(1rem,4vw,2rem)}header{color:#fff3db;background:linear-gradient(112deg,#321a39 40%,#74384b);border-bottom:.38rem solid #e6a650}h1,h2{font-family:Georgia,serif;line-height:1.1;margin:.2em 0}h1{font-size:clamp(2.6rem,9vw,5.4rem)}h2{font-size:clamp(1.7rem,5vw,2.7rem)}p{margin:.65em 0}
+nav,.row{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0}
+button,input,select{font:inherit;color:inherit;background:#fff;border:1px solid #8e6e82;border-radius:.55rem;padding:.45rem .68rem;max-width:100%}button,summary,select{cursor:pointer}button:disabled{opacity:.55;cursor:default}button[aria-selected=true],button[type=submit],.gold{background:#ffd287;color:#322039;font-weight:750}
+:focus-visible{outline:3px solid #973550;outline-offset:3px}section{background:#fffaf2;border:1px solid #d6bdad}article,details{padding:.75rem 1rem;margin:.75rem 0;background:#f8e6dd;border-radius:.65rem}summary{font-weight:750}.ticket{border:2px dashed #aa7564;background:#fff3d4}a{color:#773047}fieldset{min-width:0;border:1px solid #c8a9a0;border-radius:.6rem;margin:.85rem 0;padding:.6rem}legend{font-weight:650}input{width:min(100%,25rem)}.ok{color:#15613c}.wrong{color:#872739}.feedback:empty{display:none}.feedback{margin:.35rem 0 0}.status{margin:.5rem 0;min-height:1.5em}[hidden]{display:none!important}
+</style></head><body><main>
+<header><p>English File Elementary · 4A</p><h1>Backstage Lost &amp; Found</h1><p>Return the things in the lost-and-found box. Then use your phrase set to talk about your day.</p></header>
+<nav role="tablist" aria-label="Homework stages"></nav>
+<section id="grammar"><h2>Grammar</h2>
+<article class="ticket"><p><strong>One person</strong> · Maya<strong>’s</strong> phone</p><p><strong>Plural ending in s</strong> · the actors<strong>’</strong> bags</p><p><strong>Plural without s</strong> · the women<strong>’s</strong> coats</p></article>
+<p><strong>Whose watch is this?</strong> · It’s Maya’s. <strong>Who’s Maya?</strong> · She’s a singer.</p>
+<p><strong>Maya’s watch</strong> tells you who owns the watch. <strong>Maya’s tired</strong> means <em>Maya is tired</em>.</p>
+<p><a href="../possessives-guide/" target="_blank" rel="noopener">Open the grammar guide</a></p>
+</section>
+<section id="vocabulary"><h2>Vocabulary</h2><p>Say the phrase aloud. Turn the card to see what it means and how to use it.</p>
+<article class="ticket"><p id="count" aria-live="polite"></p><h3 id="phrase"></h3><div id="meaning" hidden></div></article>
+<div class="row"><button id="prev" type="button">Previous</button><button id="flip" type="button" class="gold" aria-expanded="false" aria-controls="meaning">Show meaning</button><button id="next-card" type="button">Next card</button></div>
+</section>
+<section id="tags"><h2>Label the lost property</h2><p>Choose the right form for each label.</p><form data-ex="bshLabels"></form></section>
+<section id="owners"><h2>Find the owners</h2><p>Read the notes from a fictional awards show. Write only the missing words.</p><article class="ticket"><strong>Backstage notes</strong><p>Adele left her bag. Zendaya left her ring. The actors left their glasses. The children left their coats.</p></article><form data-ex="bshOwners"></form></section>
+<section id="routines"><h2>Complete the messages</h2><p>Type the missing words. Then read each full line aloud.</p><form data-ex="bshPhrases"></form></section>
+<section id="speak"><h2>How are you doing?</h2><p>Answer about yourself. Then tell Polina two things about a typical day. Use two phrases from your set.</p><details><summary>Show a model answer</summary><p>I’m pretty good. I had a quiet morning. How about you?</p><p>I wake up at seven and have breakfast at home. In the evening, I scroll through my feed.</p></details></section>
+<div class="row"><button id="back" type="button">Back</button><button id="next" type="button">Next</button></div>
+<p id="setup" class="status" role="status">Loading your homework…</p>
+</main>
+<script>
+const SET = 'backstage-homework';
+const cards = [
+ ['wake up','перестать спать, проснуться','Stop sleeping. I wake up at seven.'],
+ ['go to bed early / late','ложиться спать рано / поздно','Go to bed before or after your usual bedtime. I go to bed early on Sundays.'],
+ ['have breakfast / lunch / dinner','завтракать / обедать / ужинать','Eat a meal. I have breakfast at home, lunch at work and dinner with my family.'],
+ ['have a shower / have a bath','принять душ / ванну','Wash in the shower or the bath. I have a shower before work.'],
+ ['scroll through my feed','листать ленту','Look through posts on my phone. I scroll through my feed on the bus.'],
+ ['while I was in the bathroom','пока я была в ванной','During the time I was in the bathroom. My phone rang while I was in the bathroom.']
+];
+const exercises = {
+ bshLabels:[
+  ['The watch belongs to James. It’s ___ watch.', 'James’s', ['James','Jame’s'], 'Add ’s to the full name James.'],
+  ['The car belongs to both my parents. It’s my ___ car.', 'parents’', ['parent’s','parents'], 'Parents is plural and ends in s, so add only an apostrophe.'],
+  ['These bags belong to the actors. They’re the ___ bags.', 'actors’', ['actor’s','actors'], 'Actors is plural and ends in s.'],
+  ['These coats belong to the women. They’re the ___ coats.', 'women’s', ['womens’','women'], 'Women is plural and does not end in s, so add ’s.'],
+  ['___ phone is this? It’s Leo’s.', 'Whose', ['Who’s','Who'], 'Whose asks who owns something.'],
+  ['___ that woman? She’s the host.', 'Who’s', ['Whose','Whos'], 'Who’s means who is.']
+ ],
+ bshOwners:[
+  ['Whose bag is this? It’s ___.', 'Adele’s', null, 'The note says Adele left the bag.'],
+  ['Whose ring is this? It’s ___.', 'Zendaya’s', null, 'Put ’s after Zendaya.'],
+  ['Whose glasses are these? They’re the ___.', 'actors’', null, 'Actors already ends in s.'],
+  ['Whose coats are these? They’re the ___.', 'children’s', null, 'Children is plural and does not end in s.']
+ ],
+ bshPhrases:[
+  ['I ___ up at seven. (просыпаюсь)', 'wake', null, 'The phrase is wake up.'],
+  ['I go to ___ early on Sundays. (ложусь спать)', 'bed', null, 'The phrase is go to bed.'],
+  ['I ___ breakfast at home and lunch at work. (завтракаю и обедаю)', 'have', null, 'Use have with breakfast, lunch and dinner.'],
+  ['I have a ___ before work. (принимаю душ)', 'shower', null, 'Say have a shower, with a.'],
+  ['I like to have a ___ on Sunday evenings. (принимать ванну)', 'bath', null, 'Say have a bath, with a.'],
+  ['I scroll ___ my feed on the bus. (листаю ленту)', 'through', null, 'Use scroll through to talk about looking through your feed.'],
+  ['My phone rang ___ I was in the bathroom. (пока)', 'while', null, 'While links things that happen at the same time.'],
+  ['We have ___ at eight in the evening. (ужинаем)', 'dinner', null, 'Dinner is the evening meal here.']
+ ]
+};
+const names = ['Grammar','Vocabulary','Labels','Owners','Daily phrases','Say it'];
+const panels = [...document.querySelectorAll('section')];
+const nav = document.querySelector('nav');
+const back = document.querySelector('#back'), next = document.querySelector('#next');
+let page = 0;
+const tabs = panels.map((panel,i) => {
+ const button = document.createElement('button');
+ button.type = 'button'; button.id = 'tab-' + panel.id; button.textContent = names[i];
+ button.setAttribute('role','tab'); button.setAttribute('aria-controls',panel.id);
+ panel.setAttribute('role','tabpanel'); panel.setAttribute('aria-labelledby',button.id);
+ button.addEventListener('click',()=>go(i));
+ button.addEventListener('keydown',event=>{
+  const targets={ArrowLeft:(i+panels.length-1)%panels.length,ArrowRight:(i+1)%panels.length,Home:0,End:panels.length-1};
+  if(Object.hasOwn(targets,event.key)){event.preventDefault();go(targets[event.key]);}
+ });
+ nav.append(button); return button;
+});
+function go(index, focus=true){
+ page=index;
+ panels.forEach((panel,i)=>{panel.hidden=i!==index;tabs[i].tabIndex=i===index?0:-1;tabs[i].setAttribute('aria-selected',String(i===index));});
+ back.hidden=index===0;next.hidden=index===panels.length-1;
+ if(focus) tabs[index].focus();
+}
+back.onclick=()=>go(page-1);next.onclick=()=>go(page+1);go(0,false);
+const cardEl = document.querySelector('#meaning'), flip = document.querySelector('#flip');
+const prev = document.querySelector('#prev'), nextCard = document.querySelector('#next-card');
+let card=0;
+function showCard(reveal=false){
+ const [phrase,translation,example]=cards[card];
+ document.querySelector('#count').textContent=(card+1)+' / '+cards.length;
+ document.querySelector('#phrase').textContent=phrase;
+ const gloss=document.createElement('p');gloss.lang='ru';gloss.textContent=translation;
+ const line=document.createElement('p');line.textContent=example;
+ cardEl.replaceChildren(gloss,line);cardEl.hidden=!reveal;
+ flip.textContent=reveal?'Hide meaning':'Show meaning';flip.setAttribute('aria-expanded',String(reveal));
+ prev.disabled=card===0;nextCard.disabled=card===cards.length-1;
+}
+flip.onclick=()=>showCard(cardEl.hidden);prev.onclick=()=>{card--;showCard();};nextCard.onclick=()=>{card++;showCard();};showCard();
+
+const tracker=window.Track;
+const explicitCode=new URLSearchParams(location.search).get('c')?.trim();
+const scope=explicitCode?'student:'+encodeURIComponent(explicitCode):'preview';
+const setup=document.querySelector('#setup');
+let ready=false;
+let active=null;
+const normalize=value=>value.trim().toLowerCase().replace(/[’‘]/g,"'").replace(/[.!?]+$/,'').replace(/\s+/g,' ');
+function readDraft(key){
+ try{return JSON.parse(localStorage.getItem(key));}catch{return null;}
+}
+function build(form){
+ const name=form.dataset.ex;
+ const key='draft:'+SET+':'+scope+':'+name;
+ const draft=readDraft(key);
+ let checked=draft?.checked ?? null;
+ const rows=exercises[name].map(([prompt,answer,options,why],i)=>{
+  const field=document.createElement('fieldset');
+  const label=document.createElement('legend');label.id=name+'-'+i;label.textContent=prompt;
+  const input=document.createElement(options?'select':'input');
+  input.setAttribute('aria-labelledby',label.id);
+  if(options){
+   input.add(new Option('Choose an answer',''));
+   const choices=[...options];choices.splice((i+1)%3,0,answer);
+   choices.forEach(choice=>input.add(new Option(choice,choice)));
+  }else{input.type='text';input.autocomplete='off';input.spellcheck=false;input.maxLength=100;}
+  const feedback=document.createElement('p');feedback.className='feedback';feedback.id=label.id+'-feedback';
+  input.setAttribute('aria-describedby',feedback.id);
+  field.append(label,input,feedback);form.append(field);
+  return {prompt,answer,why,input,feedback};
+ });
+ const submit=document.createElement('button');submit.type='submit';submit.textContent='Check answers';submit.disabled=true;
+ const reset=document.createElement('button');reset.type='button';reset.textContent='Start again';reset.disabled=true;
+ const actions=document.createElement('div');actions.className='row';actions.append(submit,reset);
+ const result=document.createElement('p'), status=document.createElement('p');
+ result.setAttribute('role','status');status.setAttribute('role','status');
+ form.append(actions,result,status);
+ const values=()=>rows.map(row=>row.input.value);
+ function saveDraft(){
+  try{localStorage.setItem(key,JSON.stringify({values:values(),checked}));return true;}catch{return false;}
+ }
+ function grade(){
+  let score=0, filled=0;
+  for(const row of rows){
+   const value=normalize(row.input.value);
+   const correct=value===normalize(row.answer);
+   score+=Number(correct);filled+=Number(Boolean(value));
+   row.feedback.className='feedback '+(correct?'ok':'wrong');
+   row.feedback.textContent=!value?'Still to answer.':correct?'Correct!':row.answer+' · '+row.why;
+  }
+  result.textContent=score+' / '+rows.length+' correct'+(filled<rows.length?' · '+(rows.length-filled)+' to answer':'');
+  return {score,filled};
+ }
+ form.addEventListener('input',()=>{
+  rows.forEach(row=>{row.feedback.textContent='';});
+  result.textContent='';
+  status.textContent=saveDraft()?'Draft saved in this browser.':'This browser could not save the draft.';
+ });
+ form.onsubmit=event=>{
+  event.preventDefault();
+  if(!ready||active)return;
+  const answers=values().map(value=>value.trim());
+  if(!answers.some(Boolean)){result.textContent='Answer at least one question first.';return;}
+  const all=answers.every(Boolean);
+  const {score}=grade();
+  const snapshot=JSON.stringify(answers);
+  if(snapshot===checked)return;
+  checked=snapshot;
+  const local=saveDraft();
+  if(!tracker?.online){status.textContent=local?'Checked and saved in this browser.':'Checked. This browser could not save the draft.';return;}
+  active={status, submit};
+  submit.disabled=true;
+  status.textContent=local?'Saved in this browser. Waiting to send.':'Waiting to send.';
+  rows.forEach(({prompt,answer},i)=>{
+   if(answers[i])tracker.answer(name,i,prompt,answers[i],answer,normalize(answers[i])===normalize(answer),score,rows.length);
+  });
+  if(all)tracker.finish(name,score,rows.length);
+ };
+ reset.onclick=()=>{
+  if(active)return;
+  form.reset();tracker?.reset(name);checked=null;
+  rows.forEach(row=>{row.feedback.textContent='';});
+  result.textContent='';
+  status.textContent=saveDraft()?'New draft saved in this browser.':'This browser could not save the draft.';
+  rows[0].input.focus();
+ };
+ return saved=>{
+  rows.forEach(({input},i)=>{input.value=draft?.values?.[i]??saved[name]?.answers?.[i]?.a??'';});
+  if(checked===JSON.stringify(values().map(value=>value.trim())))grade();
+  if(draft?.values?.some(Boolean))status.textContent='Draft restored from this browser.';
+  submit.disabled=false;reset.disabled=false;
+ };
+}
+const restore=[...document.querySelectorAll('form[data-ex]')].map(build);
+async function start(){
+ let saved={};
+ try{if(tracker)saved=await tracker.init(SET);}catch{}
+ restore.forEach(show=>show(saved));
+ ready=true;
+ setup.textContent=tracker?.online?'Check answers sends your work to Teacher’s Desk.':'Practice link · Open from your student portal to send results.';
+ tracker?.onStatus(state=>{
+  if(state==='saving'){
+   setup.textContent='Sending results to Teacher’s Desk…';
+   if(active)active.status.textContent='Waiting for Teacher’s Desk to confirm.';
+  }
+  if(state==='saved'||state==='offline'){
+   const message=state==='saved'?'Result saved in Teacher’s Desk.':'Waiting to send. The tracker will retry when you reconnect.';
+   setup.textContent=message;
+   if(active){active.status.textContent=message;active.submit.disabled=false;active=null;}
+  }
+ });
+}
+start();
+</script></main></body></html>
