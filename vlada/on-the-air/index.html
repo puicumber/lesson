@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>On the Air · Homework</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Bricolage+Grotesque:wght@500;800&amp;display=swap"><style>*{box-sizing:border-box}body{margin:0;background:#f1f5fb;color:#272b21;font:1.07rem/1.53 'Atkinson Hyperlegible',system-ui,sans-serif}main{max-width:65rem;margin:auto;padding:clamp(.65rem,3vw,2rem)}header{background:#17284c;color:#fff9e8;padding:clamp(1.05rem,5vw,3rem);border-radius:1.2rem}h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.06;margin:.2em 0}h1{font-size:clamp(2.5rem,9vw,6rem);letter-spacing:-.055em}h2{font-size:clamp(1.65rem,5vw,2.7rem)}h3{font-size:1.22rem}.label{font:700 .88rem ui-monospace,monospace;text-transform:uppercase;letter-spacing:.12em;color:#ffda8c}.street{position:relative;margin:3.1rem 1rem .75rem;border-bottom:3px dashed #e6dcb1;height:1.2rem;display:flex;justify-content:space-between}.street i{height:.65rem;width:.65rem;border-radius:50%;background:#ffda8c;transform:translateY(.82rem)}.bus{position:absolute;left:var(--position,0%);bottom:.52rem;width:2.7rem;height:1.3rem;transform:translateX(-50%);background:repeating-linear-gradient(90deg,#ffcf67 0 .19rem,#224b44 .19rem .62rem) center .19rem/86% .45rem no-repeat,#ffcf67;border-radius:.32rem .55rem .18rem .18rem;transition:left .85s ease}.bus:before,.bus:after{content:'';position:absolute;bottom:-.18rem;width:.46rem;height:.46rem;border:2px solid #fff3cc;background:#17284c;border-radius:50%;left:.32rem}.bus:after{left:auto;right:.28rem}.ends,.buttons,nav{display:flex;gap:.55rem;flex-wrap:wrap;align-items:center}.ends{justify-content:space-between;font-size:.95rem}nav{margin:1rem 0}a{color:#145345}nav a,button{color:#17284c;background:#fffdf6;border:1px solid #789187;border-radius:.55rem;min-height:44px;padding:.52rem .76rem;font:inherit;cursor:pointer}nav a{text-decoration:none}nav a[aria-current],button.primary{background:#214eaa;color:white}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid #ae5610;outline-offset:3px}section{margin:1rem 0;padding:clamp(1rem,4vw,2rem);background:#fffdf6;border:1px solid #d5dacb;border-radius:1rem}p{margin:.5em 0 .85em}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}article,.note,.question{border:1px solid #cad7c7;border-radius:.7rem;background:#edf3ff;padding:.85rem;min-width:0}article p:last-child{margin-bottom:0}button.flip{display:block;width:100%;margin:.65rem 0;text-align:left;background:#fce5a9;padding:0;border:1px solid #ad8b42;perspective:900px;color:#243021}.card{display:grid;min-height:10rem;transform-style:preserve-3d;transition:transform .46s}.flip[aria-pressed=true] .card{transform:rotateY(180deg)}.face{display:flex;flex-direction:column;justify-content:center;gap:.4rem;padding:1.2rem;grid-area:1/1;backface-visibility:hidden;overflow-wrap:anywhere}.back{transform:rotateY(180deg);background:#e8f0db;border-radius:.55rem}.face strong{font-size:clamp(1.4rem,5vw,2.2rem)}label{display:block;font-weight:700;margin-bottom:.35rem}select,input{font:inherit;width:100%;min-width:0;padding:.48rem;min-height:44px;border:1px solid #789187;border-radius:.45rem;background:white;color:#243021}.feedback{color:#145345;margin:.5rem 0 0}.feedback.bad{color:#963526}.feedback:empty{display:none}.buttons{margin-top:1rem}.result{font-weight:bold}.search{max-width:34rem}.pager{justify-content:space-between;border-top:1px solid #d5dacb;padding-top:1rem}.pager button:last-child{margin-left:auto}[hidden]{display:none!important}@media(max-width:42rem){.grid{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){.bus,.card{transition:none}}</style>
+<style>table{width:100%;border-collapse:collapse;font-size:clamp(.89rem,3vw,1.05rem)}th,td{text-align:left;padding:.32rem;border-bottom:1px solid #cad7e7}caption{text-align:left;font-weight:bold}details{margin:.65rem 0}summary{cursor:pointer;font-weight:bold}.street{border-bottom-color:#ffd479}.label{color:#ffda8c}</style><script src="../../assets/config.js?v=on-the-air-1"></script><script src="../../assets/portal.js?v=5"></script><script src="../../assets/track.js?v=on-the-air-1"></script><style>.sound{margin:1rem 0}.sound h3{margin:.5rem 0}.sound mark{background:#ffdf89;color:#17284c}.sound .buttons{margin:.45rem 0}.badge{display:inline-block;padding:.25rem .55rem;border-radius:.35rem;background:#ffdb88;color:#17284c;font-weight:bold}.wave{letter-spacing:.3em;color:#ffdb88}.save-state{margin:.3rem 0}.question{overflow-wrap:anywhere}</style></head><body><main>
+<header><div class="label">Drive-time English</div><h1>On the Air</h1><p>Tune in to a short pronunciation studio, then practise talking about probability and comparing how people do things.</p><div class="wave" aria-hidden="true">▂ ▄ ▇ ▄ ▂ ▅ ▇ ▅ ▂</div><p id="progress" role="status"></p></header>
+<nav aria-label="Homework stages"></nav>
+<p class="save-state" id="draft-status" role="status"></p>
+<p class="save-state" id="save" role="status"></p>
+<section id="listen"><h2>Listen and link</h2><p>Say the words as one smooth group. Listen to a phrase slowly, say it aloud, then try it at a more natural speed. The player uses your browser’s English voice.</p>
+<div class="grid">
+<article class="sound" data-phrase="Look at the sign."><span class="badge">Consonant + vowel</span><h3>Loo<mark>k‿a</mark>t the sign.</h3><p>Carry the final /k/ straight into the vowel at the start of <em>at</em>.</p></article>
+<article class="sound" data-phrase="The worst time to travel."><span class="badge">Same consonant</span><h3>The wors<mark>t‿t</mark>ime to travel.</h3><p>Join the two /t/ sounds. Avoid adding a vowel between them.</p></article>
+<article class="sound" data-phrase="The biggest danger on the road."><span class="badge">/t/ + /d/</span><h3>The bigges<mark>t‿d</mark>anger on the road.</h3><p>Keep the sounds close together. The final /t/ can have a very light release.</p></article>
+<article class="sound" data-phrase="Keep your eyes on the road."><span class="badge">Consonant + vowel</span><h3>Keep your eye<mark>s‿o</mark>n the road.</h3><p>Link the /z/ at the end of <em>eyes</em> to the vowel in <em>on</em>.</p></article>
+</div><p id="audio-status" role="status"></p></section>
+<section id="likely"><h2>How likely is it?</h2>
+<p><strong>Likely</strong> means probable. It describes what we think will happen. Use <strong>be likely to + verb</strong> or <strong>it’s likely that + clause</strong>.</p>
+<div class="grid"><article><h3>A person or thing + to</h3><p>The train <strong>is likely to arrive</strong> late.</p><p>The bus <strong>is unlikely to arrive</strong> early.</p></article><article><h3>It + that</h3><p><strong>It’s likely that</strong> the train will arrive late.</p><p><strong>Is it likely that</strong> the bus will be full?</p></article><article><h3>Compare probability</h3><p>This bus is <strong>more likely than</strong> the tram <strong>to be full</strong>. The early bus is <strong>less likely to</strong> be full.</p><p>Of the three services, which is <strong>the most likely to</strong> be late?</p></article><article><h3>Twice as likely</h3><p><strong>Twice as likely to</strong> means double the probability. If Route A has a 20% chance of delay and Route B has a 10% chance, Route A is <strong>twice as likely to</strong> be delayed <strong>as</strong> Route B.</p></article></div>
+<p class="note"><strong>Tip.</strong> In <em>more likely to arrive</em>, <em>likely</em> describes probability. In <em>more quickly</em>, <em>quickly</em> describes how an action happens.</p><p>Choose the phrase that fits each sentence.</p></section>
+<section id="build"><h2>Say it with likely</h2><p>Complete each gap. Use the meaning in brackets.</p></section>
+<section id="linking"><h2>Spot the link</h2><p>Look at the marked word boundary and identify the sounds. Use Listen and link to hear the phrases again.</p></section>
+<section id="adverbs"><h2>Compare how they travel</h2>
+<div class="grid"><article><h3>Compare two actions</h3><p>She cycles <strong>faster than</strong> me. He drives <strong>more carefully than</strong> I do. I don’t walk <strong>as quickly as</strong> you.</p></article><article><h3>Compare a whole group</h3><p>Of the three, she cycles <strong>the fastest</strong> and he drives <strong>the most carefully</strong>.</p></article></div><p class="note"><strong>Forms.</strong> fast → faster → fastest · hard → harder → hardest · slowly → more slowly → most slowly · well → better → best · badly → worse → worst</p>
+<p>Complete each gap with the comparative or superlative adverb. Include <strong>the</strong> in your superlatives.</p></section>
+<section id="edit"><h2>Fix the travel report</h2><p>Choose the correct phrase for the meaning in brackets.</p></section>
+</main><script>
+const by=id=>document.getElementById(id);
+const make=(tag,label='')=>Object.assign(document.createElement(tag),{textContent:label});
+document.querySelectorAll('.sound').forEach(box=>{
+ const controls=make('div');controls.className='buttons';
+ for(const [label,rate] of [['Play slowly',.72],['Play naturally',1]]){
+  const button=make('button',label);
+  button.onclick=()=>{
+   if(!('speechSynthesis' in window)){
+    by('audio-status').textContent='Audio is unavailable in this browser. Read the marked links aloud.';
+    return;
+   }
+   const audio=new SpeechSynthesisUtterance(box.dataset.phrase);
+   audio.lang='en-GB';audio.rate=rate;
+   audio.onerror=event=>{
+    if(event.error!=='interrupted' && event.error!=='canceled')by('audio-status').textContent='The browser voice could not play. Read the marked links aloud.';
+   };
+   by('audio-status').textContent='';
+   speechSynthesis.cancel();speechSynthesis.speak(audio);
+  };
+  controls.append(button);
+ }
+ box.append(controls);
+});
+const exercises=[
+  [
+    "likely",
+    "airLikely",
+    [
+      [
+        "The sky is dark. It’s ___ rain soon.",
+        "likely to",
+        "likely that|likely to|likely of",
+        "Use likely to before the base verb rain."
+      ],
+      [
+        "It’s likely ___ the next coach will be full.",
+        "that",
+        "to|that|than",
+        "The next coach will be full is a clause."
+      ],
+      [
+        "A 20% chance is ___ a 10% chance.",
+        "twice as likely as",
+        "twice more likely as|twice as likely than|twice as likely as",
+        "Use twice as likely as when comparing probabilities."
+      ],
+      [
+        "Route A has a 5% chance of delay and Route B has a 30% chance. Route A is ___ to be delayed.",
+        "less likely",
+        "less likely|more likely|the most likely",
+        "Five per cent is lower than thirty per cent."
+      ],
+      [
+        "Of the three routes, the bus has the highest chance of delay. It’s ___ to be delayed.",
+        "the most likely",
+        "the least likely|the most likely|as likely",
+        "Use the most likely for the highest probability in a group."
+      ]
+    ]
+  ],
+  [
+    "build",
+    "airBuild",
+    [
+      [
+        "The ferry is ___ arrive before six. (probably will)",
+        "likely to",
+        "",
+        "Use likely to before arrive."
+      ],
+      [
+        "It’s ___ the road will reopen today. (it probably will)",
+        "likely that",
+        "",
+        "Use likely that before a clause."
+      ],
+      [
+        "The first train is ___ arrive late. (it probably won’t)",
+        "unlikely to|not likely to",
+        "",
+        "Use unlikely to or not likely to for a low probability."
+      ],
+      [
+        "This road is ___ be busy than the other one. (higher probability)",
+        "more likely to",
+        "",
+        "Use more likely to + verb when the probability is higher."
+      ],
+      [
+        "Of all the services, which is ___ be cancelled? (highest probability)",
+        "the most likely to|most likely to",
+        "",
+        "Use (the) most likely to for the highest probability in the group."
+      ]
+    ]
+  ],
+  [
+    "linking",
+    "airLinking",
+    [
+      [
+        "look‿at",
+        "Consonant + vowel",
+        "Consonant + vowel|Same consonant|/t/ + /d/",
+        "Look ends in /k/. At starts with a vowel."
+      ],
+      [
+        "worst‿time",
+        "Same consonant",
+        "Consonant + vowel|Same consonant|/t/ + /d/",
+        "Both sides of the boundary have /t/."
+      ],
+      [
+        "biggest‿danger",
+        "/t/ + /d/",
+        "Consonant + vowel|Same consonant|/t/ + /d/",
+        "Biggest ends in /t/. Danger starts with /d/."
+      ],
+      [
+        "eyes‿on",
+        "Consonant + vowel",
+        "Consonant + vowel|Same consonant|/t/ + /d/",
+        "Eyes ends in /z/. On starts with a vowel."
+      ]
+    ]
+  ],
+  [
+    "adverbs",
+    "airAdverbs",
+    [
+      [
+        "The train moves ___ than the bus. (fast)",
+        "faster",
+        "",
+        "Fast → faster."
+      ],
+      [
+        "I check the route ___ than I used to. (carefully)",
+        "more carefully",
+        "",
+        "Use more with carefully."
+      ],
+      [
+        "Of all the drivers, Mia reacts ___. (quickly)",
+        "the most quickly",
+        "",
+        "Use the most quickly for the whole group."
+      ],
+      [
+        "Sam did ___ than me in the driving simulator. (well)",
+        "better",
+        "",
+        "Well → better."
+      ],
+      [
+        "Of all the people in the group, I performed ___. (badly)",
+        "the worst",
+        "",
+        "Badly → worse → worst."
+      ],
+      [
+        "I cycled ___ than usual because it was foggy. (slowly)",
+        "more slowly",
+        "",
+        "Use more before slowly."
+      ],
+      [
+        "Of the three cyclists, Alex trained ___. (hard)",
+        "the hardest",
+        "",
+        "Hard → harder → hardest."
+      ]
+    ]
+  ],
+  [
+    "edit",
+    "airEdit",
+    [
+      [
+        "She drives ___ than I do. (with more care)",
+        "more carefully",
+        "more careful|more carefully|the most carefully",
+        "An adverb describes how she drives."
+      ],
+      [
+        "This bus is ___ to be full than the earlier bus. (higher probability)",
+        "more likely",
+        "more quickly|more likely|the most likely",
+        "Likely describes the probability of being full."
+      ],
+      [
+        "The tram moves ___ the bus here. (equal speed)",
+        "as fast as",
+        "as fast than|as faster as|as fast as",
+        "Use as + adverb + as."
+      ],
+      [
+        "Of the three, which driver performed ___? (highest score)",
+        "the best",
+        "better than|the best|the most good",
+        "Well → better → best."
+      ]
+    ]
+  ]
+];
+const studentCode=new URLSearchParams(location.search).get('c')?.trim();
+const track=studentCode?window.Track:null;
+const draftScope=studentCode?'portal:'+encodeURIComponent(studentCode):'preview';
+const draftKey=key=>'homework:on-the-air:'+draftScope+':'+key;
+function readDraft(key){
+ try{return JSON.parse(localStorage.getItem(draftKey(key)));}
+ catch{return null;}
+}
+function storeDraft(key,values){
+ try{
+  localStorage.setItem(draftKey(key),JSON.stringify(values));
+  by('draft-status').textContent='Draft saved in this browser.';
+ }catch{by('draft-status').textContent='This browser could not store your draft.';}
+}
+const normalize=value=>value.toLowerCase().replaceAll('’',"'").replace(/\s+/g,' ').replace(/[.!?]$/,'').trim();
+const ready=new Map(),best=new Set();
+function updateRoute(){
+ by('progress').textContent=best.size+' of 5 stops reached · Score 80% to reach a stop';
+ document.querySelector('.street').style.setProperty('--position',best.size*20+'%');
+}
+function exercise([id,key,items]){
+ const form=make('form'), grid=make('div');grid.className='grid';form.append(grid);
+ const fields=items.map(([prompt,answer,options,why],i)=>{
+  const box=make('div');box.className='question';
+  const label=make('label',(i+1)+'. '+prompt);
+  const input=make(options?'select':'input');input.id=key+i;input.disabled=Boolean(track);label.htmlFor=input.id;
+  if(options)input.append(new Option('Choose an answer',''),...options.split('|').map(word=>new Option(word,word)));
+  else{input.autocomplete='off';input.spellcheck=false;}
+  const feedback=make('p');feedback.id=input.id+'-feedback';feedback.className='feedback';input.setAttribute('aria-describedby',feedback.id);
+  box.append(label,input,feedback);grid.append(box);
+  return {input,prompt,answer,why,feedback};
+ });
+ const actions=make('div');actions.className='buttons';
+ const check=make('button','Check answers'),reset=make('button','Start again'),result=make('p');
+ check.className='primary';check.disabled=reset.disabled=Boolean(track);reset.type='button';result.className='result';result.setAttribute('role','status');
+ actions.append(check,reset,result);form.append(actions);by(id).append(form);
+ let last,lastPartial;
+ function grade(values){
+  const valid=fields.map(({answer},i)=>answer.split('|').some(option=>normalize(option)===normalize(values[i])));
+  const complete=values.every(Boolean);
+  const score=valid.filter(Boolean).length, passed=complete && score/items.length>=.8;
+  fields.forEach(({input,feedback,why,answer},i)=>{
+   input.setAttribute('aria-invalid',String(!valid[i]));
+   feedback.textContent=!values[i]?'Still to answer.':valid[i]?'Correct. '+why:'Try again. '+why+' Answer: '+answer.split('|')[0]+'.';
+   feedback.classList.toggle('bad',!valid[i]);
+  });
+  result.textContent=score+' / '+items.length+' correct. '+(passed?'Stop reached.':'Review and try again.');
+  if(passed)best.add(key);
+  updateRoute();
+  return {valid,score};
+ }
+ form.onsubmit=event=>{
+  event.preventDefault();
+  const values=fields.map(({input})=>input.value.trim());
+  const missing=values.filter(value=>!value).length;
+  const {valid,score}=grade(values);
+  const fingerprint=JSON.stringify(values);
+  if(missing){
+   result.textContent+=' Fill the remaining '+missing+' '+(missing===1?'gap':'gaps')+' to submit a completed attempt.';
+   if(!last && fingerprint!==lastPartial && track?.online){
+    fields.forEach(({prompt,answer},i)=>{
+     if(values[i])track.answer(key,i,prompt,values[i],answer.split('|')[0],valid[i],score,items.length);
+    });
+    lastPartial=fingerprint;
+   }
+   return;
+  }
+  if(last===fingerprint)return;
+  fields.forEach(({prompt,answer},i)=>track?.answer(key,i,prompt,values[i],answer.split('|')[0],valid[i],score,items.length));
+  track?.finish(key,score,items.length);
+  last=fingerprint;
+ };
+ fields.forEach(({input,feedback})=>input.addEventListener('input',()=>{
+  storeDraft(key,fields.map(({input})=>input.value));
+  feedback.textContent='';input.removeAttribute('aria-invalid');if(last)result.textContent='Answers changed. Check again when ready.';
+ }));
+ reset.onclick=()=>{
+  last=lastPartial=undefined;track?.reset(key);
+  storeDraft(key,fields.map(()=>''));
+  fields.forEach(({input,feedback})=>{input.value='';input.removeAttribute('aria-invalid');feedback.textContent='';});
+  result.textContent='';fields[0].input.focus();
+ };
+ ready.set(key,saved=>{
+  const draft=readDraft(key);
+  const checked=fields.map((_,i)=>saved?.answers?.[i]?.a??'');
+  const values=Array.isArray(draft)?draft:checked;
+  fields.forEach(({input},i)=>{input.value=values[i]??'';input.disabled=false;});
+  check.disabled=reset.disabled=false;
+  if(Array.isArray(draft))by('draft-status').textContent='Draft restored from this browser.';
+  if(saved?.final && checked.every(Boolean)){
+   last=JSON.stringify(checked);
+   if(JSON.stringify(values.map(value=>value.trim()))===last)grade(checked);
+  }
+ });
+}
+exercises.forEach(exercise);
+const stages=[['listen','Listen and link'],['likely','Likely'],['build','Build phrases'],['linking','Spot the link'],['adverbs','Adverbs'],['edit','Fix errors']];
+const links=stages.map(([id,label],i)=>{
+ const link=make('a',label);link.href='#'+id;document.querySelector('nav').append(link);
+ const bar=make('div');bar.className='buttons pager';
+ for(const [offset,label] of [[-1,'Back'],[1,'Next']]){
+  const target=stages[i+offset];if(!target)continue;
+  const button=make('button',label+': '+target[1]);button.onclick=()=>{location.hash=target[0];};bar.append(button);
+ }
+ by(id).append(bar);return link;
+});
+function show(focus=false){
+ const current=Math.max(0,stages.findIndex(([id])=>location.hash==='#'+id));
+ stages.forEach(([id],i)=>{by(id).hidden=i!==current;if(i===current)links[i].setAttribute('aria-current','page');else links[i].removeAttribute('aria-current');});
+ if(focus){const h=by(stages[current][0]).querySelector('h2');h.tabIndex=-1;h.focus();}
+}
+addEventListener('hashchange',()=>show(true));show();updateRoute();
+async function boot(){
+ if(!track || !track.online){by('save').textContent='Preview · Open from your student portal to share your results.';ready.forEach(restore=>restore());return;}
+ track.onStatus(state=>{by('save').textContent={idle:'Check answers to share your results with Polina.',saving:'Waiting for Teacher’s Desk to confirm…',saved:'Saved in Teacher’s Desk.',offline:'Saved in this browser. Waiting to send.'}[state]??'';});
+ try{const saved=await track.init('on-the-air');ready.forEach((restore,key)=>restore(saved[key]));}
+ catch{by('save').textContent='Previous results could not be loaded.';ready.forEach(restore=>restore());}
+}
+boot();
+</script></body></html>
