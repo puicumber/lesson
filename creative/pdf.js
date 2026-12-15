@@ -11,7 +11,7 @@ function packLesson(body){
  if(new Blob([JSON.stringify(lesson)]).size>17800000)throw Error('size');
  return lesson
 }
-function showPdf(parent,file){
+function showPdf(parent,file,expanded=false){
  if(!file)return;
  const section=document.createElement('section');
  section.className='panel';
@@ -31,7 +31,8 @@ function showPdf(parent,file){
   if(!frame.src)frame.src=url;frame.hidden=!frame.hidden;
   view.textContent=frame.hidden?'View PDF':'Hide PDF'
  };
- row.append(view);
+ if(expanded){frame.hidden=false;frame.src=url}
+ else row.append(view);
  for(const label of ['Open in new tab','Download']){
   const link=document.createElement('a');
   link.href=url;link.textContent=label;link.className='btn ghost small';

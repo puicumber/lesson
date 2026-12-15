@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>My English</title>
 <link rel="stylesheet" href="portal.css?v=status1">
-<script>if(!sessionStorage.pupil)location.replace("./")</script><script src="../assets/config.js"></script><script src="../assets/portal.js"></script><script src="connected.js?v=status1"></script><link rel="stylesheet" href="desk.css"><script src="pdf.js"></script><script src="common.js?v=inline1"></script>
-<script src="../assets/auto-materials.js"></script><script src="../assets/groups.js"></script><script src="../assets/group-board.js"></script><script src="bridge.js?v=status1"></script><script src="student.js?v=reader1"></script>
+<script>if(!sessionStorage.pupil)location.replace("./")</script><script src="../assets/config.js"></script><script src="../assets/portal.js"></script><script src="connected.js?v=status1"></script><link rel="stylesheet" href="desk.css"><script src="pdf.js?v=compact1"></script><script src="common.js?v=inline1"></script>
+<script src="../assets/auto-materials.js"></script><script src="../assets/groups.js"></script><script src="../assets/group-board.js"></script><script src="bridge.js?v=status1"></script><script src="student.js?v=compact1"></script>
 <style id="themeCss"></style>
 <style>
 /* ---------- decorated hero ---------- */
@@ -84,6 +84,21 @@ body.reading{padding:0}
 main.wrap.full-lesson{max-width:none;width:100%;height:100vh;height:100dvh;gap:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);box-sizing:border-box;overflow:auto}
 .full-lesson>*{flex:none}
 .full-lesson>iframe{display:block;flex:1 0 160px;height:auto!important;border-radius:0!important}
+</style>
+<style>
+.row .btn.pdf-open{border:1px solid var(--line);border-radius:12px;background:var(--green-soft);padding:5px 14px;min-height:44px;font-size:14px}
+.pdf-reader{width:min(980px,96vw);max-width:96vw;height:92vh;height:92dvh;max-height:96dvh;padding:0;border:0;border-radius:16px;background:var(--card);color:var(--ink)}
+.pdf-reader::backdrop{background:rgba(10,14,20,.62)}
+.pdf-reader .panel{height:100%;display:flex;flex-direction:column;gap:6px;padding:12px;box-sizing:border-box}
+.pdf-reader strong{font-size:14px;max-height:4.6em;overflow:auto}
+.pdf-reader .row{justify-content:flex-start;gap:4px;flex-wrap:wrap}
+.pdf-reader .row .btn{width:auto;display:inline-flex;align-items:center;font-size:13px;padding:4px 8px;min-height:44px;box-sizing:border-box}
+.pdf-reader button{margin-left:auto}
+.pdf-reader iframe{flex:1;min-height:120px}
+@media(max-width:390px){
+.lesson-view>.row:has(.pdf-open) .btn{padding-inline:5px;font-size:13px}
+.lesson-view>.row .btn.pdf-open{min-width:44px}
+}
 </style>
 </head>
 <body>

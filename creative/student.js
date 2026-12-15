@@ -23,7 +23,10 @@ async function showTask(){
  const main=document.createElement('main');main.className='wrap';document.body.append(main);
  main.innerHTML='<div class="row"><button class="btn ghost">My materials</button><span class="muted">'+'Creative'+'</span></div><header class="hero panel">'+cover(l)+'<h1>'+escapeText(l.title)+'</h1><p>'+escapeText(l.guide)+'</p><em>'+escapeText(l.example)+'</em></header>';
  main.querySelector('button').onclick=()=>{history.replaceState(null,'','student.html');location.reload()};
- showPdf(main,l.pdf);
+ if(l.pdf&&(l.html||l.questions.length)){
+   main.querySelector('.row span').remove();
+   attachDocument(main.querySelector('.row'),l.pdf);
+ }else showPdf(main,l.pdf);
  window.scrollTo(0,0);
  if(l.questions.length){
  const reset=document.createElement('button');reset.className='btn ghost small';reset.textContent='Reset answers';
@@ -36,7 +39,7 @@ async function showTask(){
  if(l.html){
    main.querySelector("header").remove();
    const bar=main.querySelector('.row');
-   bar.querySelector('span').remove();
+   bar.querySelector('span')?.remove();
    const reset=main.querySelector(':scope > button');
    if(reset)bar.append(reset);
    customPage(main,l,t);
@@ -86,3 +89,23 @@ async function showTask(){
 }
 window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#task-'))openTask();else if(document.querySelector('main.wrap'))location.reload()});
 window.addEventListener('load',openTask);
+
+function attachDocument(bar,file){
+ const open=document.createElement('button');
+ open.className='btn ghost pdf-open';open.textContent='PDF';
+ open.title=file.name;open.setAttribute('aria-haspopup','dialog');
+ open.setAttribute('aria-label','View PDF · '+file.name);
+ bar.append(open);
+ open.onclick=()=>{
+  const dialog=document.createElement('dialog');
+  dialog.className='pdf-reader';dialog.setAttribute('aria-label',file.name);
+  const close=document.createElement('button');
+  close.className='btn ghost small';close.textContent='Close';close.autofocus=true;
+  close.onclick=()=>dialog.close();
+  dialog.onclose=()=>{dialog.remove();open.focus({preventScroll:true})};
+  document.body.append(dialog);
+  showPdf(dialog,file,true);
+  dialog.querySelector('.row').append(close);
+  dialog.showModal();
+ };
+}
