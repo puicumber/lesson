@@ -34,7 +34,8 @@ async function readTeacher(){
  const events=kind=>t.history.filter(e=>e.kind===kind).map(e=>({...e.payload,time:Date.parse(e.created)}));
  return {...t,student:t.student_code,lesson:{id:t.lesson,title:t.title,questions:t.questions},changes:events('answer'),history:events('check')}
  });
- return {profiles,students,old,results,tasks,tips:tips.map(x=>({...x,student:x.student_code,archived:x.archived_at})),library:library.reverse().map(decorate)}
+ const states=Object.fromEntries(await Promise.all(students.map(async code=>[code,await rpc('desk_statuses',{p_code:code})])));
+ return {states,profiles,students,old,results,tasks,tips:tips.map(x=>({...x,student:x.student_code,archived:x.archived_at})),library:library.reverse().map(decorate)}
 }
 async function api(action,d={}){
  if(action==='inspect')return inspectFile(d.file);

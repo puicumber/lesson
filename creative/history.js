@@ -14,25 +14,19 @@ function archive(parent,owner,progress=false){
  const h=add(parent,'h3','Original portal · '+list.length+' assignments');
  const search=add(parent,'input','');search.type='search';search.placeholder='Find an assignment or student';search.setAttribute('aria-label',search.placeholder);
  const area=add(parent,'section','','archive');
- search.oninput=()=>{for(const el of area.children)el.hidden=!el.firstChild.textContent.toLowerCase().includes(search.value.trim().toLowerCase())};
+ search.oninput=()=>{for(const el of area.children)el.hidden=!el.querySelector("summary").textContent.toLowerCase().includes(search.value.trim().toLowerCase())};
  function line(title,items,m){
-  const el=add(area,'details','','item');
+  const row=m?add(area,'div','','status-line'):area;const el=add(row,'details','','item');if(m)row.append(statusControl(m));
   const manual=m&&m.kind==='homework'&&!m.activity;
   const marked=items.some(r=>r.activity==='done:'+m?.id);
   const attempts=items.filter(r=>!r.activity.startsWith('done:'));
   const checks=attempts.filter(r=>!r.details?.partial);
-  add(el,'summary',title+(manual?' · Manual review':'')+(marked?' · Done ✓':'')+(progress?' · '+checks.length+' checked · '+(attempts.length-checks.length)+' drafts':''));
+  add(el,'summary',title+(manual?' · Manual review':'')+(progress?' · '+checks.length+' checked · '+(attempts.length-checks.length)+' drafts':''));
   el.ontoggle=()=>{
    if(!el.open||el.children.length>1)return;
    if(m)add(el,'p',[stamp(m.created_at),m.note,m.due].filter(Boolean).join(' · '),'muted');
    if(manual){
     add(el,'p','This page does not send answers. Review it together and mark it done manually.');
-    if(!marked&&progress)el.append(button('Mark done',async e=>{
-     if(!confirm('Mark “'+m.title+'” done for '+studentLabel(m.student_code)+'?'))return;
-     e.currentTarget.disabled=true;
-     await request('/rest/v1/results',{student_code:m.student_code,activity:'done:'+m.id,score:1,total:1,details:{teacher:true}});
-     await draw('Progress',owner)
-    }))
    }
    const groups=new Map();
    for(const r of [...attempts].reverse()){

@@ -79,7 +79,7 @@ body[data-pattern="confetti"]{background-image:radial-gradient(circle at 20% 30%
 @keyframes fly{from{transform:translate(0,0) rotate(0);opacity:1}to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.burst{display:none}}
 </style>
-<script src="../creative/bridge.js"></script></head>
+<script src="../creative/bridge.js?v=status1"></script></head>
 <body>
 <div class="wrap">
   <header class="hero me" id="hero">
@@ -174,7 +174,7 @@ function status(m,results){
 function escapeMaterial(value){const span=document.createElement('span');span.textContent=value;return span.innerHTML}
 function card(m,results){
   const s=status(m,results);const late=m.due&&!s.complete&&new Date(m.due)<new Date(new Date().toDateString());
-  const pill=s.complete?'<span class="pill done">Done ✓</span>':late?'<span class="pill late">Overdue</span>':s.started?'<span class="pill go">In progress</span>':m.activity?'<span class="pill new">New</span>':"";
+  const pill=s.complete?'<span class="pill done">Done ✓</span>':m.manualState==='started'?'<span class="pill go">In progress</span>':m.manualState==='todo'?'<span class="pill new">To do</span>':late?'<span class="pill late">Overdue</span>':s.started?'<span class="pill go">In progress</span>':m.activity?'<span class="pill new">New</span>':"";
   const a=document.createElement("a");a.className="item";a.href=Portal.withCode(m.url);if(m.creative){a.onclick=e=>{e.preventDefault();sessionStorage.pupil=Portal.code();location.assign(m.url)}}else a.target="_blank";a.rel="noopener";
   let html=`<div class="top"><span class="kind">${KIND[m.kind]||m.kind||""}</span>${pill}</div><h3>${escapeMaterial(m.title)}</h3>`;
   if(!m.activity&&m.kind==="homework")html+='<p class="muted">Review with Polina · No automatic scoring</p>';if(m.note)html+=`<p class="muted">${escapeMaterial(m.note)}</p>`;
@@ -518,7 +518,7 @@ themeCss();
     RES=res;MATS=mats;
     if(window.GroupBoard){try{await GroupBoard.load(d,code)}catch(e){console.error(e)}}
     refreshBadges();
-    const todo=mats.filter(m=>!status(m,res).complete&&(m.activity||(m.kind==="homework"&&(!m.due||new Date(m.due)>=new Date(new Date().toDateString())))));
+    const todo=mats.filter(m=>!status(m,res).complete&&(m.manualState||m.activity||(m.kind==="homework"&&(!m.due||new Date(m.due)>=new Date(new Date().toDateString())))));
     const tracked=mats.filter(m=>m.activity);
     document.getElementById("sub").textContent=todo.length?`You have ${todo.length} thing${todo.length>1?"s":""} to do. Your progress saves automatically.`:tracked.length?"Everything is done. Great job!":"Here are your materials.";
     if(todo.length){document.getElementById("todoPanel").hidden=false;todo.forEach(m=>document.getElementById("todo").appendChild(card(m,res)))}

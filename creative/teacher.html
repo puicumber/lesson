@@ -1,11 +1,11 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Teacher Desk · Creative</title><link rel="stylesheet" href="portal.css">
-<main class="wrap"><header class="hero"><div class="row"><h1>Teacher <span>Desk</span></h1><button class="btn ghost small" onclick="logout()">Sign out</button></div><p class="muted">Creative · Live portal</p></header>
+<title>Teacher Desk · Creative</title><link rel="stylesheet" href="portal.css?v=status1">
+<main class="wrap"><header class="hero"><div class="row"><h1>Teacher <span>Desk</span></h1><button class="btn ghost small" onclick="logout()">Sign out</button></div><p class="muted">Manual statuses stay in place until you choose Auto. Auto follows saved progress.</p></header>
 <nav class="row" style="justify-content:flex-start"><button class="btn" onclick="draw('Dashboard')">Dashboard</button><button class="btn" onclick="draw('Library')">Library</button><button class="btn" onclick="draw('Students')">Students</button><button class="btn" onclick="draw('Progress')">Progress</button><button class="btn" onclick="draw('Recommendations')">Recommendations</button></nav>
 <p id="message" role="status"></p><section class="panel" id="bodyPanel"></section></main>
 <dialog class="panel" id="assignDlg" style="width:min(420px,95vw)"></dialog>
 <style>dialog:not([open]){display:none!important}dialog::backdrop{background:#102e2870}.item .row{margin-top:auto}</style>
-<script>if(!sessionStorage.token)location.replace("./?teacher")</script><script src="../assets/config.js"></script><script src="../assets/portal.js"></script><script src="connected.js"></script><script src="history.js"></script><script src="import.js"></script><script src="common.js"></script><script>
+<script>if(!sessionStorage.token)location.replace("./?teacher")</script><script src="../assets/config.js"></script><script src="../assets/portal.js"></script><script src="connected.js?v=status1"></script><script src="status.js?v=status1"></script><script src="history.js?v=status1"></script><script src="import.js"></script><script src="common.js"></script><script>
 const box=document.getElementById('bodyPanel'),dlg=document.getElementById('assignDlg'),msg=document.getElementById('message');
 let data,tab='Library',student='';
 async function draw(next,filter=''){
@@ -14,7 +14,7 @@ async function draw(next,filter=''){
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('ghost',b.textContent!==tab));
  box.innerHTML='<h2>'+tab+(filter?' · '+esc(studentLabel(filter)):'')+'</h2>';
  if(tab==='Dashboard'){
-  const active=data.tasks.filter(t=>t.lesson.questions.length&&!done(t));
+  const active=data.tasks.filter(t=>(data.states[t.student]['c:'+t.id]?data.states[t.student]['c:'+t.id]!=='done':t.lesson.questions.length&&!done(t)));
   const stats=document.createElement('div');stats.className='grid';
   for(const [label,count,destination] of [['Students',data.students.length,'Students'],['Materials',data.library.length+data.old.length,'Library'],['Creative to do',active.length,'Progress']]){
    stats.append(button(label+' · '+count,()=>draw(destination)));
@@ -41,8 +41,8 @@ async function draw(next,filter=''){
   for(const t of tasks){
    const card=document.createElement('article');card.className='item';
    const scores=t.history.map(a=>a.score);
-   card.innerHTML='<small>'+esc(studentLabel(t.student))+' · '+stamp(t.created)+'</small><div class="row"><h3>'+esc(t.lesson.title)+'</h3><button class="btn ghost small">'+(done(t)?'Reopen':'Mark done')+'</button></div>';
-   card.querySelector('button').onclick=async()=>{await api('mark',{id:t.id,done:!done(t)});draw(tab,student)};
+   card.innerHTML='<small>'+esc(studentLabel(t.student))+' · '+stamp(t.created)+'</small><div class="status-line"><h3>'+esc(t.lesson.title)+'</h3></div>';
+   card.querySelector('.status-line').append(statusControl(t,true));
    if(scores.length)card.insertAdjacentHTML('beforeend','<p>First '+scores[0]+'/'+t.answers.length+' · Latest '+scores.at(-1)+'/'+t.answers.length+' · Best '+Math.max(...scores)+'/'+t.answers.length+'</p>');
    if(t.changes.length){
     const details=document.createElement('details');
@@ -53,7 +53,7 @@ async function draw(next,filter=''){
     });
     t.history.forEach((a,i)=>details.insertAdjacentHTML('beforeend','<p><b>Attempt '+(i+1)+' · '+stamp(a.time)+'</b><br>'+a.answers.map(esc).join(' / ')+'</p>'));
     card.append(details);
-   }else card.insertAdjacentHTML('beforeend','<p class="muted">'+(done(t)?'Done':'Assigned')+'</p>');
+   }
    box.append(card);
   }
   archive(box,filter,true);
@@ -120,14 +120,9 @@ function studentForm(){
 }
 function studentView(id){
  dlg.innerHTML='<h2>'+esc(studentLabel(id))+'</h2>';
- const tasks=data.tasks.filter(t=>t.student===id);for(const t of tasks)t.lesson.kind="Creative";
- for(const kind of ['Creative']){
-  const items=tasks.filter(t=>t.lesson.kind===kind);
-  if(!items.length)continue;
-  dlg.insertAdjacentHTML('beforeend','<h3>'+kind.toUpperCase()+'</h3>');
-  for(const t of items){
-   dlg.append(button(t.lesson.title+(done(t)?' · Done':''),()=>{dlg.close();pick(t.lesson,true)}));
-  }
+ for(const t of data.tasks.filter(t=>t.student===id)){
+  const row=document.createElement('div');row.className='status-line';
+  row.append(button(t.lesson.title,()=>{dlg.close();pick(t.lesson,true)}),statusControl(t,true));dlg.append(row)
  }
  archive(dlg,id);
  dlg.append(button('Close',()=>dlg.close()));

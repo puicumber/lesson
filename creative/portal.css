@@ -90,3 +90,13 @@ button:disabled{opacity:.6}
 :focus-visible{outline:3px solid var(--green);outline-offset:3px}
 input,select,textarea{min-width:0;max-width:100%;box-sizing:border-box}
 input,select{min-height:44px}input[type=radio],input[type=checkbox]{min-height:0}
+.status-line{display:grid;grid-template-columns:minmax(0,1fr) 195px;align-items:start;gap:12px;padding:14px;border:1px solid var(--line);border-radius:18px;background:var(--card);margin:8px 0}
+.status-line[hidden]{display:none}
+.status-line>.item{border:none;background:none;padding:0;margin:0;min-width:0;overflow-wrap:anywhere}
+.status-picker select{width:100%;font:inherit;font-weight:650;cursor:pointer;border-radius:12px;padding:8px;color:var(--ink);border:1px solid var(--line)}
+.status-picker [data-state=done]{background:var(--ok-soft);color:var(--ok)}
+.status-picker [data-state=started]{background:var(--gold-soft)}
+.status-picker [data-state=todo]{background:var(--bg)}
+.status-picker small{display:block;color:var(--muted)}
+@media(max-width:620px){.status-line{grid-template-columns:minmax(0,1fr);gap:4px}}
+dialog .status-line{grid-template-columns:minmax(0,1fr)}
