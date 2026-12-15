@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teacher’s Desk · Creative</title><link rel="stylesheet" href="portal.css">
+<main class="wrap" style="max-width:480px;margin:10vh auto"><h1>Teacher’s <span style="color:var(--green)">Desk</span></h1>
+<form class="panel"><h2>Student portal</h2><p class="muted">Creative · Connected to your English portal</p><label>Personal access code<input type="password" required autocomplete="off"></label><button class="btn">Sign in</button><p role="status"></p></form></main>
+<script src="../assets/config.js"></script><script src="connected.js"></script><script>
+const staff=new URLSearchParams(location.search).has('teacher'),form=document.querySelector('form');
+if(staff){
+form.querySelector('h2').textContent='Teacher sign in';
+form.querySelector('label').outerHTML='<label>Email<input type="email" autocomplete="username" required></label><label>Password<input type="password" autocomplete="current-password" required></label>';
+}
+async function enter(){
+ form.querySelector('button').disabled=true;
+ try{
+ if(staff)await teach('library',{});else if(!(await rpc('get_portal',{p_code:sessionStorage.pupil}))?.student)throw Error();
+ location.replace(staff?'teacher.html':'student.html')
+ }catch{clearDesk();form.querySelector('button').disabled=false;form.querySelector('[role=status]').textContent='Could not open your portal. Check your connection and sign in again.'}
+}
+form.onsubmit=async e=>{
+ e.preventDefault();clearDesk();
+ try{
+ if(staff){
+ const s=await request('/auth/v1/token?grant_type=password',{email:form.elements[0].value.trim(),password:form.elements[1].value});
+ sessionStorage.token=s.access_token;sessionStorage.refresh=s.refresh_token;
+ }else sessionStorage.pupil=form.elements[0].value.trim();
+ await enter()
+ }catch{form.querySelector('[role=status]').textContent='Sign-in failed. Check your details.'}
+}
+if(staff?sessionStorage.token:sessionStorage.pupil)enter();
+</script></html>

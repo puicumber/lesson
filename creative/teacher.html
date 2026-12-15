@@ -1,0 +1,268 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teacher Desk · Creative</title><link rel="stylesheet" href="portal.css">
+<main class="wrap"><header class="hero"><div class="row"><h1>Teacher <span>Desk</span></h1><button class="btn ghost small" onclick="logout()">Sign out</button></div><p class="muted">Creative · Live portal</p></header>
+<nav class="row" style="justify-content:flex-start"><button class="btn" onclick="draw('Dashboard')">Dashboard</button><button class="btn" onclick="draw('Library')">Library</button><button class="btn" onclick="draw('Students')">Students</button><button class="btn" onclick="draw('Progress')">Progress</button><button class="btn" onclick="draw('Recommendations')">Recommendations</button></nav>
+<p id="message" role="status"></p><section class="panel" id="bodyPanel"></section></main>
+<dialog class="panel" id="assignDlg" style="width:min(420px,95vw)"></dialog>
+<style>dialog:not([open]){display:none!important}dialog::backdrop{background:#102e2870}.item .row{margin-top:auto}</style>
+<script>if(!sessionStorage.token)location.replace("./?teacher")</script><script src="../assets/config.js"></script><script src="../assets/portal.js"></script><script src="connected.js"></script><script src="history.js"></script><script src="import.js"></script><script src="common.js"></script><script>
+const box=document.getElementById('bodyPanel'),dlg=document.getElementById('assignDlg'),msg=document.getElementById('message');
+let data,tab='Library',student='';
+async function draw(next,filter=''){
+ tab=next;student=filter;
+ msg.textContent='Loading…';const fresh=await api('read');if(next!==tab||filter!==student)return;data=fresh;msg.textContent='';
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('ghost',b.textContent!==tab));
+ box.innerHTML='<h2>'+tab+(filter?' · '+esc(studentLabel(filter)):'')+'</h2>';
+ if(tab==='Dashboard'){
+  const active=data.tasks.filter(t=>t.lesson.questions.length&&!done(t));
+  const stats=document.createElement('div');stats.className='grid';
+  for(const [label,count,destination] of [['Students',data.students.length,'Students'],['Materials',data.library.length+data.old.length,'Library'],['Creative to do',active.length,'Progress']]){
+   stats.append(button(label+' · '+count,()=>draw(destination)));
+  }
+  box.append(stats);
+  box.insertAdjacentHTML('beforeend','<h3>Recently checked</h3>');
+  const recent=data.tasks.flatMap(t=>t.history.map(a=>({a,t}))).sort((x,y)=>y.a.time-x.a.time);
+  for(const r of data.results.filter(r=>!r.details?.partial&&r.activity.includes('/')&&!r.activity.startsWith('me:')).slice(0,10)){const m=data.old.filter(x=>x.student_code===r.student_code&&x.activity===r.activity.split('/')[0]);recent.push({a:{score:r.score,time:Date.parse(r.created_at)},t:{student:r.student_code,lesson:{title:m.length===1?m[0].title:r.activity},answers:{length:r.total}}})}recent.sort((x,y)=>y.a.time-x.a.time);if(!recent.length)box.insertAdjacentHTML('beforeend','<p>No checked answers yet.</p>');
+  for(const {a,t} of recent.slice(0,10)){
+   box.append(button(studentLabel(t.student)+' · '+t.lesson.title+' · '+a.score+'/'+t.answers.length+' · '+stamp(a.time),()=>draw('Progress',t.student)));
+  }
+ }else if(tab==='Library'){
+  library();archive(box);
+ }else if(tab==='Students'){
+  box.append(button('+ Add student',studentForm,true));
+  for(const id of data.students){
+   const row=document.createElement('div');row.className='row';
+   row.append(button(studentLabel(id)+' · '+(data.tasks.filter(t=>t.student===id).length+data.old.filter(m=>m.student_code===id).length)+' materials',()=>draw('Progress',id)),button('Assigned materials',()=>studentView(id)),button('Access & invitation',()=>invitation(id)));
+   box.append(row);
+  }
+ }else if(tab==='Progress'){
+  const tasks=data.tasks.filter(t=>!filter||t.student===filter);
+  box.insertAdjacentHTML('beforeend','<h3>Creative</h3>');
+  for(const t of tasks){
+   const card=document.createElement('article');card.className='item';
+   const scores=t.history.map(a=>a.score);
+   card.innerHTML='<small>'+esc(studentLabel(t.student))+' · '+stamp(t.created)+'</small><div class="row"><h3>'+esc(t.lesson.title)+'</h3><button class="btn ghost small">'+(done(t)?'Reopen':'Mark done')+'</button></div>';
+   card.querySelector('button').onclick=async()=>{await api('mark',{id:t.id,done:!done(t)});draw(tab,student)};
+   if(scores.length)card.insertAdjacentHTML('beforeend','<p>First '+scores[0]+'/'+t.answers.length+' · Latest '+scores.at(-1)+'/'+t.answers.length+' · Best '+Math.max(...scores)+'/'+t.answers.length+'</p>');
+   if(t.changes.length){
+    const details=document.createElement('details');
+    details.innerHTML='<summary>Answers · '+scores.length+' checked attempts</summary>';
+    t.lesson.questions.forEach(([q,options,right],i)=>{
+     const choices=t.changes.filter(x=>x.index===i).map(x=>stamp(x.time)+' · '+x.value+(x.value===options[right]?' ✓':' ✗'));
+     details.insertAdjacentHTML('beforeend','<p><b>'+esc(q)+'</b><br>'+choices.map(esc).join('<br>')+'<br>Correct: '+esc(options[right])+'</p>');
+    });
+    t.history.forEach((a,i)=>details.insertAdjacentHTML('beforeend','<p><b>Attempt '+(i+1)+' · '+stamp(a.time)+'</b><br>'+a.answers.map(esc).join(' / ')+'</p>'));
+    card.append(details);
+   }else card.insertAdjacentHTML('beforeend','<p class="muted">'+(done(t)?'Done':'Assigned')+'</p>');
+   box.append(card);
+  }
+  archive(box,filter,true);
+ }else{
+  box.insertAdjacentHTML('beforeend','<form class="panel"><label>Student<select name="student">'+data.students.map(id=>'<option value="'+esc(id)+'">'+esc(studentLabel(id))+'</option>').join('')+'</select></label><label>Title<input required name="title"></label><label>Note<textarea name="note"></textarea></label><label>Link<input type="url" name="url"></label><button class="btn">Add recommendation</button></form>');
+  box.querySelector('form').onsubmit=async e=>{e.preventDefault();await api('recommend',Object.fromEntries(new FormData(e.target)));draw(tab)};
+  for(const t of data.tips){
+   const card=document.createElement('article');card.className='item';
+   card.textContent=studentLabel(t.student)+' · '+t.title+(t.tried_at?' · Tried':'')+(t.archived?' · Archived':'');
+   if(!t.archived)for(const action of t.tried_at?['archive']:['tried','archive']){
+    const b=document.createElement('button');b.className='btn ghost small';b.textContent=action==='archive'?'Archive':'Mark as tried';
+    b.onclick=async()=>{await api(action,{id:t.id});draw(tab)};card.append(b);
+   }
+   box.append(card);
+  }
+ }
+}
+function pick(l,preview){
+ if(preview&&l.html){previewCustom(l);return}
+ dlg.innerHTML='<h2>'+esc(l.title)+'</h2>';
+ if(preview){
+  dlg.insertAdjacentHTML('beforeend','<p>'+esc(l.guide)+'</p><em>'+esc(l.example)+'</em>');
+  for(const [q,options,right] of l.questions)dlg.insertAdjacentHTML('beforeend','<p>'+esc(q)+'<br><b>'+esc(options[right])+'</b></p>');
+ }else{
+  const form=document.createElement('form');form.className='panel';
+  form.innerHTML=data.students.map(n=>'<label class="choice"><input type="checkbox" value="'+esc(n)+'">'+esc(studentLabel(n))+(data.tasks.some(t=>t.student===n&&t.lesson.id===l.id)?' · Assign again':'')+'</label>').join('')+'<button class="btn" disabled>Assign</button>';
+  form.onchange=()=>form.querySelector('button').disabled=!form.querySelector(':checked');
+  form.onsubmit=async e=>{
+   e.preventDefault();const students=[...form.querySelectorAll(':checked')].map(c=>c.value);
+   form.querySelector('button').disabled=true;
+   await api('assign',{students,lesson:l.id,version:l.version});dlg.close();msg.textContent=l.title+' assigned to '+students.map(studentLabel).join(' and ');draw(tab);
+  };dlg.append(form);
+ }
+ const close=document.createElement('button');close.className='btn ghost';close.textContent='Close';close.onclick=()=>dlg.close();dlg.append(close);dlg.showModal();
+}
+const esc=escapeText;
+function studentLabel(id){
+ const p=data.profiles[id];if(!p)return "Unknown profile";
+ const sameName=data.students.filter(key=>data.profiles[key].name===p.name);
+ return [p.name,p.level,p.group,sameName.length>1?'#'+(sameName.indexOf(id)+1):''].filter(Boolean).join(' · ');
+}
+function button(label,callback,primary=false){
+ const b=document.createElement('button');
+ b.type='button';
+ b.className=primary?'btn':'btn ghost small';
+ b.textContent=label;
+ b.onclick=callback;
+ return b;
+}
+function studentForm(){
+ dlg.innerHTML='<h2>Add student</h2><form class="panel"><label>Name<input name="name" required maxlength="70"></label><label>Level<input name="level" placeholder="B1"></label><button class="btn">Create student</button></form>';
+ dlg.append(button('Cancel',()=>dlg.close()));
+ dlg.querySelector('form').onsubmit=async e=>{
+  e.preventDefault();
+  const form=e.currentTarget;
+  if(!form.elements.namedItem('name').value.trim())return;
+  form.querySelector('button').disabled=true;
+  const {id}=await api('student',Object.fromEntries(new FormData(form)));
+  dlg.close();
+  await draw('Students');
+  invitation(id);
+ };
+ dlg.showModal();
+}
+function studentView(id){
+ dlg.innerHTML='<h2>'+esc(studentLabel(id))+'</h2>';
+ const tasks=data.tasks.filter(t=>t.student===id);for(const t of tasks)t.lesson.kind="Creative";
+ for(const kind of ['Creative']){
+  const items=tasks.filter(t=>t.lesson.kind===kind);
+  if(!items.length)continue;
+  dlg.insertAdjacentHTML('beforeend','<h3>'+kind.toUpperCase()+'</h3>');
+  for(const t of items){
+   dlg.append(button(t.lesson.title+(done(t)?' · Done':''),()=>{dlg.close();pick(t.lesson,true)}));
+  }
+ }
+ archive(dlg,id);
+ dlg.append(button('Close',()=>dlg.close()));
+ dlg.showModal();
+}
+function invitation(id){
+ const text='Your English portal · '+data.profiles[id].name+'\n'+new URL('./',location.href).href+'\nAccess code: '+data.profiles[id].code;
+ dlg.innerHTML='<h2>Student access</h2><p class="muted">Share privately with this student only.</p><textarea readonly rows="4" aria-label="Invitation"></textarea>';
+ dlg.querySelector('textarea').value=text;
+ dlg.append(button('Copy invitation',async e=>{
+  const b=e.currentTarget;
+  try{await navigator.clipboard.writeText(text);b.textContent='Copied'}
+  catch{dlg.querySelector('textarea').select();b.textContent='Copy selected text'}
+ },true),button('Close',()=>dlg.close()));
+ dlg.showModal();
+}
+function library(){
+ box.innerHTML='<div class="row"><h2>Library</h2></div><div class="form"><label>Search<input type="search" placeholder="Title or topic"></label><label>Filter<select><option value="">All materials</option><option value="draft">Drafts</option><option value="homework">Homework</option><option value="lesson">Lessons</option><option value="grammar">Grammar</option><option value="vocabulary">Vocabulary</option></select></label></div><div class="grid"></div>';
+ box.firstElementChild.append(button('+ Create material',()=>edit(),true),button('Import HTML / ZIP',()=>authorEditor()));
+ const grid=box.querySelector('.grid'),search=box.querySelector('input'),filter=box.querySelector('select');
+ function redraw(){
+  grid.replaceChildren();
+  for(const l of [...data.library].reverse()){
+   if(filter.value && !(filter.value==='draft'?l.draft:l.kind===filter.value))continue;
+   if(!(l.title+' '+l.topic).toLowerCase().includes(search.value.trim().toLowerCase()))continue;
+   const item=document.createElement('article');item.className='item';
+   item.innerHTML=cover(l)+'<span class="kind">'+l.kind+(l.draft?' · Draft':'')+'</span><h3>'+esc(l.title)+'</h3><p>'+esc(l.topic)+'</p><div class="row"></div>';
+   const actions=item.lastElementChild;
+   const full=async()=>decorate(await teach('get',{id:l.id}));actions.append(button('Preview',async()=>pick(await full(),true)),button('Edit',async()=>edit(await full())),button('Duplicate',async()=>edit(await full(),true)));
+   if(!l.draft)actions.append(button('Assign',()=>pick(l,false),true));
+   grid.append(item);
+  }
+  if(!grid.children.length)grid.textContent='No matching materials.';
+ }
+ search.oninput=filter.onchange=redraw;redraw();
+}
+function previewCustom(lesson){
+ const preview=document.createElement('dialog');
+ preview.className='panel';
+ preview.style.cssText='width:min(1100px,96vw);max-height:94vh;overflow:auto';
+ const close=button('Close preview',()=>preview.close());
+ close.style.cssText='position:sticky;top:0;background:var(--card);z-index:2;align-self:flex-end';
+ preview.append(close);
+ document.body.append(preview);
+ preview.onclose=()=>preview.remove();
+ customPage(preview,lesson);
+ preview.showModal();
+}
+function authorEditor(original={},copy=false){
+ box.innerHTML='<h2>Custom interactive lesson</h2><form class="panel"><div class="form"><label>Title<input required name="title"></label><label>Section<select name="kind"><option value="lesson">Lessons</option><option value="homework">Homework</option><option value="grammar">Grammar</option><option value="vocabulary">Vocabulary</option></select></label></div><label>Topic<input name="topic"></label><label>HTML or ZIP<input type="file" accept=".html,.htm,.zip"></label><p class="muted">Use inline CSS and JavaScript. ZIP can contain index.html and local images, audio or video. Up to 12 MB unpacked.</p><details><summary>How to add scored questions</summary><p>Include a JSON list in your HTML. Each row contains a question, options, the correct option index starting at zero, and feedback. The portal adds the quiz below your page.</p><pre style="white-space:pre-wrap"></pre></details><p role="status"></p><div class="row"></div></form>';
+ const form=box.querySelector('form'),status=form.querySelector('[role=status]'),actions=form.querySelector('.row');
+ form.querySelector('pre').textContent='<script type="application/json" id="desk-questions">[["The film ___ in May.",["was released","released"],0,"Use the passive."]]<'+ '/script>';
+ const fields=form.elements;
+ fields.title.value=(original.title||'')+(copy?' · Copy':'');
+ fields.kind.value=original.kind||'lesson';
+ fields.topic.value=original.topic||'';
+ let lesson=original;
+ const preview=button('Preview',()=>previewCustom({...lesson,title:fields.title.value||'Preview'}));
+ const draft=button('Save draft',()=>save(true));
+ const publish=button('Save to library',()=>save(false),true);
+ actions.append(preview,draft,publish,button('Cancel',()=>draw('Library')));
+ function validate(){
+  preview.disabled=draft.disabled=!lesson.html;
+  publish.disabled=!lesson.html||(!lesson.questions.length&&fields.kind.value==='homework');
+  status.textContent=!lesson.html?'Select a file to preview it.':lesson.questions.length?lesson.questions.length+' scored questions · Check answers enabled':'View only · Add desk-questions for tracked homework.';
+ }
+ fields.kind.onchange=validate;
+ form.onsubmit=e=>e.preventDefault();
+ form.querySelector('[type=file]').onchange=async e=>{
+  const file=e.target.files[0];lesson={};validate();
+  if(!file)return;lesson={};validate();
+  if(file.size>12000000){status.textContent='File exceeds 12 MB.';return}
+  if(!fields.title.value)fields.title.value=file.name.replace(/\.[^.]+$/,'');
+  const reader=new FileReader();
+  reader.onload=async()=>{
+   try{
+    const result=await api('inspect',{file:reader.result.split(',')[1]});
+    if(file!==form.querySelector('[type=file]').files[0])return;
+    if(result.error){status.textContent=result.error;return}
+    lesson=result;validate();
+   }catch{status.textContent='Import failed. Check your file.'}
+  };
+  reader.readAsDataURL(file);
+ };
+ async function save(isDraft){
+  if(!form.reportValidity())return;
+  draft.disabled=publish.disabled=true;
+  try{
+   await api('custom',{id:copy?null:original.id,version:copy?0:original.version||0,title:fields.title.value,
+    kind:fields.kind.value,topic:fields.topic.value,html:lesson.html,questions:lesson.questions,draft:isDraft});
+   await draw('Library');msg.textContent='Saved · '+fields.title.value;
+  }catch{validate();status.textContent='Save failed. Check your title or reopen the latest version.'}
+ }
+ validate();
+}
+
+function edit(l={},copy=false){
+ if(l.html)return authorEditor(l,copy);
+ box.innerHTML='<h2>'+(copy?'Duplicate material':l.id?'Edit material':'Create material')+'</h2><p class="muted">Existing assignments keep their original version.</p><form class="panel"><div class="form"><label>Title<input required name="title"></label><label>Section<select name="kind"><option value="homework">Homework</option><option value="grammar">Grammar</option><option value="lesson">Lessons</option><option value="vocabulary">Vocabulary</option></select></label></div><div class="form"><label>Topic<input name="topic"></label><label>Design<select name="art"><option value="book">Book</option><option value="sun">Sunrise</option><option value="record">Vinyl</option></select></label></div><label>Explanation or task<textarea name="guide" rows="4"></textarea></label><label>Example<textarea name="example"></textarea></label><h3>Multiple choice</h3><div id="questions"></div><div class="row" id="tools"></div><p role="status"></p><div class="row"><button class="btn ghost" value="draft">Save draft</button><button class="btn" value="ready">Save to library</button></div></form>';
+ const form=box.querySelector('form'),questions=form.querySelector('#questions');
+ for(const k of ['title','kind','topic','art','guide','example'])if(l[k])form.elements.namedItem(k).value=l[k];
+ if(copy)form.elements.namedItem('title').value+=' · Copy';
+ function add(q=['',['',''],0,'']){
+  const block=document.createElement('fieldset');
+  block.className='item';
+  block.innerHTML='<label>Question<input required></label><div class="form"><label>Option A<input required></label><label>Option B<input required></label></div><label>Correct answer<select><option>A</option><option>B</option></select></label><label>Feedback<input></label>';
+  const fields=block.querySelectorAll('input');
+  [q[0],...q[1],q[3]].forEach((v,i)=>fields[i].value=v);
+  block.querySelector('select').selectedIndex=q[2];
+  block.append(button('Remove question',()=>block.remove()));
+  questions.append(block);
+ }
+ (l.questions||[]).forEach(add);
+ form.querySelector('#tools').append(button('+ Add question',()=>add()),button('Cancel',()=>draw('Library')));
+ form.onsubmit=async e=>{
+  e.preventDefault();
+  const payload=Object.fromEntries(new FormData(form));
+  if(!copy&&l.id){payload.id=l.id;payload.version=l.version||0}
+  payload.draft=e.submitter.value==='draft';
+  payload.questions=[...form.querySelectorAll('fieldset')].map(block=>{
+   const [q,a,b,why]=[...block.querySelectorAll('input')].map(input=>input.value.trim());
+   return [q,[a,b],block.querySelector('select').selectedIndex,why];
+  });
+  const status=form.querySelector('[role=status]');
+  if(!payload.questions.length&&(!payload.guide.trim()||(!payload.draft&&payload.kind==='homework'))){
+   status.textContent='Add a question for homework or enter the explanation for a reference.';return;
+  }
+  if(payload.questions.some(q=>q[1][0]===q[1][1])){status.textContent='Use two different answers.';return}
+  e.submitter.disabled=true;
+  try{await api('material',payload);await draw('Library');msg.textContent='Saved · '+payload.title}
+  catch{status.textContent='Could not save. Check the fields and whether another tab edited this material.';e.submitter.disabled=false}
+ };
+ box.scrollIntoView();
+}
+
+window.onunhandledrejection=()=>{msg.textContent='Could not complete the action. Refresh to check.';dlg.close()};
+draw(tab);
+</script></html>

@@ -79,7 +79,7 @@ body[data-pattern="confetti"]{background-image:radial-gradient(circle at 20% 30%
 @keyframes fly{from{transform:translate(0,0) rotate(0);opacity:1}to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.burst{display:none}}
 </style>
-</head>
+<script src="../creative/bridge.js"></script></head>
 <body>
 <div class="wrap">
   <header class="hero me" id="hero">
@@ -168,15 +168,16 @@ function status(m,results){
   const doneSubs=subs.filter(s=>mine.some(r=>r.activity===m.activity+"/"+s&&r.total&&r.best/r.total>=0.8));
   const started=mine.length>0;
   const marked=results.some(r=>r.activity==="done:"+m.id);
-  const complete=marked||(subs.length?doneSubs.length===subs.length:false);
+  const complete=m.override??(marked||(subs.length?doneSubs.length===subs.length:false));
   return {subs,doneSubs,started,complete,mine,sp};
 }
+function escapeMaterial(value){const span=document.createElement('span');span.textContent=value;return span.innerHTML}
 function card(m,results){
   const s=status(m,results);const late=m.due&&!s.complete&&new Date(m.due)<new Date(new Date().toDateString());
   const pill=s.complete?'<span class="pill done">Done ✓</span>':late?'<span class="pill late">Overdue</span>':s.started?'<span class="pill go">In progress</span>':m.activity?'<span class="pill new">New</span>':"";
-  const a=document.createElement("a");a.className="item";a.href=Portal.withCode(m.url);a.target="_blank";a.rel="noopener";
-  let html=`<div class="top"><span class="kind">${KIND[m.kind]||m.kind||""}</span>${pill}</div><h3>${m.title}</h3>`;
-  if(m.note)html+=`<p class="muted">${m.note}</p>`;
+  const a=document.createElement("a");a.className="item";a.href=Portal.withCode(m.url);if(m.creative){a.onclick=e=>{e.preventDefault();sessionStorage.pupil=Portal.code();location.assign(m.url)}}else a.target="_blank";a.rel="noopener";
+  let html=`<div class="top"><span class="kind">${KIND[m.kind]||m.kind||""}</span>${pill}</div><h3>${escapeMaterial(m.title)}</h3>`;
+  if(!m.activity&&m.kind==="homework")html+='<p class="muted">Review with Polina · No automatic scoring</p>';if(m.note)html+=`<p class="muted">${escapeMaterial(m.note)}</p>`;
   if(m.due)html+=`<p class="muted">Due ${fmtDate(m.due)}</p>`;
   if(s.subs.length){const pct=Math.round(s.doneSubs.length/s.subs.length*100);
     html+=`<div class="bar"><span style="width:${pct}%"></span></div><div class="subs">${s.subs.map(k=>`<span class="sub ${s.doneSubs.includes(k)?"ok":""}">${s.sp?"🎙 "+(s.subs.indexOf(k)+1):ACT[m.activity][k]}</span>`).join("")}</div>`}
@@ -495,6 +496,7 @@ themeCss();
   const local=lsGet("style");if(local){SAVED=clean(local);applyLook(SAVED)}
   try{
     const d=await Portal.getPortal(code);
+    try{await addCreative(d,code,true)}catch{msg.hidden=false;msg.textContent="Creative assignments could not load. Refresh to try again."}
     if(!d||!d.student){msg.hidden=false;msg.textContent="This link doesn't work. Please ask Polina for your personal link.";document.getElementById("sub").textContent="";return}
     window.__state=d.state||{};
     const server=window.__state[STYLE_KEY];
@@ -507,7 +509,7 @@ themeCss();
     document.getElementById("dlgSave").onclick=saveLook;
 
     document.title=`${d.student.name}'s English`;
-    document.getElementById("hello").innerHTML=`Hello, <span>${d.student.name}</span>!`;
+    document.getElementById("hello").innerHTML=`Hello, <span>${escapeMaterial(d.student.name)}</span>!`;
     const res=d.results||[];
     const key=u=>String(u||"").split(/[?#]/)[0].replace(/\/+$/,"").replace(/^https?:\/\/[^/]+/,"");
     const saved=d.materials||[],have=new Set(saved.map(m=>key(m.url)));
