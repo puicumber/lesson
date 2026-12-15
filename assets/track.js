@@ -111,11 +111,13 @@
     // Load saved answers (server + local, newest wins). Resolves to {exName: {answers, score, total, final, extra}}
     async init(set) {
       SET = set;
-      let server = {};
+      let server = {}, cutoff=0;
       if (online) {
         try {
           const r = await fetch(C.url + "/rest/v1/rpc/get_portal", { method: "POST", headers: { "Content-Type": "application/json", apikey: C.key }, body: JSON.stringify({ p_code: code }) });
           if (r.ok) { const d = await r.json(); server = (d && d.state) || {}; }
+          const reset=await fetch(C.url+"/rest/v1/rpc/desk_reset_time",{method:"POST",headers:{"Content-Type":"application/json",apikey:C.key},body:JSON.stringify({p_code:code,p_set:set})});
+          if(reset.ok)cutoff=Number(await reset.json())||0;
         } catch (e) {}
       }
       drainQueue();
@@ -127,7 +129,9 @@
         if (k.startsWith(pre)) names.add(k.slice(pre.length));
       }
       names.forEach(n => {
-        const s = server[set + "/" + n], l = lsGet(n);
+        const s = server[set + "/" + n];
+        let l = lsGet(n);
+        if(cutoff && l && (l.ts||0)<=cutoff) l=null;
         let pick = null;
         if (s && l) pick = (l.ts || 0) > (s.ts || 0) ? l : { answers: s.answers || {}, score: null, total: null, final: !s.partial, extra: s };
         else if (s) pick = { answers: s.answers || {}, score: null, total: null, final: !s.partial, extra: s };
