@@ -17,6 +17,7 @@ function archive(parent,owner,progress=false){
  search.oninput=()=>{for(const el of area.children)el.hidden=!el.querySelector("summary").textContent.toLowerCase().includes(search.value.trim().toLowerCase())};
  function line(title,items,m){
   const row=m?add(area,'div','','status-line'):area;const el=add(row,'details','','item');if(m)row.append(statusControl(m));
+  el.dataset.target=m?'m'+m.id:'unlinked';
   const manual=m&&m.kind==='homework'&&!m.activity;
   const marked=items.some(r=>r.activity==='done:'+m?.id);
   const attempts=items.filter(r=>!r.activity.startsWith('done:'));
@@ -56,6 +57,7 @@ function archive(parent,owner,progress=false){
       value:step.v, correct:step.ok, time:step.time?stamp(step.time):''
      })),row.c==null?null:text(row.c)));
     }
+    answerFilter(block);
     const log=add(block,'details','','answer');add(log,'summary','Timeline · '+events.length);
     for(const r of events){
      const entry=add(log,'details','','answer');add(entry,'summary',stamp(r.created_at)+' · '+(r.details?.partial?'Draft':score(r)));
@@ -96,5 +98,6 @@ function answerComparison(question,steps,key){
   add(revisions,'summary','Earlier revisions · '+(steps.length-2));
   steps.slice(1,-1).forEach((step,index)=>show(add(revisions,'div',''),'Revision '+(index+1),step))
  }
+ card.dataset.result=steps.at(-1).correct===false?'incorrect':steps.at(-1).correct===true?'correct':'unknown';
  return card
 }
