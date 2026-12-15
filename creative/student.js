@@ -33,7 +33,21 @@ async function showTask(){
  try{await learn('reset',{id:t.id,revision:t.revision});location.reload()}catch{reset.textContent='Refresh before resetting'}
  };main.append(reset)
  }
- if(l.html){main.querySelector("header").remove();customPage(main,l,t);return}
+ if(l.html){
+   main.querySelector("header").remove();
+   const bar=main.querySelector('.row');
+   bar.querySelector('span').remove();
+   const reset=main.querySelector(':scope > button');
+   if(reset)bar.append(reset);
+   customPage(main,l,t);
+   // Legacy quizzes still need scrolling below the embedded lesson.
+   main.classList.add('lesson-view');
+   if(main.lastElementChild.tagName==='IFRAME'){
+     document.body.classList.add('reading');
+     main.classList.add('full-lesson');
+   }
+   return;
+ }
  if(!l.questions.length)return;
  const form=document.createElement('form');form.className='panel';
  form.innerHTML=l.questions.map(([q,options],i)=>'<fieldset><legend>'+escapeText(q)+'</legend>'+options.map(v=>'<label class="choice"><input required type="radio" name="q'+i+'" value="'+escapeText(v)+'" '+(v===t.answers[i]?'checked':'')+'>'+escapeText(v)+'</label>').join('')+'<p class="muted"></p></fieldset>').join('')+'<button class="btn">Check answers</button><p role="status"></p>';

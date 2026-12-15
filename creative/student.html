@@ -6,7 +6,7 @@
 <title>My English</title>
 <link rel="stylesheet" href="portal.css?v=status1">
 <script>if(!sessionStorage.pupil)location.replace("./")</script><script src="../assets/config.js"></script><script src="../assets/portal.js"></script><script src="connected.js?v=status1"></script><link rel="stylesheet" href="desk.css"><script src="pdf.js"></script><script src="common.js?v=inline1"></script>
-<script src="../assets/auto-materials.js"></script><script src="../assets/groups.js"></script><script src="../assets/group-board.js"></script><script src="bridge.js?v=status1"></script><script src="student.js?v=pdf1"></script>
+<script src="../assets/auto-materials.js"></script><script src="../assets/groups.js"></script><script src="../assets/group-board.js"></script><script src="bridge.js?v=status1"></script><script src="student.js?v=reader1"></script>
 <style id="themeCss"></style>
 <style>
 /* ---------- decorated hero ---------- */
@@ -73,6 +73,17 @@ body[data-pattern="confetti"]{background-image:radial-gradient(circle at 20% 30%
 .burst{position:fixed;z-index:19;pointer-events:none;font-size:26px;animation:fly 1.4s ease-out forwards}
 @keyframes fly{from{transform:translate(0,0) rotate(0);opacity:1}to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.burst{display:none}}
+</style>
+<style>
+.lesson-view>.row{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;padding:3px max(8px,env(safe-area-inset-right)) 3px max(8px,env(safe-area-inset-left));background:var(--card);border-bottom:1px solid var(--line)}
+.lesson-view>.row .btn{width:auto;flex:none;border:0;padding:6px 9px;min-height:44px;font-size:14px}
+.lesson-view>.row .btn:first-child::before{content:"← ";font-size:16px}
+.lesson-view>.row .btn.small{color:var(--ink);font-weight:500;font-size:13px}
+.lesson-view>.row .btn:focus-visible{outline:2px solid currentColor}
+body.reading{padding:0}
+main.wrap.full-lesson{max-width:none;width:100%;height:100vh;height:100dvh;gap:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);box-sizing:border-box;overflow:auto}
+.full-lesson>*{flex:none}
+.full-lesson>iframe{display:block;flex:1 0 160px;height:auto!important;border-radius:0!important}
 </style>
 </head>
 <body>
