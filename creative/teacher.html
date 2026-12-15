@@ -5,7 +5,7 @@
 <p id="message" role="status"></p><section class="panel" id="bodyPanel"></section></main>
 <dialog class="panel" id="assignDlg" style="width:min(420px,95vw)"></dialog>
 <style>dialog:not([open]){display:none!important}dialog::backdrop{background:#102e2870}.item .row{margin-top:auto}</style>
-<script>if(!sessionStorage.token)location.replace("./?teacher")</script><script src="../assets/config.js"></script><script src="../assets/portal.js"></script><script src="connected.js?v=answers2"></script><script src="status.js?v=answers2"></script><script src="history.js?v=next1"></script><script src="import.js"></script><link rel="stylesheet" href="desk.css"><script src="desk.js"></script><script src="common.js"></script><script>
+<script>if(!sessionStorage.token)location.replace("./?teacher")</script><script src="../assets/config.js"></script><script src="../assets/portal.js"></script><script src="connected.js?v=answers2"></script><script src="status.js?v=answers2"></script><script src="history.js?v=next1"></script><script src="import.js"></script><link rel="stylesheet" href="desk.css"><script src="desk.js"></script><script src="pdf.js"></script><script src="common.js"></script><script>
 const box=document.getElementById('bodyPanel'),dlg=document.getElementById('assignDlg'),msg=document.getElementById('message');
 let data,tab='Dashboard',student='';
 async function draw(next,filter=''){
@@ -77,6 +77,7 @@ function pick(l,preview){
  if(preview&&l.html){previewCustom(l);return}
  dlg.innerHTML='<h2>'+esc(l.title)+'</h2>';
  if(preview){
+  showPdf(dlg,l.pdf);
   dlg.insertAdjacentHTML('beforeend','<p>'+esc(l.guide)+'</p><em>'+esc(l.example)+'</em>');
   for(const [q,options,right] of l.questions)dlg.insertAdjacentHTML('beforeend','<p>'+esc(q)+'<br><b>'+esc(options[right])+'</b></p>');
  }else{
@@ -143,7 +144,7 @@ function invitation(id){
 }
 function library(){
  box.innerHTML='<div class="row"><h2>Library</h2></div><div class="form"><label>Search<input type="search" placeholder="Title or topic"></label><label>Filter<select><option value="">All materials</option><option value="draft">Drafts</option><option value="homework">Homework</option><option value="lesson">Lessons</option><option value="grammar">Grammar</option><option value="vocabulary">Vocabulary</option></select></label></div><div class="grid"></div>';
- box.firstElementChild.append(button('+ Create material',()=>edit(),true),button('Import HTML / ZIP',()=>authorEditor()));
+ box.firstElementChild.append(button('+ Create material',()=>edit(),true),button('Import HTML / ZIP',()=>authorEditor()),button('Upload PDF',()=>edit({kind:'lesson'},false,true)));
  const grid=box.querySelector('.grid'),search=box.querySelector('input'),filter=box.querySelector('select');
  function redraw(){
   grid.replaceChildren();
@@ -151,9 +152,9 @@ function library(){
    if(filter.value && !(filter.value==='draft'?l.draft:l.kind===filter.value))continue;
    if(!(l.title+' '+l.topic).toLowerCase().includes(search.value.trim().toLowerCase()))continue;
    const item=document.createElement('article');item.className='item';
-   item.innerHTML=cover(l)+'<span class="kind">'+l.kind+(l.draft?' · Draft':'')+'</span><h3>'+esc(l.title)+'</h3><p>'+esc(l.topic)+'</p><div class="row"></div>';
+   item.innerHTML=cover(l)+'<span class="kind">'+l.kind+(l.pdfName?' · PDF':'')+(l.draft?' · Draft':'')+'</span><h3>'+esc(l.title)+'</h3><p>'+esc(l.topic)+'</p><div class="row"></div>';
    const actions=item.lastElementChild;
-   const full=async()=>decorate(await teach('get',{id:l.id}));actions.append(button('Preview',async()=>pick(await full(),true)),button('Edit',async()=>edit(await full())),button('Duplicate',async()=>edit(await full(),true)));
+   const full=async()=>decorate(unpackLesson(await teach('get',{id:l.id})));actions.append(button('Preview',async()=>pick(await full(),true)),button('Edit',async()=>edit(await full())),button('Duplicate',async()=>edit(await full(),true)));
    if(!l.draft)actions.append(button('Assign',()=>pick(l,false),true));
    grid.append(item);
   }
@@ -170,6 +171,7 @@ function previewCustom(lesson){
  preview.append(close);
  document.body.append(preview);
  preview.onclose=()=>preview.remove();
+ showPdf(preview,lesson.pdf);
  customPage(preview,lesson);
  preview.showModal();
 }
@@ -181,8 +183,9 @@ function authorEditor(original={},copy=false){
  fields.title.value=(original.title||'')+(copy?' · Copy':'');
  fields.kind.value=original.kind||'lesson';
  fields.topic.value=original.topic||'';
+ const attachment=pdfField(form,original.pdf);
  let lesson=original;
- const preview=button('Preview',()=>previewCustom({...lesson,title:fields.title.value||'Preview'}));
+ const preview=button('Preview',()=>previewCustom({...lesson,pdf:attachment(),title:fields.title.value||'Preview'}));
  const draft=button('Save draft',()=>save(true));
  const publish=button('Save to library',()=>save(false),true);
  actions.append(preview,draft,publish,button('Cancel',()=>draw('Library')));
@@ -213,18 +216,20 @@ function authorEditor(original={},copy=false){
   if(!form.reportValidity())return;
   draft.disabled=publish.disabled=true;
   try{
-   await api('custom',{id:copy?null:original.id,version:copy?0:original.version||0,title:fields.title.value,
-    kind:fields.kind.value,topic:fields.topic.value,html:lesson.html,questions:lesson.questions,draft:isDraft});
+   await api('custom',packLesson({pdf:attachment(),id:copy?null:original.id,version:copy?0:original.version||0,title:fields.title.value,
+    kind:fields.kind.value,topic:fields.topic.value,html:lesson.html,questions:lesson.questions,draft:isDraft}));
    await draw('Library');msg.textContent='Saved · '+fields.title.value;
-  }catch{validate();status.textContent='Save failed. Check your title or reopen the latest version.'}
+  }catch(error){validate();status.textContent=error.message==='size'?'Combined files too large. Use a smaller PDF.':'Save failed. Check your title or reopen the latest version.'}
  }
  validate();
 }
 
-function edit(l={},copy=false){
+function edit(l={},copy=false,standalone=false){
  if(l.html)return authorEditor(l,copy);
  box.innerHTML='<h2>'+(copy?'Duplicate material':l.id?'Edit material':'Create material')+'</h2><p class="muted">Existing assignments keep their original version.</p><form class="panel"><div class="form"><label>Title<input required name="title"></label><label>Section<select name="kind"><option value="homework">Homework</option><option value="grammar">Grammar</option><option value="lesson">Lessons</option><option value="vocabulary">Vocabulary</option></select></label></div><div class="form"><label>Topic<input name="topic"></label><label>Design<select name="art"><option value="book">Book</option><option value="sun">Sunrise</option><option value="record">Vinyl</option></select></label></div><label>Explanation or task<textarea name="guide" rows="4"></textarea></label><label>Example<textarea name="example"></textarea></label><h3>Multiple choice</h3><div id="questions"></div><div class="row" id="tools"></div><p role="status"></p><div class="row"><button class="btn ghost" value="draft">Save draft</button><button class="btn" value="ready">Save to library</button></div></form>';
  const form=box.querySelector('form'),questions=form.querySelector('#questions');
+ const attachment=pdfField(form,l.pdf,standalone);
+ if(standalone){box.querySelector('h2').textContent='Upload PDF';form.querySelector('select[name=kind] option[value=homework]').remove()}
  for(const k of ['title','kind','topic','art','guide','example'])if(l[k])form.elements.namedItem(k).value=l[k];
  if(copy)form.elements.namedItem('title').value+=' · Copy';
  function add(q=['',['',''],0,'']){
@@ -249,13 +254,14 @@ function edit(l={},copy=false){
    return [q,[a,b],block.querySelector('select').selectedIndex,why];
   });
   const status=form.querySelector('[role=status]');
-  if(!payload.questions.length&&(!payload.guide.trim()||(!payload.draft&&payload.kind==='homework'))){
+  payload.pdf=attachment();
+  if(!payload.questions.length&&((!payload.guide.trim()&&!payload.pdf)||(!payload.draft&&payload.kind==='homework'))){
    status.textContent='Add a question for homework or enter the explanation for a reference.';return;
   }
   if(payload.questions.some(q=>q[1][0]===q[1][1])){status.textContent='Use two different answers.';return}
   e.submitter.disabled=true;
-  try{await api('material',payload);await draw('Library');msg.textContent='Saved · '+payload.title}
-  catch{status.textContent='Could not save. Check the fields and whether another tab edited this material.';e.submitter.disabled=false}
+  try{await api('material',packLesson(payload));await draw('Library');msg.textContent='Saved · '+payload.title}
+  catch(error){status.textContent=error.message==='size'?'Combined files too large. Use a smaller PDF.':'Could not save. Check the fields and whether another tab edited this material.';e.submitter.disabled=false}
  };
  box.scrollIntoView();
 }

@@ -17,12 +17,13 @@ async function showTask(){
  if(!location.hash.startsWith('#task-'))return;
  const t=await learn('get',{id:location.hash.slice(6)});
  t.history=t.last?[t.last]:[];
- const l=decorate(t.lesson);
+ const l=decorate(unpackLesson(t.lesson));
  const wrap=document.querySelector('.wrap');
  wrap.hidden=true;
  const main=document.createElement('main');main.className='wrap';document.body.append(main);
  main.innerHTML='<div class="row"><button class="btn ghost">My materials</button><span class="muted">'+'Creative'+'</span></div><header class="hero panel">'+cover(l)+'<h1>'+escapeText(l.title)+'</h1><p>'+escapeText(l.guide)+'</p><em>'+escapeText(l.example)+'</em></header>';
  main.querySelector('button').onclick=()=>{history.replaceState(null,'','student.html');location.reload()};
+ showPdf(main,l.pdf);
  window.scrollTo(0,0);
  if(l.questions.length){
  const reset=document.createElement('button');reset.className='btn ghost small';reset.textContent='Reset answers';
