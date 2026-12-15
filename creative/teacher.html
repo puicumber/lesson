@@ -1,11 +1,11 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Teacher Desk · Creative</title><link rel="stylesheet" href="portal.css?v=status1">
+<title>Teacher Desk · Creative</title><link rel="stylesheet" href="portal.css?v=answers2">
 <main class="wrap"><header class="hero"><div class="row"><h1>Teacher <span>Desk</span></h1><button class="btn ghost small" onclick="logout()">Sign out</button></div><p class="muted">Manual statuses stay in place until you choose Auto. Auto follows saved progress.</p></header>
 <nav class="row" style="justify-content:flex-start"><button class="btn" onclick="draw('Dashboard')">Dashboard</button><button class="btn" onclick="draw('Library')">Library</button><button class="btn" onclick="draw('Students')">Students</button><button class="btn" onclick="draw('Progress')">Progress</button><button class="btn" onclick="draw('Recommendations')">Recommendations</button></nav>
 <p id="message" role="status"></p><section class="panel" id="bodyPanel"></section></main>
 <dialog class="panel" id="assignDlg" style="width:min(420px,95vw)"></dialog>
 <style>dialog:not([open]){display:none!important}dialog::backdrop{background:#102e2870}.item .row{margin-top:auto}</style>
-<script>if(!sessionStorage.token)location.replace("./?teacher")</script><script src="../assets/config.js"></script><script src="../assets/portal.js"></script><script src="connected.js?v=status1"></script><script src="status.js?v=status1"></script><script src="history.js?v=status1"></script><script src="import.js"></script><script src="common.js"></script><script>
+<script>if(!sessionStorage.token)location.replace("./?teacher")</script><script src="../assets/config.js"></script><script src="../assets/portal.js"></script><script src="connected.js?v=answers2"></script><script src="status.js?v=answers2"></script><script src="history.js?v=answers2"></script><script src="import.js"></script><script src="common.js"></script><script>
 const box=document.getElementById('bodyPanel'),dlg=document.getElementById('assignDlg'),msg=document.getElementById('message');
 let data,tab='Library',student='';
 async function draw(next,filter=''){
@@ -47,11 +47,18 @@ async function draw(next,filter=''){
    if(t.changes.length){
     const details=document.createElement('details');
     details.innerHTML='<summary>Answers · '+scores.length+' checked attempts</summary>';
-    t.lesson.questions.forEach(([q,options,right],i)=>{
-     const choices=t.changes.filter(x=>x.index===i).map(x=>stamp(x.time)+' · '+x.value+(x.value===options[right]?' ✓':' ✗'));
-     details.insertAdjacentHTML('beforeend','<p><b>'+esc(q)+'</b><br>'+choices.map(esc).join('<br>')+'<br>Correct: '+esc(options[right])+'</p>');
+    t.lesson.questions.forEach(([question,options,right],index)=>{
+     const changes=t.changes.filter(change=>change.index===index);
+     if(!changes.length)return;
+     details.append(answerComparison(question,changes.map(change=>({
+      value:change.value, correct:change.value===options[right], time:stamp(change.time)
+     })),options[right]));
     });
-    t.history.forEach((a,i)=>details.insertAdjacentHTML('beforeend','<p><b>Attempt '+(i+1)+' · '+stamp(a.time)+'</b><br>'+a.answers.map(esc).join(' / ')+'</p>'));
+    const attempts=document.createElement('details');
+    attempts.className='answer';
+    attempts.innerHTML='<summary>Checked attempts · '+scores.length+'</summary>';
+    t.history.forEach((a,i)=>attempts.insertAdjacentHTML('beforeend','<p><b>Attempt '+(i+1)+' · '+a.score+'/'+t.answers.length+' · '+stamp(a.time)+'</b><br>'+a.answers.map(esc).join(' / ')+'</p>'));
+    details.append(attempts);
     card.append(details);
    }
    box.append(card);

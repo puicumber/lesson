@@ -52,10 +52,9 @@ function archive(parent,owner,progress=false){
      if(row.steps.at(-1)?.v!==v)row.steps.push({v,ok:a.ok,time:r.created_at});
     }
     for(const row of changes.values()){
-     const q=add(block,'details','','answer');
-     add(q,'summary',text(row.q));
-     row.steps.forEach((s,i)=>add(q,'p',(i?'Revision '+i:'First answer')+' · '+s.v+(s.ok===true?' ✓':s.ok===false?' ✗':'')+(s.time?' · '+stamp(s.time):''),s.ok===true?'correct':s.ok===false?'incorrect':''));
-     if(row.c!=null)add(q,'p','Answer key · '+text(row.c),'muted');
+     block.append(answerComparison(text(row.q),row.steps.map(step=>({
+      value:step.v, correct:step.ok, time:step.time?stamp(step.time):''
+     })),row.c==null?null:text(row.c)));
     }
     const log=add(block,'details','','answer');add(log,'summary','Timeline · '+events.length);
     for(const r of events){
@@ -67,4 +66,35 @@ function archive(parent,owner,progress=false){
  }
  for(const [id,items] of unmatched)if(progress)line(studentLabel(id)+' · Unlinked history · '+items.length,items);
  for(const m of list)line((owner?'':studentLabel(m.student_code)+' · ')+m.title+' · '+m.kind,grouped.get(m)||[],m)
+}
+
+function answerComparison(question,steps,key){
+ const card=document.createElement('section');
+ card.className='answer-comparison';
+ function add(parent,tag,text){
+  const element=document.createElement(tag);
+  element.textContent=text;
+  parent.append(element);
+  return element
+ }
+ add(card,'h5',question);
+ const columns=add(card,'div','');
+ columns.className='answer-columns';
+ function show(parent,label,step){
+  add(parent,'small',label);
+  const answer=add(parent,'p',step.value);
+  if(step.correct===true)answer.className='correct';
+  if(step.correct===false)answer.className='incorrect';
+  if(step.correct!=null)add(parent,'small',step.correct?'Correct':'Incorrect');
+  if(step.time)add(parent,'small',step.time).className='muted'
+ }
+ show(add(columns,'div',''),'First answer',steps[0]);
+ if(steps.length>1)show(add(columns,'div',''),'Latest answer',steps.at(-1));
+ if(key!=null)show(add(columns,'div',''),'Answer key',{value:key});
+ if(steps.length>2){
+  const revisions=add(card,'details','');
+  add(revisions,'summary','Earlier revisions · '+(steps.length-2));
+  steps.slice(1,-1).forEach((step,index)=>show(add(revisions,'div',''),'Revision '+(index+1),step))
+ }
+ return card
 }

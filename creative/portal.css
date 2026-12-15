@@ -100,3 +100,10 @@ input,select{min-height:44px}input[type=radio],input[type=checkbox]{min-height:0
 .status-picker small{display:block;color:var(--muted)}
 @media(max-width:620px){.status-line{grid-template-columns:minmax(0,1fr);gap:4px}}
 dialog .status-line{grid-template-columns:minmax(0,1fr)}
+
+.answer-comparison{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;overflow-wrap:anywhere}
+.answer-comparison h5{font-size:1rem;margin:0 0 10px}
+.answer-columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:10px}
+.answer-columns>div{background:var(--bg);border-radius:10px;padding:10px;min-width:0}
+.answer-comparison p{margin:4px 0;white-space:pre-wrap}
+.answer-comparison small{display:block}
