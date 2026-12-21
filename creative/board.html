@@ -17,11 +17,37 @@ details[open] section{top:77px;left:16px;width:255px;flex-direction:column;align
 .dot{width:24px;height:24px;border-radius:50%;margin:3px;border:1px solid #23233d22;flex-shrink:0}.dot.chosen{outline:2px solid #5351db;outline-offset:2px}
 #hint{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);color:#545875;font-size:13px;background:#fff;padding:9px 14px;border-radius:20px;pointer-events:none;text-align:center}
 @media(max-width:850px){strong,#state{display:none}header{width:calc(100% - 24px);left:12px;top:10px}#name{flex:1}nav{left:8px}#hint{bottom:72px;width:max-content;max-width:80vw}#tools{left:8px}footer{right:8px}button,summary{padding:7px}#props{top:68px;max-width:82vw;left:55%}}
+html,body{overscroll-behavior:none}
+#canvas{-webkit-user-select:none;-webkit-touch-callout:none}
+.obj .editing{-webkit-user-select:text;-webkit-touch-callout:default}
+#frames{max-width:180px;text-overflow:ellipsis}
+#props button{flex-shrink:0}
+@media(pointer:coarse),(max-width:1194px){
+ header strong{display:none}
+ header{left:10px;top:max(8px,env(safe-area-inset-top));width:calc(100% - 20px);max-width:none}
+ #name{flex:1;font-size:16px}
+ .bar button,summary,select,dialog button{min-height:44px;min-width:44px;touch-action:manipulation}
+ button svg{margin:auto}
+ #tools,footer{bottom:max(10px,env(safe-area-inset-bottom))}
+ nav{left:10px;max-height:calc(100dvh - 175px)}
+ #props{top:76px;max-width:calc(100% - 112px);left:calc(50% + 28px)}
+ #props .dot{min-height:30px;min-width:30px;margin:6px}
+ .handle:before{content:"";position:absolute;inset:-10px}
+ #hint{bottom:82px}
+ #frames{max-width:155px}
+}
+@media(max-width:600px){
+ header{overflow-x:auto}details[open] section{top:73px}
+ #frames{position:fixed;right:10px;bottom:78px;background:white}
+ #tools,footer{padding:3px;gap:0}
+ #tools{left:4px}footer{right:4px}
+ #hint{bottom:126px}
+}
 </style>
 <div id="canvas"><div id="world"></div></div>
 <nav class="bar" id="rail"></nav>
-<div class="bar" id="tools"><button id="undo" title="Undo">↶</button><button id="redo" title="Redo">↷</button></div>
-<footer class="bar"><button id="minus">−</button><button id="zoom">100%</button><button id="plus">+</button><button id="fit">Fit all</button></footer>
+<div class="bar" id="tools"><button id="undo" title="Undo">↶</button><button id="redo" title="Redo">↷</button><button id="pencil" title="Pencil only in Pen mode" aria-pressed="false" hidden>Pencil</button></div>
+<footer class="bar"><select id="frames" aria-label="Jump to frame" hidden></select><button id="minus">−</button><button id="zoom">100%</button><button id="plus">+</button><button id="fit">Fit all</button></footer>
 <div id="hint"></div><div class="bar" id="props"></div>
 <header class="bar"><strong><b>TD</b> Boards</strong><details id="menu"><summary>☰ Boards</summary><section>
 <select id="boards" aria-label="Choose board"></select><button id="create">＋ New board</button><button id="publish" hidden>Make a live copy</button><button id="backup">Save editable JSON</button><button id="load">Open JSON as new board</button><button id="share">Export lesson HTML</button>
@@ -58,6 +84,7 @@ function save(){
  $('state').textContent='Saving…';clearTimeout(timer);timer=setTimeout(commit,200)
 }
 function commit(){
+ if(drag?.new||drag?.moved&&!drag.pan){clearTimeout(timer);timer=setTimeout(commit,250);return}
  clearTimeout(timer);timer=null;
  const fail=()=>{$('state').textContent='Save failed';hint('Storage unavailable · Save editable JSON',true)};
  try{
@@ -92,14 +119,27 @@ function titles(){$('boards').replaceChildren(...list.map(b=>new Option(b.title|
 function openBoard(i){if(!liveId)try{localStorage.setItem('td.lastBoard',i)}catch{}index=i;undo=[];redo=[];buttons();titles();selected=null;tool('select');fit();$('menu').open=false}
 function view(){world.style.transform='translate('+ox+'px,'+oy+'px) scale('+z+')';canvas.style.backgroundSize=24*z+'px '+24*z+'px';canvas.style.backgroundPosition=ox+'px '+oy+'px';$('zoom').textContent=Math.round(z*100)+'%'}
 function center(){return [innerWidth/2+26,innerHeight/2+14]}
-function fit(){
+let focusedFrame=null;
+window.addEventListener('resize',()=>{if(ready&&!editing&&focusedFrame&&items().includes(focusedFrame))fit([focusedFrame])});
+function frameList(){
+ const menu=$('frames'),frames=items().filter(o=>o.type==='frame');
+ menu.hidden=!frames.length;
+ menu.replaceChildren(new Option('Frames',''),...frames.map((o,i)=>new Option(o.text||'Frame '+(i+1),String(i))));
+}
+$('frames').onchange=e=>{
+ if(e.target.value==='')return;
+ const frame=items().filter(o=>o.type==='frame')[+e.target.value];
+ if(frame){tool('select');fit([frame])}
+};
+function fit(scope){
+ focusedFrame=Array.isArray(scope)?scope[0]:null;
  let x=Infinity,y=Infinity,r=-Infinity,b=-Infinity;
- for(const o of items()){x=Math.min(x,o.x);y=Math.min(y,o.y-(o.type==='frame'?45:0));r=Math.max(r,o.x+o.w);b=Math.max(b,o.y+o.h)}
+ for(const o of Array.isArray(scope)?scope:items()){x=Math.min(x,o.x);y=Math.min(y,o.y-(o.type==='frame'?45:0));r=Math.max(r,o.x+o.w);b=Math.max(b,o.y+o.h)}
  if(!items().length){x=y=r=b=0}
  z=Math.max(.02,Math.min(1,(innerWidth-130)/(r-x||1),(innerHeight-205)/(b-y||1)));
  ox=center()[0]-(r+x)*z/2;oy=center()[1]-(b+y)*z/2;view()
 }
-function zoom(value,x=center()[0],y=center()[1]){value=Math.min(5,Math.max(.02,value));ox=x-(x-ox)*value/z;oy=y-(y-oy)*value/z;z=value;view()}
+function zoom(value,x=center()[0],y=center()[1]){focusedFrame=null;value=Math.min(5,Math.max(.02,value));ox=x-(x-ox)*value/z;oy=y-(y-oy)*value/z;z=value;view()}
 const point=(x,y)=>[(x-ox)/z,(y-oy)/z];
 function hint(s,fixed=false){$('hint').textContent=s;$('hint').hidden=!s;clearTimeout(hint.t);if(!fixed)hint.t=setTimeout(()=>hint('',true),3500)}
 function tool(m){
@@ -130,6 +170,7 @@ function paint(o,d){
  }
 }
 function render(){
+ frameList();
  if(!selected)picks.clear();else if(!picks.has(selected))picks=new Set([selected]);
  world.replaceChildren();
  for(const o of [...items()].sort((a,b)=>(b.type==='frame')-(a.type==='frame'))){
@@ -174,7 +215,7 @@ function edit(o){
  if(!o?.size)return;
  const c=node(o).firstChild;remember();editing=c;c.classList.add('editing');c.contentEditable='plaintext-only';c.focus();getSelection().selectAllChildren(c);
  c.oninput=()=>{o.text=c.innerText;grow(o);save()};
- c.onblur=()=>{editing=null;c.contentEditable='false';c.classList.remove('editing');c.textContent=o.text;save()}
+ c.onblur=()=>{editing=null;c.contentEditable='false';c.classList.remove('editing');c.textContent=o.text;frameList()}
 }
 function group(o){return items().filter(a=>a===o||o.type==='frame'&&a.x>=o.x&&a.y>=o.y&&a.x+a.w<=o.x+o.w&&a.y+a.h<=o.y+o.h)}
 function choose(arr){picks=new Set(arr);selected=arr[0]||null;render()}
@@ -198,17 +239,38 @@ function duplicate(){
 function remove(){
  if(!selected)return;remember();board().items=items().filter(a=>!picks.has(a));choose([]);save()
 }
-const fingers=new Map();let pinch;
+const fingers=new Map();let pinch,stylus=null,pencilMode=false;
+function cancelTouch(){
+ if(!drag)return;
+ drag.box?.remove();
+ if(drag.new||drag.moved&&!drag.pan){
+  if(drag.new)board().items=items().filter(o=>o!==drag.new);
+  else if(drag.resize)Object.assign(selected,drag.orig);
+  else for(const [a,x,y] of drag.moves||[]){a.x=x;a.y=y}
+  undo.pop();buttons();render()
+ }
+ drag=null
+}
+function pencilToggle(){
+ pencilMode=!pencilMode;
+ $('pencil').classList.toggle('active',pencilMode);
+ $('pencil').setAttribute('aria-pressed',String(pencilMode));
+ hint(pencilMode?'Pencil draws · Finger pans in Pen mode':'Finger drawing enabled')
+}
+$('pencil').onclick=pencilToggle;
+if(navigator.maxTouchPoints>0)$('pencil').hidden=false;
 function distance(){const [[a,b],[c,d]]=[...fingers.values()];return [Math.hypot(a-c,b-d)||1,(a+c)/2,(b+d)/2]}
 canvas.onpointerdown=e=>{
- if(editing?.contains(e.target))return;
+ if(editing?.contains(e.target)||!ready||stylus!==null)return;
+ if(e.pointerType==='pen'){cancelTouch();fingers.clear();pinch=null;stylus=e.pointerId}
+ if(e.pointerType==='touch'&&fingers.size>=2)return;
  editing?.blur();$('menu').open=false;
  const [x,y]=point(e.clientX,e.clientY),d=e.target.closest('.obj'),o=d?.obj;
  canvas.setPointerCapture(e.pointerId);fingers.set(e.pointerId,[e.clientX,e.clientY]);
- if(fingers.size>1){pinch=distance();drag?.box?.remove();drag=null;save();return}
+ if(fingers.size>1){cancelTouch();pinch=distance();return}
  drag={x,y,sx:e.clientX,sy:e.clientY,ox,oy};
- if(space||mode==='hand'||e.button===1){drag.pan=true;if(!o){selected=null;render()}return}
- if(mode==='erase'){if(o?.type==='pen'){picks.clear();selected=o;remove()}drag=null;return}
+ if(space||mode==='hand'||e.button===1||pencilMode&&mode==='pen'&&e.pointerType==='touch'){drag.pan=true;if(!o){selected=null;render()}return}
+ if(mode==='erase'){drag.erase=o;return}
  if(mode==='select'){
  const add=e.shiftKey||e.metaKey||e.ctrlKey;
  if(!o){
@@ -234,7 +296,8 @@ canvas.onpointermove=e=>{
  if(pinch&&fingers.size>=2){const next=distance();ox+=next[1]-pinch[1];oy+=next[2]-pinch[2];zoom(z*next[0]/pinch[0],next[1],next[2]);pinch=next;return}
  if(!drag)return;
  const [x,y]=point(e.clientX,e.clientY),dx=x-drag.x,dy=y-drag.y;
- if(drag.pan){ox=drag.ox+e.clientX-drag.sx;oy=drag.oy+e.clientY-drag.sy;view();return}
+ if(drag.erase||mode==='erase'&&!drag.pan)return;
+ if(drag.pan){focusedFrame=null;ox=drag.ox+e.clientX-drag.sx;oy=drag.oy+e.clientY-drag.sy;view();return}
  if(drag.box){
  const l=Math.min(e.clientX,drag.sx),t=Math.min(e.clientY,drag.sy);
  Object.assign(drag.box.style,{left:l+'px',top:t+'px',width:Math.abs(dx*z)+'px',height:Math.abs(dy*z)+'px'});
@@ -243,17 +306,16 @@ canvas.onpointermove=e=>{
  choose([...drag.base,...hits.flatMap(members)]);return
  }
  if(!drag.moved&&Math.hypot(dx,dy)*z<3)return;
- if(drag.box){
- const l=Math.min(e.clientX,drag.sx),t=Math.min(e.clientY,drag.sy);
- Object.assign(drag.box.style,{left:l+'px',top:t+'px',width:Math.abs(dx*z)+'px',height:Math.abs(dy*z)+'px'});
- const a=Math.min(x,drag.x),b=Math.min(y,drag.y),r=Math.max(x,drag.x),u=Math.max(y,drag.y);
- const hits=items().filter(o=>o.type==='frame'?o.x>=a&&o.y>=b&&o.x+o.w<=r&&o.y+o.h<=u:o.x<=r&&o.y<=u&&o.x+o.w>=a&&o.y+o.h>=b);
- choose([...drag.base,...hits.flatMap(members)]);return
- }
  if(!drag.moved&&!drag.new)remember();drag.moved=true;
  const n=drag.new;
  if(n){
- if(n.type==='pen')n.points.push([dx,dy]);
+ if(n.type==='pen'){
+ const last=n.points.at(-1);
+ if(Math.hypot(dx-last[0],dy-last[1])*z<1.4)return;
+ n.points.push([dx,dy]);
+ const path=node(n).querySelector('path');
+ path.setAttribute('d',path.getAttribute('d')+' L'+[dx,dy]);return
+ }
  else if(!['note','text'].includes(n.type)){n.x=Math.min(x,drag.x);n.y=Math.min(y,drag.y);n.w=Math.max(n.type==='arrow'?1:50,Math.abs(dx));n.h=Math.max(n.type==='arrow'?1:50,Math.abs(dy));n.left=dx<0;n.up=dy<0}
  paint(n,node(n))
  }else if(drag.resize){
@@ -262,13 +324,17 @@ canvas.onpointermove=e=>{
 };
 let tap;
 canvas.onpointerup=canvas.onpointercancel=e=>{
+ if(!fingers.has(e.pointerId))return;
+ if(stylus===e.pointerId)stylus=null;
  fingers.delete(e.pointerId);if(fingers.size<2)pinch=null;
+ if(e.type==='pointercancel'){cancelTouch();return}
+ if(drag?.erase?.type==='pen'){picks.clear();selected=drag.erase;drag=null;remove();return}
  if(!drag)return;
  if(drag.box){drag.box.remove();drag=null;return}
  const n=drag.new,click=picks.size===1&&!drag.moved&&!drag.pan&&!n&&selected?.size&&!drag.resize;
  const twice=click&&tap?.obj===selected&&performance.now()-tap.time<450;
  tap=click?{obj:selected,time:performance.now()}:null;
- const changed=n||drag.moved;drag=null;
+ const changed=n||drag.moved&&!drag.pan&&(drag.resize?(selected.w!==drag.orig.w||selected.h!==drag.orig.h):drag.moves.some(([o,x,y])=>o.x!==x||o.y!==y));drag=null;
  if(twice){tap=null;edit(selected);return}
  if(!changed)return;
  if(n?.type==='pen'){
@@ -289,6 +355,7 @@ canvas.addEventListener('wheel',e=>{
   zoom(z*Math.exp(-e.deltaY*unit*.009),e.clientX,e.clientY);
   return
  }
+ focusedFrame=null;
  const horizontal=e.shiftKey&&!e.deltaX;
  ox-=(horizontal?e.deltaY:e.deltaX)*unit;
  oy-=(horizontal?0:e.deltaY)*unit;
@@ -341,7 +408,7 @@ document.onkeydown=e=>{
  if(k==='enter'&&selected)edit(selected);
  const m=Object.keys(icons).find(id=>icons[id][0].endsWith('('+k.toUpperCase()+')'));if(m)tool(m)
 };
-document.onkeyup=e=>{if(e.key===' ')space=false};window.onblur=()=>space=false;
+document.onkeyup=e=>{if(e.key===' ')space=false};window.onblur=()=>{space=false;cancelTouch();fingers.clear();pinch=null;stylus=null};
 function download(content,ext){
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:ext==='html'?'text/html':'application/json'}));a.download=(board().title||'Lesson')+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);$('menu').open=false
 }
@@ -409,14 +476,15 @@ function valid(r){
 }
 function denied(){dirty=false;stopped=true;ready=false;canvas.inert=true;world.replaceChildren();props.replaceChildren();dialog.close();document.querySelector('header').hidden=true;location.replace(staff?'teacher.html':'student.html')}
 async function sync(){
- if(stopped||busy||!ready||drag)return;
+ if(stopped||busy||!ready||drag||document.hidden&&!dirty)return;
  busy=true;
  try{
+ if(dirty&&same(items(),base))dirty=false;
  const sending=dirty,snapshot=sending?clone(board()).items:null;
  if(sending&&new Blob([JSON.stringify(snapshot)]).size>10800000){hint('Board too large to sync. Remove photos or save JSON.',true);return}
  const res=await callBoard(sending?'write':'read',sending?{version,items:snapshot}:{version});
  if(res.denied)return denied();
- if(res.saved){base=snapshot;version=res.saved;dirty=!same(items(),snapshot)}
+ if(res.saved){base=snapshot;version=res.saved;dirty=drag?true:!same(items(),snapshot)}
  else if(!res.same){
  if(drag||editing)return;
  const remote=valid(res),result=merge(base,items(),remote);
@@ -424,7 +492,7 @@ async function sync(){
  undo=[];redo=[];buttons();const ids=new Set([...picks].map(a=>a.id));choose(items().filter(a=>ids.has(a.id)));
  if(result.conflict)hint('Simultaneous edits · Both versions kept where possible')
  }
- $('state').textContent=dirty?'Syncing…':'● Live';
+ const label=dirty?'Syncing…':'● Live';if($('state').textContent!==label)$('state').textContent=label;
  }catch{$('state').textContent='Offline · Retrying';hint('Sync paused · Retrying automatically')}
  finally{busy=false}
 }
@@ -443,7 +511,7 @@ async function start(){
  base=valid(r);version=r.version;list=[{title:r.title,items:base.map(o=>({...o}))}];openBoard(0);ready=true;
  canvas.inert=false;document.querySelector('header').inert=false;$('state').textContent='● Live';
  if(staff){$('access').hidden=false;$('access').onclick=async()=>{try{people(await callBoard('access'))}catch{hint('Unable to load students')}}}
- setInterval(sync,1100);addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=true}})
+ document.addEventListener('visibilitychange',sync);setInterval(sync,1100);addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=true}})
  }catch{hint('Unable to open board. Return to Teacher’s Desk and sign in again.',true);location.replace(staff?'teacher.html':'student.html')}
  return
  }
@@ -455,6 +523,21 @@ async function start(){
  option('＋ Make a live copy of this board',async()=>{
  ensureIds();if(new Blob([JSON.stringify(items())]).size>10800000)return alert('Reduce the number of photos first.');
  const r=await callBoard('new',{title:board().title,items:items()});location.href=liveLink(r.id)
+ });
+ option('＋ Create from lesson file',()=>{
+  const file=document.createElement('input');file.type='file';file.accept='.json,application/json';file.hidden=true;dialog.append(file);
+  file.onchange=async()=>{
+   if(!file.files.length)return;
+   try{
+    const lesson=convert(JSON.parse(await file.files[0].text()));
+    for(const o of lesson.items)o.id??=crypto.randomUUID();
+    valid(lesson);
+    if(new Blob([JSON.stringify(lesson)]).size>10800000)return alert('Reduce the number of photos first.');
+    const result=await callBoard('new',lesson);
+    location.href=liveLink(result.id)
+   }catch{alert('Could not create the board. Check your lesson file and connection.')}
+  };
+  file.click()
  });
  try{for(const r of await callBoard('list'))option('↗ '+r.title,()=>location.href=liveLink(r.id))}
  catch{dialog.append('Live boards unavailable. Sign in again or try later.')}
