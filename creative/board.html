@@ -25,7 +25,7 @@ details[open] section{top:77px;left:16px;width:255px;flex-direction:column;align
 <div id="hint"></div><div class="bar" id="props"></div>
 <header class="bar"><strong><b>TD</b> Boards</strong><details id="menu"><summary>☰ Boards</summary><section>
 <select id="boards" aria-label="Choose board"></select><button id="create">＋ New board</button><button id="publish" hidden>Make a live copy</button><button id="backup">Save editable JSON</button><button id="load">Open JSON as new board</button><button id="share">Export lesson HTML</button>
-<small>HTML includes all objects on this board. Import it in Creative → Library for viewing.<br><br>Drag to select · Shift adds objects · Alt selects one group member · ⌘/Ctrl G groups, Shift ungroups. Space + drag to pan. Scroll to zoom. Double-click text to edit. Drag a frame by its title. Drop or paste photos. Delete removes a selection.</small></section></details>
+<small>HTML includes all objects on this board. Import it in Creative → Library for viewing.<br><br>Drag to select · Shift adds objects · Alt selects one group member · ⌘/Ctrl G groups, Shift ungroups. Space + drag to pan. Two-finger scroll to pan · Pinch to zoom · Ctrl/⌘ + wheel to zoom. Double-click text to edit. Drag a frame by its title. Drop or paste photos. Delete removes a selection.</small></section></details>
 <input id="name" aria-label="Lesson title" maxlength="100"><span id="state"></span><button id="access" hidden>Share</button><button class="primary" id="photo">＋ Photo</button></header>
 <input hidden id="files" type="file" accept="image/*" multiple><input hidden id="json" type="file" accept=".json">
 <script src="../assets/config.js"></script><script src="connected.js?v=answers2"></script>
@@ -278,7 +278,33 @@ canvas.onpointerup=canvas.onpointercancel=e=>{
  save()
 };
 
-canvas.onwheel=e=>{if(editing)return;e.preventDefault();if(e.shiftKey){ox-=e.deltaY||e.deltaX;view()}else zoom(z*Math.exp(-e.deltaY*(e.ctrlKey?.009:.0016)),e.clientX,e.clientY)};
+// Two-finger scrolling pans. Chromium exposes trackpad pinch as Ctrl+wheel.
+let gesture=null;
+canvas.addEventListener('wheel',e=>{
+ if(!e.ctrlKey&&!e.metaKey&&editing?.contains(e.target))return;
+ e.preventDefault();
+ if(gesture||pinch)return;
+ const unit=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;
+ if(e.ctrlKey||e.metaKey){
+  zoom(z*Math.exp(-e.deltaY*unit*.009),e.clientX,e.clientY);
+  return
+ }
+ const horizontal=e.shiftKey&&!e.deltaX;
+ ox-=(horizontal?e.deltaY:e.deltaX)*unit;
+ oy-=(horizontal?0:e.deltaY)*unit;
+ view()
+},{passive:false});
+// Safari on macOS reports a cumulative scale through GestureEvent.
+canvas.addEventListener('gesturestart',e=>{
+ e.preventDefault();
+ if(!fingers.size)gesture={initial:z,x:e.clientX??center()[0],y:e.clientY??center()[1]}
+},{passive:false});
+canvas.addEventListener('gesturechange',e=>{
+ e.preventDefault();
+ if(gesture&&!pinch&&e.scale>0)zoom(gesture.initial*e.scale,gesture.x,gesture.y)
+},{passive:false});
+canvas.addEventListener('gestureend',e=>{e.preventDefault();gesture=null},{passive:false});
+window.addEventListener('blur',()=>{gesture=null});
 async function photos(files,at=point(...center())){
  const dest=board();let offset=0;
  for(const f of files){
