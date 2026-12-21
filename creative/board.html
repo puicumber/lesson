@@ -18,6 +18,8 @@ details[open] section{top:77px;left:16px;width:255px;flex-direction:column;align
 #hint{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);color:#545875;font-size:13px;background:#fff;padding:9px 14px;border-radius:20px;pointer-events:none;text-align:center}
 @media(max-width:850px){strong,#state{display:none}header{width:calc(100% - 24px);left:12px;top:10px}#name{flex:1}nav{left:8px}#hint{bottom:72px;width:max-content;max-width:80vw}#tools{left:8px}footer{right:8px}button,summary{padding:7px}#props{top:68px;max-width:82vw;left:55%}}
 html,body{overscroll-behavior:none}
+#state[data-pending]{color:#986715}
+#state[data-pending]::after{content:' •';position:absolute}
 #canvas{-webkit-user-select:none;-webkit-touch-callout:none}
 .obj .editing{-webkit-user-select:text;-webkit-touch-callout:default}
 #frames{max-width:180px;text-overflow:ellipsis}
@@ -77,23 +79,39 @@ const clone=b=>({...b,items:b.items.map(o=>({...o}))});
 function remember(){ensureIds();undo.push(clone(board()));if(undo.length>45)undo.shift();redo=[];buttons()}
 function buttons(){$('undo').disabled=!undo.length;$('redo').disabled=!redo.length}
 function restore(from,to){if(!from.length)return;to.push(clone(board()));list[index]=from.pop();selected=null;render();titles();buttons();save()}
-function save(){
- ensureIds();if(liveId){dirty=true;$('state').textContent='Syncing…';return}
+// Coalesce a burst of typing or handwriting. Keep an upper bound for long sessions.
+let burstStart=null;
+function flushWrites(){
+ clearTimeout(timer);timer=null;burstStart=null;
+ if(liveId){if(dirty)sync()}else commit()
+}
+function save(writing=false){
  if(!ready)return;
- $('boards').options[index].text=board().title||'Untitled';
- $('state').textContent='Saving…';clearTimeout(timer);timer=setTimeout(commit,200)
+ if(liveId){if(!writing)ensureIds();dirty=true;}
+ else if(!writing)$('boards').options[index].text=board().title||'Untitled';
+ if(!$('state').hasAttribute('data-pending'))$('state').setAttribute('data-pending','');
+ clearTimeout(timer);
+ const now=performance.now();
+ burstStart??=now;
+ timer=setTimeout(flushWrites,Math.max(0,Math.min(writing?1200:220,6000-(now-burstStart))))
+}
+function localSaved(){
+ if(timer)return;
+ $('state').removeAttribute('data-pending');
+ if($('state').textContent!=='Saved locally')$('state').textContent='Saved locally'
 }
 function commit(){
  if(drag?.new||drag?.moved&&!drag.pan){clearTimeout(timer);timer=setTimeout(commit,250);return}
  clearTimeout(timer);timer=null;
  const fail=()=>{$('state').textContent='Save failed';hint('Storage unavailable · Save editable JSON',true)};
  try{
- if(!db){localStorage.setItem('td.boards.2',JSON.stringify(list));$('state').textContent='Saved locally';return}
- const tx=db.transaction('boards','readwrite');tx.objectStore('boards').put(list,'all');tx.oncomplete=()=>{$('state').textContent='Saved locally'};tx.onabort=fail
+ ensureIds();
+ if(!db){localStorage.setItem('td.boards.2',JSON.stringify(list));localSaved();return}
+ const tx=db.transaction('boards','readwrite');tx.objectStore('boards').put(list,'all');tx.oncomplete=localSaved;tx.onabort=fail
  }catch{fail()}
 }
-addEventListener('pagehide',()=>{if(timer)commit()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&timer)commit()});
+addEventListener('pagehide',()=>{if(timer)flushWrites()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&timer)flushWrites()});
 function convert(b){
  if(!b||typeof b.title!=='string')throw Error();
  const a=b.items??b.notes.map(n=>({...n,type:'note',w:254,h:220,size:19,color:pastel[n.color]}));
@@ -214,8 +232,8 @@ function grow(o){if(o.type==='text'||o.type==='note'){o.h=Math.max(o.h,node(o).f
 function edit(o){
  if(!o?.size)return;
  const c=node(o).firstChild;remember();editing=c;c.classList.add('editing');c.contentEditable='plaintext-only';c.focus();getSelection().selectAllChildren(c);
- c.oninput=()=>{o.text=c.innerText;grow(o);save()};
- c.onblur=()=>{editing=null;c.contentEditable='false';c.classList.remove('editing');c.textContent=o.text;frameList()}
+ c.oninput=()=>{o.text=c.innerText;grow(o);save(true)};
+ c.onblur=()=>{editing=null;c.contentEditable='false';c.classList.remove('editing');c.textContent=o.text;frameList();if(timer)flushWrites()}
 }
 function group(o){return items().filter(a=>a===o||o.type==='frame'&&a.x>=o.x&&a.y>=o.y&&a.x+a.w<=o.x+o.w&&a.y+a.h<=o.y+o.h)}
 function choose(arr){picks=new Set(arr);selected=arr[0]||null;render()}
@@ -289,7 +307,11 @@ canvas.onpointerdown=e=>{
  n.x=Math.min(x,(innerWidth-24-ox)/z-n.w);n.y=Math.min(y,(innerHeight-70-oy)/z-n.h)
  }
  if(mode==='pen'){n.points=[[0,0],[.1,.1]];n.width=width}
- items().push(n);drag.new=n;render()
+ n.id=crypto.randomUUID();
+ items().push(n);drag.new=n;
+ if(n.type==='pen'){
+  const d=document.createElement('div');d.obj=n;d.className='obj pen';paint(n,d);world.append(d);drag.stroke=d.querySelector('path')
+ }else render()
 };
 canvas.onpointermove=e=>{
  if(!fingers.has(e.pointerId))return;fingers.set(e.pointerId,[e.clientX,e.clientY]);
@@ -313,7 +335,7 @@ canvas.onpointermove=e=>{
  const last=n.points.at(-1);
  if(Math.hypot(dx-last[0],dy-last[1])*z<1.4)return;
  n.points.push([dx,dy]);
- const path=node(n).querySelector('path');
+ const path=drag.stroke;
  path.setAttribute('d',path.getAttribute('d')+' L'+[dx,dy]);return
  }
  else if(!['note','text'].includes(n.type)){n.x=Math.min(x,drag.x);n.y=Math.min(y,drag.y);n.w=Math.max(n.type==='arrow'?1:50,Math.abs(dx));n.h=Math.max(n.type==='arrow'?1:50,Math.abs(dy));n.left=dx<0;n.up=dy<0}
@@ -339,9 +361,9 @@ canvas.onpointerup=canvas.onpointercancel=e=>{
  if(!changed)return;
  if(n?.type==='pen'){
  let l=0,t=0,r=1,b=1;for(const [x,y] of n.points){l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y)}
- n.x+=l;n.y+=t;n.w=r-l;n.h=b-t;n.points=n.points.map(([x,y])=>[x-l,y-t]);render()
+ n.x+=l;n.y+=t;n.w=r-l;n.h=b-t;n.points=n.points.map(([x,y])=>[x-l,y-t]);paint(n,node(n))
  }else if(n){tool('select');selected=n;render();if(n.size&&n.type!=='frame')edit(n)}
- save()
+ save(n?.type==='pen'||!!editing)
 };
 
 // Two-finger scrolling pans. Chromium exposes trackpad pinch as Ctrl+wheel.
@@ -394,7 +416,7 @@ document.onpaste=e=>{if(e.clipboardData.files.length){e.preventDefault();photos(
 $('boards').onchange=e=>openBoard(e.target.selectedIndex);
 function addBoard(b){list.push(b);openBoard(list.length-1);save()}
 $('create').onclick=()=>{addBoard({title:'Untitled lesson',items:[]});$('name').select()};
-$('name').onfocus=remember;$('name').oninput=e=>{board().title=e.target.value;save()};
+$('name').onfocus=remember;$('name').oninput=e=>{board().title=e.target.value;$('boards').options[index].text=board().title||'Untitled';save(true)};
 $('undo').onclick=()=>restore(undo,redo);$('redo').onclick=()=>restore(redo,undo);
 $('fit').onclick=fit;$('zoom').onclick=()=>zoom(1);$('plus').onclick=()=>zoom(z*1.25);$('minus').onclick=()=>zoom(z/1.25);
 document.onkeydown=e=>{
@@ -476,7 +498,7 @@ function valid(r){
 }
 function denied(){dirty=false;stopped=true;ready=false;canvas.inert=true;world.replaceChildren();props.replaceChildren();dialog.close();document.querySelector('header').hidden=true;location.replace(staff?'teacher.html':'student.html')}
 async function sync(){
- if(stopped||busy||!ready||drag||document.hidden&&!dirty)return;
+ if(stopped||busy||!ready||drag||timer||document.hidden&&!dirty)return;
  busy=true;
  try{
  if(dirty&&same(items(),base))dirty=false;
@@ -486,18 +508,31 @@ async function sync(){
  if(res.denied)return denied();
  if(res.saved){base=snapshot;version=res.saved;dirty=drag?true:!same(items(),snapshot)}
  else if(!res.same){
- if(drag||editing)return;
+ if(drag||editing||timer)return;
  const remote=valid(res),result=merge(base,items(),remote);
  version=res.version;base=remote;board().items=result.items.map(a=>({...a}));dirty=!same(items(),base);
  undo=[];redo=[];buttons();const ids=new Set([...picks].map(a=>a.id));choose(items().filter(a=>ids.has(a.id)));
  if(result.conflict)hint('Simultaneous edits · Both versions kept where possible')
  }
- const label=dirty?'Syncing…':'● Live';if($('state').textContent!==label)$('state').textContent=label;
+ if(!dirty&&!timer)$('state').removeAttribute('data-pending');
+ const label='● Live';if($('state').textContent!==label)$('state').textContent=label;
  }catch{$('state').textContent='Offline · Retrying';hint('Sync paused · Retrying automatically')}
  finally{busy=false}
 }
 function home(){
- const exit=document.createElement('button');exit.textContent=staff&&liveId?'← Boards':'← Desk';exit.onclick=()=>location.href=staff&&liveId?'board.html?teacher':staff?'teacher.html':'student.html';document.querySelector('header').prepend(exit)
+ const exit=document.createElement('button');exit.textContent=staff&&liveId?'← Boards':'← Desk';exit.onclick=async()=>{
+ if(timer)flushWrites();
+ if(liveId&&dirty){
+  exit.disabled=true;
+  for(let n=0;n<40&&dirty;n++){
+   if(n%10===0&&!busy)sync();
+   await new Promise(resolve=>setTimeout(resolve,150))
+  }
+  exit.disabled=false;
+  if(dirty){hint('Changes still pending. Please wait before leaving.');return}
+ }
+ location.href=staff&&liveId?'board.html?teacher':staff?'teacher.html':'student.html'
+};document.querySelector('header').prepend(exit)
 }
 async function start(){
  if(location.protocol!=='file:'&&!staff&&!liveId&&!location.hostname.match(/^(localhost|127\.0\.0\.1)$/)){location.replace('./?teacher');return}
