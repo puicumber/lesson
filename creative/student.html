@@ -103,6 +103,19 @@ main.wrap.full-lesson{max-width:none;width:100%;height:100vh;height:100dvh;gap:0
 </head>
 <body>
 <div class="wrap">
+  <div id="sharedBoards" class="row" hidden></div>
+  <script>
+  (async()=>{
+   const area=document.getElementById('sharedBoards');
+   try{
+    const rows=await rpc('desk_board',{op:'list',d:{},p_code:sessionStorage.pupil||''});
+    for(const row of rows){
+     const link=document.createElement('a');link.className='btn';link.href='board.html?live='+encodeURIComponent(row.id);link.textContent='Live board · '+row.title;area.append(link)
+    }
+    area.hidden=!rows.length
+   }catch{area.hidden=true}
+  })()
+  </script>
   <div class="row"><span class="muted">My English · Creative</span><button class="btn ghost small" onclick="logout()">Sign out</button></div><header class="hero me" id="hero">
     <div id="stickers" aria-hidden="true"></div>
     <div class="me-row">
