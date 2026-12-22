@@ -6,7 +6,7 @@ window.PORTAL_CONFIG = {
 // Exercises inside each material, used to show progress
 window.PORTAL_ACTIVITIES = {
   "medication-chart": { medDecode: "Decode chart shorthand", medRecall: "Recall the abbreviation", medDictation: "Chart dictation" },
-  "backstage-homework": { bshLabels: "Label the lost property", bshOwners: "Find the owners", bshPhrases: "Complete the messages" },
+  "backstage-homework": { bshLabels: "Label the lost property", bshOwners: "Find the owners", bshPhrases: "Complete the messages", bshFamilyAlbum: "The family album" },
   "on-the-air": { airLikely: "How likely is it?", airBuild: "Say it with likely", airLinking: "Spot the link", airAdverbs: "Compare how they travel", airEdit: "Fix the travel report" },
   "decision-lab": {decisionMight:"What might happen?",decisionRobots:"Robots at work",decisionAmounts:"How much is enough?",decisionPlans:"Write a Plan B"},
   "necklace-homework": { necklacePart2: "6b · Part 2", necklacePart3: "6c · Part 3", necklaceEnding: "6d · The ending", necklacePairs: "Choose the adverb", necklaceComments: "Adverbs in context", necklaceStories: "Complete the stories" },

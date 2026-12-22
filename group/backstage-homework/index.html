@@ -1,10 +1,11 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Backstage Lost &amp; Found</title>
-<script src="../../assets/config.js?v=backstage-4a-1"></script><script src="../../assets/portal.js?v=3"></script><script src="../../assets/track.js?v=backstage-4a-1" data-explicit-portal-code></script>
+<script src="../../assets/config.js?v=backstage-family-1"></script><script src="../../assets/portal.js?v=3"></script><script src="../../assets/track.js?v=backstage-family-1" data-explicit-portal-code></script>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7ecdb;color:#322039;font:1.04rem/1.5 system-ui,sans-serif}main{width:min(59rem,100% - 1.5rem);margin:1.5rem auto 3rem}header,section{border-radius:1rem;padding:clamp(1rem,4vw,2rem)}header{color:#fff3db;background:linear-gradient(112deg,#321a39 40%,#74384b);border-bottom:.38rem solid #e6a650}h1,h2{font-family:Georgia,serif;line-height:1.1;margin:.2em 0}h1{font-size:clamp(2.6rem,9vw,5.4rem)}h2{font-size:clamp(1.7rem,5vw,2.7rem)}p{margin:.65em 0}
 nav,.row{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0}
 button,input,select{font:inherit;color:inherit;background:#fff;border:1px solid #8e6e82;border-radius:.55rem;padding:.45rem .68rem;max-width:100%}button,summary,select{cursor:pointer}button:disabled{opacity:.55;cursor:default}button[aria-selected=true],button[type=submit],.gold{background:#ffd287;color:#322039;font-weight:750}
 :focus-visible{outline:3px solid #973550;outline-offset:3px}section{background:#fffaf2;border:1px solid #d6bdad}article,details{padding:.75rem 1rem;margin:.75rem 0;background:#f8e6dd;border-radius:.65rem}summary{font-weight:750}.ticket{border:2px dashed #aa7564;background:#fff3d4}a{color:#773047}fieldset{min-width:0;border:1px solid #c8a9a0;border-radius:.6rem;margin:.85rem 0;padding:.6rem}legend{font-weight:650}input{width:min(100%,25rem)}.ok{color:#15613c}.wrong{color:#872739}.feedback:empty{display:none}.feedback{margin:.35rem 0 0}.status{margin:.5rem 0;min-height:1.5em}[hidden]{display:none!important}
+.family-tree{display:grid;gap:.65rem;margin:1rem 0}.family-tree p{margin:0}.family-tree .branch{padding:.75rem;border-left:3px solid #aa7564;background:#f8e6dd;border-radius:.45rem}
 </style></head><body><main>
 <header><p>English File Elementary · 4A</p><h1>Backstage Lost &amp; Found</h1><p>Return the things in the lost-and-found box. Then use your phrase set to talk about your day.</p></header>
 <nav role="tablist" aria-label="Homework stages"></nav>
@@ -18,10 +19,27 @@ button,input,select{font:inherit;color:inherit;background:#fff;border:1px solid 
 <article class="ticket"><p id="count" aria-live="polite"></p><h3 id="phrase"></h3><div id="meaning" hidden></div></article>
 <div class="row"><button id="prev" type="button">Previous</button><button id="flip" type="button" class="gold" aria-expanded="false" aria-controls="meaning">Show meaning</button><button id="next-card" type="button">Next card</button></div>
 </section>
+<section id="family"><h2>Family vocabulary</h2>
+<p>Choose a group. Say the word aloud, then turn the card and read the example.</p>
+<label for="family-group">Word group</label>
+<select id="family-group"><option>Close family</option><option>Extended family</option><option>Other relationships</option></select>
+<article class="ticket"><p id="family-count" aria-live="polite"></p><h3 id="family-word"></h3><div id="family-meaning" hidden></div></article>
+<div class="row"><button id="family-prev" type="button">Previous</button><button id="family-flip" type="button" class="gold" aria-expanded="false" aria-controls="family-meaning">Show meaning</button><button id="family-next" type="button">Next card</button></div>
+</section>
 <section id="tags"><h2>Label the lost property</h2><p>Choose the right form for each label.</p><form data-ex="bshLabels"></form></section>
 <section id="owners"><h2>Find the owners</h2><p>Read the notes from a fictional awards show. Write only the missing words.</p><article class="ticket"><strong>Backstage notes</strong><p>Adele left her bag. Zendaya left her ring. The actors left their glasses. The children left their coats.</p></article><form data-ex="bshOwners"></form></section>
+<section id="family-practice"><h2>The family album</h2>
+<p>Read the family tree. Complete each photo caption with the missing words. Use an apostrophe where you need one.</p>
+<article class="ticket family-tree" aria-label="The Ellis family tree">
+<p><strong>Rosa + Ben</strong> · Their children are Maya and Leo.</p>
+<p class="branch"><strong>Maya + Tom</strong> · Their daughter is Eva.</p>
+<p class="branch"><strong>Leo + Kim</strong> · Their son is Max.</p>
+</article>
+<details><summary>Show an example</summary><p>Maya is Eva’s mother. · Rosa and Ben are Maya and Leo’s parents.</p></details>
+<form data-ex="bshFamilyAlbum"></form>
+</section>
 <section id="routines"><h2>Complete the messages</h2><p>Type the missing words. Then read each full line aloud.</p><form data-ex="bshPhrases"></form></section>
-<section id="speak"><h2>How are you doing?</h2><p>Answer about yourself. Then tell Polina two things about a typical day. Use two phrases from your set.</p><details><summary>Show a model answer</summary><p>I’m pretty good. I had a quiet morning. How about you?</p><p>I wake up at seven and have breakfast at home. In the evening, I scroll through my feed.</p></details></section>
+<section id="speak"><h2>How are you doing?</h2><p>Answer about yourself. Then tell Polina two things about a typical day. Use two phrases from your set.</p><details><summary>Show a model answer</summary><p>I’m pretty good. I had a quiet morning. How about you?</p><p>I wake up at seven and have breakfast at home. In the evening, I scroll through my feed.</p></details><p>Choose two people from your family or a fictional family. Say how they are related. For example, <em>Rosa is Eva’s grandmother.</em></p></section>
 <div class="row"><button id="back" type="button">Back</button><button id="next" type="button">Next</button></div>
 <p id="setup" class="status" role="status">Loading your homework…</p>
 </main>
@@ -34,6 +52,41 @@ const cards = [
  ['have a shower / have a bath','принять душ / ванну','Wash in the shower or the bath. I have a shower before work.'],
  ['scroll through my feed','листать ленту','Look through posts on my phone. I scroll through my feed on the bus.'],
  ['while I was in the bathroom','пока я была в ванной','During the time I was in the bathroom. My phone rang while I was in the bathroom.']
+];
+const familyWords = [
+ [
+  ['father','отец','A male parent. Ben is Maya’s father.'],
+  ['mother','мать','A female parent. Rosa is Leo’s mother.'],
+  ['brother','брат','A boy or man with the same parent or parents as you. Leo is Maya’s brother.'],
+  ['sister','сестра','A girl or woman with the same parent or parents as you. Maya is Leo’s sister.'],
+  ['son','сын','A male child. Max is Kim’s son.'],
+  ['daughter','дочь','A female child. Eva is Tom’s daughter.'],
+  ['husband','муж','The man you are married to. Tom is Maya’s husband.'],
+  ['wife','жена','The woman you are married to. Kim is Leo’s wife.'],
+  ['parents','родители','Your mother and father, or the people who raise you as their child. Ben and Rosa are Maya’s parents.'],
+  ['children','дети','More than one child. Maya and Leo are Rosa’s children.'],
+  ['siblings','братья и сёстры','Your brothers and sisters. Maya and Leo are siblings.']
+ ],
+ [
+  ['grandfather','дедушка','Your parent’s father. Ben is Max’s grandfather.'],
+  ['grandmother','бабушка','Your parent’s mother. Rosa is Eva’s grandmother.'],
+  ['grandparents','бабушка и дедушка','Your parents’ parents. Rosa and Ben are Eva’s grandparents.'],
+  ['aunt','тётя','For example, your parent’s sister. Maya is Max’s aunt.'],
+  ['uncle','дядя','For example, your parent’s brother. Leo is Eva’s uncle.'],
+  ['cousin','двоюродный брат или двоюродная сестра','Your aunt’s or uncle’s child. Eva is Max’s cousin.'],
+  ['niece','племянница','For example, your brother’s or sister’s daughter. Eva is Leo’s niece.'],
+  ['nephew','племянник','For example, your brother’s or sister’s son. Max is Maya’s nephew.']
+ ],
+ [
+  ['couple','пара','Two people in a romantic relationship. Maya and Tom are a married couple.'],
+  ['partner','партнёр или партнёрша','The person you are in a romantic relationship with. Nina and her partner live in Leeds.'],
+  ['parents-in-law','родители мужа или жены','The parents of the person you are married to. Ben and Rosa are Tom’s parents-in-law.'],
+  ['mother-in-law','свекровь или тёща','Your husband’s or wife’s mother. Rosa is Tom’s mother-in-law.'],
+  ['sister-in-law','сестра мужа или жены, жена брата','For example, your husband’s sister. Maya is Kim’s sister-in-law.'],
+  ['brother-in-law','брат мужа или жены, муж сестры','For example, your sister’s husband. Tom is Leo’s brother-in-law.'],
+  ['stepfather','отчим','Your mother’s husband, if he is not your father. Mia lives with her mother and stepfather.'],
+  ['stepmother','мачеха','Your father’s wife, if she is not your mother. Dan’s stepmother is a nurse.']
+ ]
 ];
 const exercises = {
  bshLabels:[
@@ -50,6 +103,18 @@ const exercises = {
   ['Whose glasses are these? They’re the ___.', 'actors’', null, 'Actors already ends in s.'],
   ['Whose coats are these? They’re the ___.', 'children’s', null, 'Children is plural and does not end in s.']
  ],
+ bshFamilyAlbum:[
+  ['Maya is Leo’s ___.', 'sister', null, 'Maya and Leo have the same parents.'],
+  ['Eva is Leo’s ___.', 'niece', null, 'A sister’s daughter is a niece.'],
+  ['Max is Maya’s ___.', 'nephew', null, 'A brother’s son is a nephew.'],
+  ['Eva is Max’s ___.', 'cousin', null, 'Their parents are siblings.'],
+  ['Rosa is Eva’s ___.', 'grandmother', null, 'Rosa is the mother of Eva’s mother.'],
+  ['Rosa and Ben are Tom’s ___.', 'parents-in-law', null, 'They are the parents of Tom’s wife.'],
+  ['Complete with Maya: Eva is ___ daughter.', 'Maya’s', null, 'Put ’s after one person’s name.'],
+  ['Complete with Max: Leo is ___ father.', 'Max’s', null, 'Put ’s after Max.'],
+  ['The bags belong to both of Leo’s parents. They are his ___ bags.', 'parents’', null, 'Parents ends in s, so put the apostrophe after s.'],
+  ['The coats belong to the children. They are the ___ coats.', 'children’s', null, 'Children is plural and does not end in s, so add ’s.']
+ ],
  bshPhrases:[
   ['I ___ up at seven. (просыпаюсь)', 'wake', null, 'The phrase is wake up.'],
   ['I go to ___ early on Sundays. (ложусь спать)', 'bed', null, 'The phrase is go to bed.'],
@@ -61,7 +126,7 @@ const exercises = {
   ['We have ___ at eight in the evening. (ужинаем)', 'dinner', null, 'Dinner is the evening meal here.']
  ]
 };
-const names = ['Grammar','Vocabulary','Labels','Owners','Daily phrases','Say it'];
+const names = ['Grammar','Vocabulary','Family words','Labels','Owners','Family album','Daily phrases','Say it'];
 const panels = [...document.querySelectorAll('section')];
 const nav = document.querySelector('nav');
 const back = document.querySelector('#back'), next = document.querySelector('#next');
@@ -99,6 +164,35 @@ function showCard(reveal=false){
  prev.disabled=card===0;nextCard.disabled=card===cards.length-1;
 }
 flip.onclick=()=>showCard(cardEl.hidden);prev.onclick=()=>{card--;showCard();};nextCard.onclick=()=>{card++;showCard();};showCard();
+
+const groupSelect=document.querySelector('#family-group');
+const familyFlip=document.querySelector('#family-flip');
+const familyMeaning=document.querySelector('#family-meaning');
+const familyPrev=document.querySelector('#family-prev');
+const familyNext=document.querySelector('#family-next');
+let familyIndex=0;
+function renderFamilyCard(reveal=false){
+ const deck=familyWords[groupSelect.selectedIndex];
+ const [word,translation,example]=deck[familyIndex];
+ document.querySelector('#family-count').textContent=(familyIndex+1)+' / '+deck.length;
+ document.querySelector('#family-word').textContent=word;
+ const gloss=document.createElement('p');
+ gloss.lang='ru';
+ gloss.textContent=translation;
+ const line=document.createElement('p');
+ line.textContent=example;
+ familyMeaning.replaceChildren(gloss,line);
+ familyMeaning.hidden=!reveal;
+ familyFlip.textContent=reveal?'Hide meaning':'Show meaning';
+ familyFlip.setAttribute('aria-expanded',String(reveal));
+ familyPrev.disabled=familyIndex===0;
+ familyNext.disabled=familyIndex===deck.length-1;
+}
+groupSelect.onchange=()=>{familyIndex=0;renderFamilyCard();};
+familyFlip.onclick=()=>renderFamilyCard(familyMeaning.hidden);
+familyPrev.onclick=()=>{familyIndex--;renderFamilyCard();};
+familyNext.onclick=()=>{familyIndex++;renderFamilyCard();};
+renderFamilyCard();
 
 const tracker=window.Track;
 const explicitCode=new URLSearchParams(location.search).get('c')?.trim();
